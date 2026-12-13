@@ -60,9 +60,12 @@ public sealed partial class YautjaCloakSystem : EntitySystem
     // Rain weather only. New rain prototypes must be added here or the cloak ignores them.
     private static readonly EntProtoId[] RainWeathers =
     [
-        "RMCHybrisaRain", "RMCHybrisaRainLight", "RMCHybrisaRainVeryLight",
-        "RMCTrijentRainLight", "RMCStrataStorm", "RMCStrataStormLight",
-        "RMCStrataStormVeryLight", "CMUWeatherAcidRain",
+        "CMUWeatherHybrisaRain", "CMUWeatherHybrisaRainLight", "CMUWeatherHybrisaRainVeryLight",
+        "CMUWeatherTrijentRainLight", "CMUWeatherStrataStorm", "CMUWeatherStrataStormLight",
+        "CMUWeatherStrataStormVeryLight", "CMUWeatherStrataStormTropical",
+        "CMUWeatherStrataStormRainAndThunder", "CMUWeatherStrataStormLightRainAndThunder",
+        "CMUWeatherStrataStormVeryLightRainAndThunder", "CMUWeatherStrataStormVaradero",
+        "CMUWeatherStrataStormLightVaradero", "CMUWeatherStrataStormVeryLightVaradero", "CMUWeatherAcidRain",
     ];
 
     public override void Initialize()

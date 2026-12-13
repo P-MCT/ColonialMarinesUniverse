@@ -239,6 +239,8 @@ namespace Content.Shared.Examine
         /// </summary>
         public float GetExaminerRange(EntityUid examiner, MobStateComponent? mobState = null)
         {
+            var range = ExamineRange; // CMU14: RMC-14#9907 weather examine range
+
             if (Resolve(examiner, ref mobState, logMissing: false))
             {
                 if (MobStateSystem.IsDead(examiner, mobState))
@@ -249,10 +251,11 @@ namespace Content.Shared.Examine
                     return CritExamineRange;
 
                 if (TryComp<BlurryVisionComponent>(examiner, out var blurry))
-                    return Math.Clamp(ExamineRange - blurry.Magnitude * ExamineBlurrinessMult, 2, ExamineRange);
+                    range = Math.Clamp(ExamineRange - blurry.Magnitude * ExamineBlurrinessMult, 2, ExamineRange); // CMU14
             }
 
-            return ExamineRange;
+            // CMU14: bad weather clamps an exposed examiner's range, see ExamineSystemShared.Weather.cs
+            return GetWeatherExaminerRange(examiner, range);
         }
 
         /// <summary>

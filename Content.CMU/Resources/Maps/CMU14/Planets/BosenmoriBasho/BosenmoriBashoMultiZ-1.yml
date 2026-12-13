@@ -87770,9 +87770,9 @@ entities:
       areaEntities: {}
     - type: BecomesStation
       id: BosenmoriBasho
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCBigRedDust
+      - weatherType: CMUWeatherSolarisDust
         name: Duststorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -87780,7 +87780,7 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 600
-      - weatherType: RMCBigRedSand
+      - weatherType: CMUWeatherSolarisSand
         name: Sandstorm
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder

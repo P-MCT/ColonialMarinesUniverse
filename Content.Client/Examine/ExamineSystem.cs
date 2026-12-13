@@ -105,6 +105,10 @@ namespace Content.Client.Examine
                 var b = _eyeManager.GetWorldViewbounds();
                 if (!b.Contains(target.Position))
                     return false;
+
+                // CMU14: heavy weather hides what is outside the clear part of the screen, RMC-14#9907
+                if (!CanExamineThroughWeatherOverlay(examiner, target, b))
+                    return false;
             }
 
             return base.CanExamine(examiner, target, predicate, examined, examinerComp);
@@ -119,11 +123,13 @@ namespace Content.Client.Examine
                 return false;
             }
 
+            // CMU14 start: check the clicked point rather than the entity's origin, RMC-14#9907
             if (_playerManager.LocalEntity is not { } player ||
-                !CanExamine(player, entity))
+                !CanExamineClicked(player, entity, args.Coordinates))
             {
                 return false;
             }
+            // CMU14 end
 
             DoExamine(entity);
             return true;

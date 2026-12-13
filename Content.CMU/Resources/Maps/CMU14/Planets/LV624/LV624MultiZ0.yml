@@ -731,9 +731,9 @@ entities:
         0,-6: 0
         1,-6: 0
         7,-2: 4485090715960753664
-    - type: RMCWeatherCycle
+    - type: CMUWeatherCycle
       weatherEvents:
-      - weatherType: RMCStrataStormVeryLight
+      - weatherType: CMUWeatherStrataStormVeryLight
         name: Light Rain
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -741,7 +741,10 @@ entities:
         - RMCColorSequenceLightningSharpPeak
         - RMCColorSequenceLightningFlicker
         duration: 480
-      - weatherType: RMCStrataStormLight
+        fireSmotheringStrength: 1
+        screenOverlay: Low
+        displayName: cmu-weather-name-light-rain
+      - weatherType: CMUWeatherStrataStormLight
         name: Heavy Rain
         lightningSound: !type:SoundCollectionSpecifier
           collection: RMCThunder
@@ -750,7 +753,13 @@ entities:
         - RMCColorSequenceLightningFlicker
         lightningChance: 0.02
         duration: 720
+        fireSmotheringStrength: 4
+        screenOverlay: Medium
+        displayName: cmu-weather-name-heavy-rain
       minTimeBetweenEvents: 1200
+      minTimeBetweenChecks: 900
+      minCheckVariance: 600
+      startChance: 0.3
     - type: RMCAmbientLightEffects
     - type: MapGrid
       chunks:

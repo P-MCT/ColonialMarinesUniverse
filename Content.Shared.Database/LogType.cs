@@ -541,5 +541,10 @@ public enum LogType
     /// A third party was called in from a console.
     /// </summary>
     CMUThirdPartyCall = 20000,
+
+    /// <summary>
+    /// Weather started or ended, or an admin changed the weather.
+    /// </summary>
+    CMUWeather = 20001,
     // cmu edit end
 }

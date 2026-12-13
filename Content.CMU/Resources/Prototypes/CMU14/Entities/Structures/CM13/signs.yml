@@ -13,12 +13,13 @@
   parent: CMUSignBase
   id: CMUMachineryWeatherSiren
   name: "Weather Siren"
-  description: "A siren used to play weather warnings for the colony."
+  description: "A siren used to play weather and storm warnings for the colony."
   components:
   - type: Sprite
     sprite: CMU14/Structures/CM13/loudspeaker.rsi
     state: loudspeaker
     snapCardinals: false
+  - type: CMUWeatherSiren
 
 - type: entity
   parent: CMUSignBase
