@@ -42,12 +42,21 @@ public sealed partial class CMUExpeditionAgentSystem
         return true;
     }
 
+    private bool CanDesignate(EntityUid uid, CMUExpeditionAgentComponent agent, EntityUid target) =>
+        uid != target && Exists(target) && HasComp<Robust.Shared.Player.ActorComponent>(target) &&
+        Transform(uid).MapID == Transform(target).MapID && _mobs.IsAlive(target) &&
+        !ProtectedSquadmate(uid, agent, target) && !_factions.IsIgnored(uid, target) &&
+        (!TryComp<NpcFactionMemberComponent>(target, out var faction) ||
+            !faction.Factions.Any(id => agent.FriendlyFactions.Contains(id.Id)));
+
     private bool IsFriendly(EntityUid uid, EntityUid other)
     {
         if (uid == other)
             return true;
         if (TryComp<CMUExpeditionAgentComponent>(uid, out var agent))
         {
+            if (agent.Focus == other && CanDesignate(uid, agent, other))
+                return false;
             var allHostile = TargetsAllHostiles(agent);
             if (allHostile && (ProtectedSquadmate(uid, agent, other) || _factions.IsIgnored(uid, other)))
                 return true;
@@ -91,6 +100,8 @@ public sealed partial class CMUExpeditionAgentSystem
     {
         if (VehicleBody(other))
             return ArmedVehicle(other) && VehicleDisposition(uid, agent, other) > 0;
+        if (agent.Focus == other && CanDesignate(uid, agent, other))
+            return true;
         if (agent.TargetFactions.Count == 0 && !HasComp<NpcFactionMemberComponent>(other) &&
             !_factions.GetHostiles(uid).Contains(other))
             return false;
@@ -114,6 +125,8 @@ public sealed partial class CMUExpeditionAgentSystem
             return false;
         if (VehicleBody(target))
             return ArmedVehicle(target) && VehicleDisposition(uid, agent, target) > 0;
+        if (agent.Focus == target && CanDesignate(uid, agent, target))
+            return true;
         var orderedFaction = agent.TargetFactions.Count > 0 &&
             TryComp<NpcFactionMemberComponent>(target, out var member) &&
             member.Factions.Any(f => agent.TargetFactions.Contains(f.Id));

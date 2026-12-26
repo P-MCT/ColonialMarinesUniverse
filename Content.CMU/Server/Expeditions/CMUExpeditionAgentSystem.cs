@@ -562,6 +562,8 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
     private EntityUid? Observe(EntityUid uid, CMUExpeditionAgentComponent agent, TransformComponent transform, TimeSpan now)
     {
+        if (agent.Focus is { } focus && !CanDesignate(uid, agent, focus))
+            agent.Focus = null;
         EntityUid? seen = null;
         var candidates = _observationCandidates;
         candidates.Clear();
@@ -631,7 +633,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         for (var index = 0; index < candidates.Count; index++)
         {
             var (hostile, distance) = candidates[index];
-            if (index >= 4 && hostile != agent.Target && !(readyRocket && ArmedVehicle(hostile)) && !SectorTarget(agent, hostile) &&
+            if (index >= 4 && hostile != agent.Focus && hostile != agent.Target && !(readyRocket && ArmedVehicle(hostile)) && !SectorTarget(agent, hostile) &&
                 (index >= 6 || !IsMeleeThreat(hostile)))
                 continue;
             var point = Transform(hostile).Coordinates;
@@ -677,13 +679,20 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
             best = score;
             seen = hostile;
         }
+        // Only recognized contacts can be designated. Normal sight, safe-shot and close defense still apply.
+        var hasPriority = agent.Focus is { } priority && candidates.Exists(candidate => candidate.Target == priority);
+        if (hasPriority)
+        {
+            seen = agent.Focus;
+            flankTarget = null;
+        }
         // Keep a visible contact while completing a move or utility action. A tree briefly
         // hiding that contact must not erase the destination halfway through a step-out.
         if (agent.RushTarget is { } rusher && nearestRush < 2.2f && candidates.Exists(candidate => candidate.Target == rusher))
             seen = rusher;
-        else if (currentUsable && agent.Target is { } meleeTarget && IsMeleeThreat(meleeTarget) && now < agent.NextTargetSwitch)
+        else if (!hasPriority && currentUsable && agent.Target is { } meleeTarget && IsMeleeThreat(meleeTarget) && now < agent.NextTargetSwitch)
             seen = meleeTarget;
-        else if (currentVisible && HasCoverCommitment(uid, agent, now))
+        else if (!hasPriority && currentVisible && HasCoverCommitment(uid, agent, now))
         {
             seen = agent.Target;
             flankTarget = null;
@@ -699,7 +708,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                     seen = agent.Target;
             }
         }
-        if (agent.RushTarget == null && flankTarget == null && agent.Target != null && seen != agent.Target)
+        if (!hasPriority && agent.RushTarget == null && flankTarget == null && agent.Target != null && seen != agent.Target)
         {
             if (currentVisible && (CommittedMovement(agent) || agent.Action != null ||
                 agent.State == CMUExpeditionAgentState.Healing || now < agent.NextTargetSwitch))
