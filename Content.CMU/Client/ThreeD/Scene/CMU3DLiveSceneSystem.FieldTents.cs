@@ -93,7 +93,7 @@ public sealed partial class CMU3DLiveSceneSystem
             sprite.GranularLayersRendering || _sprites.GetPostShaders(sprite).Count != 0)
             return false;
         // Camouflage and independent roof fade are owned by the original visualizers.
-        Span<Color> colors = stackalloc Color[recipe.Length];
+        var colors = new Color[recipe.Length];
         var index = 0;
         foreach (var entry in sprite.AllLayers)
         {

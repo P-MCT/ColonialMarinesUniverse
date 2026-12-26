@@ -16,6 +16,7 @@ namespace Content.Client.CMU14.ThreeD.Scene;
 public sealed partial class CMU3DSceneControl : Control
 {
     private static readonly ProtoId<ShaderPrototype> ShaderId = "CMU3DLocalScene";
+    [Dependency] private CMU3DModelLibrary _modelLibrary = default!;
     [Dependency] private IResourceCache _resources = default!;
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -29,7 +30,7 @@ public sealed partial class CMU3DSceneControl : Control
     private OwnedTexture? _surfaceTexture;
     private OwnedTexture? _surfaceInfoTexture;
     private CMU3DSceneSurfaces? _surfaces;
-    internal CMU3DSceneSurfaces SurfaceLibrary => _surfaces ??= CMU3DSceneSurfaces.Load(_prototypes, _resources);
+    internal CMU3DSceneSurfaces SurfaceLibrary => _surfaces ??= _modelLibrary.GetSurfaces(_resources);
     private IRenderTexture? _target;
     private ShaderInstance? _shader;
     private bool _released;

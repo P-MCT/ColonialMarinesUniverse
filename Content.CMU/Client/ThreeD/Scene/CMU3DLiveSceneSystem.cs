@@ -2724,72 +2724,118 @@ public sealed partial class CMU3DLiveSceneSystem : EntitySystem
     // CMU14 - source Y at the foot of each connected piece, in authoring order.
     // Sprite offset + (half frame height - exclusive painted bottom) / 32.
     // Banerjee cacti use just the opaque stems. Shadows stay on the XY plane.
-    private static ReadOnlySpan<float> SceneryFeet(string? id) => id switch
+    // Keep the offsets in managed storage. Client IL verification disallows
+    // returning spans backed by compiler-generated static data.
+    private static readonly Dictionary<string, float[]> SceneryFeet = new(StringComparer.Ordinal)
     {
-        "CMU3DPlanetRMCAtmosTree" => [-2.034375f],
-        "CMU3DPlanetRMCFloraTreeTyrargo01" or "CMU3DPlanetRMCFloraTreeTyrargoBald01" => [-1.1f],
-        "CMU3DPlanetRMCBoulderLarge1" => [-1.0f],
-        "CMU3DPlanetRMCBoulderLarge" => [-0.96875f],
-        "CMU3DRMCBushb1" or "CMU3DRMCBushb3" or
-        "CMU3DRMCBushc1" or "CMU3DRMCBushc2" or
-        "CMU3DRMCBushk3" or "CMU3DRMCBushm4" or
-        "CMU3DPlanetFloraRockSolidrocksolid01" or "CMU3DPlanetFloraRockSolidrocksolid02" or
-        "CMU3DPlanetFloraRockSolidrocksolid03" or "CMU3DPlanetRMCBoulder2" or
-        "CMU3DPlanetRMCBoulder3" or "CMU3DPlanetRMCRock01" or
-        "CMU3DPlanetRMCRock05" or "CMU3DPlanetRMCBushn1" or
-        "CMU3DPlanetBonsaiTree01" or "CMU3DPlanetBonsaiTree02" or
-        "CMU3DPlanetBonsaiTree04" => [-0.5f],
-        "CMU3DRMCBushm1" or "CMU3DPlanetRMCBoulderWide" or
-        "CMU3DPlanetRMCRockColourable2" or "CMU3DPlanetRMCRockColourable3" or
-        "CMU3DPlanetRMCRockColourable4" or "CMU3DPlanetRMCBushf1" or
-        "CMU3DPlanetRMCCactus2" or "CMU3DPlanetRMCCactus3" => [-0.46875f],
-        "CMU3DRMCBushf2" or "CMU3DPlanetFloraGreyStalagmitegrey_stalagmite3" or
-        "CMU3DPlanetRMCBoulder1" or "CMU3DPlanetRMCBushl1" or
-        "CMU3DPlanetRMCBushm2" or "CMU3DPlanetRMCBushm3" => [-0.4375f],
-        "CMU3DRMCBushf3" or "CMU3DRMCBushg2" or
-        "CMU3DRMCBushi3" or "CMU3DPlanetDecorStalagmite1" or
-        "CMU3DPlanetDecorStalagmite5" or "CMU3DPlanetFloraGreyStalagmitegrey_stalagmite1" or
-        "CMU3DPlanetFloraGreyStalagmitegrey_stalagmite5" or "CMU3DPlanetRMCRockColourable1" or
-        "CMU3DPlanetRMCRockColourable11" or "CMU3DPlanetRMCBushl4" => [-0.40625f],
-        "CMU3DRMCBushJungle2" or "CMU3DRMCBushJungle3" => [-0.4f],
-        "CMU3DRMCBushd1" => [-0.375f],
-        "CMU3DPlanetFloraTreeConifertreeconifer02" or "CMU3DPlanetFloraTreeConifertreeconifer03" or
-        "CMU3DPlanetRMCFloraTreeConifer02" or "CMU3DPlanetRMCFloraTreeConifer03" => [-0.35f],
-        "CMU3DPlanetDecorStalagmite4" or "CMU3DPlanetFloraGreyStalagmitegrey_stalagmite4" or
-        "CMU3DPlanetRMCRock" => [-0.34375f],
-        "CMU3DRMCBushJungle1" => [-0.3375f],
-        "CMU3DPlanetFloraTreeConifertreeconifer01" or "CMU3DPlanetRMCFloraTreeConifer01" => [-0.31875f],
-        "CMU3DPlanetRMCRockSmart" or "CMU3DPlanetRMCbushsnowa1" or
-        "CMU3DPlanetRMCbushsnowa2" or "CMU3DPlanetRMCbushsnowb1" or
-        "CMU3DPlanetRMCbushsnowb2" => [-0.3125f],
-        "CMU3DPlanetFloraTreeSnowtreesnow02" or "CMU3DPlanetFloraTreeSnowtreesnow03" or
-        "CMU3DPlanetRMCFloraTreePalm01" or "CMU3DPlanetRMCFloraTreePalm02" or
-        "CMU3DPlanetRMCFloraTreeSnow02" or "CMU3DPlanetRMCFloraTreeSnow03" => [-0.3f],
-        "CMU3DPlanetDecorStalagmite2" or "CMU3DPlanetDecorStalagmite6" or
-        "CMU3DPlanetFloraGreyStalagmitegrey_stalagmite2" or "CMU3DPlanetFloraGreyStalagmitegrey_stalagmite6" or
-        "CMU3DPlanetRMCRockColourable10" => [-0.28125f],
-        "CMU3DPlanetRMCbushsnowa3" or "CMU3DPlanetRMCbushsnowb3" => [-0.25f],
-        "CMU3DPlanetFloraTreeSnowtreesnow01" or "CMU3DPlanetFloraTreeSnowtreesnow04" or
-        "CMU3DPlanetFloraTreeSnowtreesnow05" or "CMU3DPlanetFloraTreeSnowtreesnow06" or
-        "CMU3DPlanetRMCFloraTreeSnow01" or "CMU3DPlanetRMCFloraTreeSnow04" or
-        "CMU3DPlanetRMCFloraTreeSnow05" or "CMU3DPlanetRMCFloraTreeSnow06" => [-0.2375f],
-        "CMU3DPlanetRMCRockColourable6" => [-0.21875f],
-        "CMU3DRMCStump1NaturalFinalCloud" or "CMU3DBrokenTreeStump" => [-0.20625f],
-        "CMU3DPlanetRMCRockColourable12" => [-0.1875f, -0.3125f],
-        "CMU3DPlanetRMCTreeJoshua1" or "CMU3DPlanetRMCTreeJoshua2" or
-        "CMU3DPlanetRMCTreeJoshua3" => [-0.06875f],
-        "CMU3DPlanetRMCRockColourable5" => [0.03125f, -0.25f, -0.25f],
-        "CMU3DPlanetRMCRockColourable8" => [0.03125f, -0.1875f, -0.3125f],
-        "CMU3DPlanetRMCRock07" => [0.0625f, 0.3125f, 0.3125f, 0.09375f, 0.25f, 0.21875f, -0.4375f],
-        "CMU3DPlanetRMCRockColourable9" => [0.09375f, -0.125f, -0.28125f],
-        "CMU3DPlanetRMCCacti1" or "CMU3DPlanetRMCCacti2" => [0.09375f, 0.0f, -0.4375f],
-        "CMU3DPlanetRMCCactus" or "CMU3DPlanetRMCCactus1" => [0.125f],
-        "CMU3DPlanetRMCCacti9" or "CMU3DPlanetRMCCacti10" => [0.125f, -0.375f],
-        "CMU3DPlanetRMCRockColourable7" => [0.125f, -0.1875f, -0.3125f],
-        "CMU3DPlanetRMCCacti7" or "CMU3DPlanetRMCCacti8" => [0.1875f],
-        "CMU3DPlanetRMCCacti11" or "CMU3DPlanetRMCCacti12" => [0.25f, -0.09375f, -0.03125f, -0.25f, -0.40625f],
-        "CMU3DPlanetRMCRock04" => [0.34375f, 0.0f, -0.5f],
-        _ => []
+        ["CMU3DPlanetRMCAtmosTree"] = [-2.034375f],
+        ["CMU3DPlanetRMCFloraTreeTyrargo01"] = [-1.1f],
+        ["CMU3DPlanetRMCFloraTreeTyrargoBald01"] = [-1.1f],
+        ["CMU3DPlanetRMCBoulderLarge1"] = [-1.0f],
+        ["CMU3DPlanetRMCBoulderLarge"] = [-0.96875f],
+        ["CMU3DRMCBushb1"] = [-0.5f],
+        ["CMU3DRMCBushb3"] = [-0.5f],
+        ["CMU3DRMCBushc1"] = [-0.5f],
+        ["CMU3DRMCBushc2"] = [-0.5f],
+        ["CMU3DRMCBushk3"] = [-0.5f],
+        ["CMU3DRMCBushm4"] = [-0.5f],
+        ["CMU3DPlanetFloraRockSolidrocksolid01"] = [-0.5f],
+        ["CMU3DPlanetFloraRockSolidrocksolid02"] = [-0.5f],
+        ["CMU3DPlanetFloraRockSolidrocksolid03"] = [-0.5f],
+        ["CMU3DPlanetRMCBoulder2"] = [-0.5f],
+        ["CMU3DPlanetRMCBoulder3"] = [-0.5f],
+        ["CMU3DPlanetRMCRock01"] = [-0.5f],
+        ["CMU3DPlanetRMCRock05"] = [-0.5f],
+        ["CMU3DPlanetRMCBushn1"] = [-0.5f],
+        ["CMU3DPlanetBonsaiTree01"] = [-0.5f],
+        ["CMU3DPlanetBonsaiTree02"] = [-0.5f],
+        ["CMU3DPlanetBonsaiTree04"] = [-0.5f],
+        ["CMU3DRMCBushm1"] = [-0.46875f],
+        ["CMU3DPlanetRMCBoulderWide"] = [-0.46875f],
+        ["CMU3DPlanetRMCRockColourable2"] = [-0.46875f],
+        ["CMU3DPlanetRMCRockColourable3"] = [-0.46875f],
+        ["CMU3DPlanetRMCRockColourable4"] = [-0.46875f],
+        ["CMU3DPlanetRMCBushf1"] = [-0.46875f],
+        ["CMU3DPlanetRMCCactus2"] = [-0.46875f],
+        ["CMU3DPlanetRMCCactus3"] = [-0.46875f],
+        ["CMU3DRMCBushf2"] = [-0.4375f],
+        ["CMU3DPlanetFloraGreyStalagmitegrey_stalagmite3"] = [-0.4375f],
+        ["CMU3DPlanetRMCBoulder1"] = [-0.4375f],
+        ["CMU3DPlanetRMCBushl1"] = [-0.4375f],
+        ["CMU3DPlanetRMCBushm2"] = [-0.4375f],
+        ["CMU3DPlanetRMCBushm3"] = [-0.4375f],
+        ["CMU3DRMCBushf3"] = [-0.40625f],
+        ["CMU3DRMCBushg2"] = [-0.40625f],
+        ["CMU3DRMCBushi3"] = [-0.40625f],
+        ["CMU3DPlanetDecorStalagmite1"] = [-0.40625f],
+        ["CMU3DPlanetDecorStalagmite5"] = [-0.40625f],
+        ["CMU3DPlanetFloraGreyStalagmitegrey_stalagmite1"] = [-0.40625f],
+        ["CMU3DPlanetFloraGreyStalagmitegrey_stalagmite5"] = [-0.40625f],
+        ["CMU3DPlanetRMCRockColourable1"] = [-0.40625f],
+        ["CMU3DPlanetRMCRockColourable11"] = [-0.40625f],
+        ["CMU3DPlanetRMCBushl4"] = [-0.40625f],
+        ["CMU3DRMCBushJungle2"] = [-0.4f],
+        ["CMU3DRMCBushJungle3"] = [-0.4f],
+        ["CMU3DRMCBushd1"] = [-0.375f],
+        ["CMU3DPlanetFloraTreeConifertreeconifer02"] = [-0.35f],
+        ["CMU3DPlanetFloraTreeConifertreeconifer03"] = [-0.35f],
+        ["CMU3DPlanetRMCFloraTreeConifer02"] = [-0.35f],
+        ["CMU3DPlanetRMCFloraTreeConifer03"] = [-0.35f],
+        ["CMU3DPlanetDecorStalagmite4"] = [-0.34375f],
+        ["CMU3DPlanetFloraGreyStalagmitegrey_stalagmite4"] = [-0.34375f],
+        ["CMU3DPlanetRMCRock"] = [-0.34375f],
+        ["CMU3DRMCBushJungle1"] = [-0.3375f],
+        ["CMU3DPlanetFloraTreeConifertreeconifer01"] = [-0.31875f],
+        ["CMU3DPlanetRMCFloraTreeConifer01"] = [-0.31875f],
+        ["CMU3DPlanetRMCRockSmart"] = [-0.3125f],
+        ["CMU3DPlanetRMCbushsnowa1"] = [-0.3125f],
+        ["CMU3DPlanetRMCbushsnowa2"] = [-0.3125f],
+        ["CMU3DPlanetRMCbushsnowb1"] = [-0.3125f],
+        ["CMU3DPlanetRMCbushsnowb2"] = [-0.3125f],
+        ["CMU3DPlanetFloraTreeSnowtreesnow02"] = [-0.3f],
+        ["CMU3DPlanetFloraTreeSnowtreesnow03"] = [-0.3f],
+        ["CMU3DPlanetRMCFloraTreePalm01"] = [-0.3f],
+        ["CMU3DPlanetRMCFloraTreePalm02"] = [-0.3f],
+        ["CMU3DPlanetRMCFloraTreeSnow02"] = [-0.3f],
+        ["CMU3DPlanetRMCFloraTreeSnow03"] = [-0.3f],
+        ["CMU3DPlanetDecorStalagmite2"] = [-0.28125f],
+        ["CMU3DPlanetDecorStalagmite6"] = [-0.28125f],
+        ["CMU3DPlanetFloraGreyStalagmitegrey_stalagmite2"] = [-0.28125f],
+        ["CMU3DPlanetFloraGreyStalagmitegrey_stalagmite6"] = [-0.28125f],
+        ["CMU3DPlanetRMCRockColourable10"] = [-0.28125f],
+        ["CMU3DPlanetRMCbushsnowa3"] = [-0.25f],
+        ["CMU3DPlanetRMCbushsnowb3"] = [-0.25f],
+        ["CMU3DPlanetFloraTreeSnowtreesnow01"] = [-0.2375f],
+        ["CMU3DPlanetFloraTreeSnowtreesnow04"] = [-0.2375f],
+        ["CMU3DPlanetFloraTreeSnowtreesnow05"] = [-0.2375f],
+        ["CMU3DPlanetFloraTreeSnowtreesnow06"] = [-0.2375f],
+        ["CMU3DPlanetRMCFloraTreeSnow01"] = [-0.2375f],
+        ["CMU3DPlanetRMCFloraTreeSnow04"] = [-0.2375f],
+        ["CMU3DPlanetRMCFloraTreeSnow05"] = [-0.2375f],
+        ["CMU3DPlanetRMCFloraTreeSnow06"] = [-0.2375f],
+        ["CMU3DPlanetRMCRockColourable6"] = [-0.21875f],
+        ["CMU3DRMCStump1NaturalFinalCloud"] = [-0.20625f],
+        ["CMU3DBrokenTreeStump"] = [-0.20625f],
+        ["CMU3DPlanetRMCRockColourable12"] = [-0.1875f, -0.3125f],
+        ["CMU3DPlanetRMCTreeJoshua1"] = [-0.06875f],
+        ["CMU3DPlanetRMCTreeJoshua2"] = [-0.06875f],
+        ["CMU3DPlanetRMCTreeJoshua3"] = [-0.06875f],
+        ["CMU3DPlanetRMCRockColourable5"] = [0.03125f, -0.25f, -0.25f],
+        ["CMU3DPlanetRMCRockColourable8"] = [0.03125f, -0.1875f, -0.3125f],
+        ["CMU3DPlanetRMCRock07"] = [0.0625f, 0.3125f, 0.3125f, 0.09375f, 0.25f, 0.21875f, -0.4375f],
+        ["CMU3DPlanetRMCRockColourable9"] = [0.09375f, -0.125f, -0.28125f],
+        ["CMU3DPlanetRMCCacti1"] = [0.09375f, 0.0f, -0.4375f],
+        ["CMU3DPlanetRMCCacti2"] = [0.09375f, 0.0f, -0.4375f],
+        ["CMU3DPlanetRMCCactus"] = [0.125f],
+        ["CMU3DPlanetRMCCactus1"] = [0.125f],
+        ["CMU3DPlanetRMCCacti9"] = [0.125f, -0.375f],
+        ["CMU3DPlanetRMCCacti10"] = [0.125f, -0.375f],
+        ["CMU3DPlanetRMCRockColourable7"] = [0.125f, -0.1875f, -0.3125f],
+        ["CMU3DPlanetRMCCacti7"] = [0.1875f],
+        ["CMU3DPlanetRMCCacti8"] = [0.1875f],
+        ["CMU3DPlanetRMCCacti11"] = [0.25f, -0.09375f, -0.03125f, -0.25f, -0.40625f],
+        ["CMU3DPlanetRMCCacti12"] = [0.25f, -0.09375f, -0.03125f, -0.25f, -0.40625f],
+        ["CMU3DPlanetRMCRock04"] = [0.34375f, 0.0f, -0.5f],
     };
 
     private static float? SceneryFoot(ReadOnlySpan<float> feet, string label)
@@ -2885,7 +2931,10 @@ public sealed partial class CMU3DLiveSceneSystem : EntitySystem
             sourceFoot = -.375f;
         // CMU14 - the rotating cacti use their local upright axis for light.
         var rotatingCactus = modelId?.StartsWith("CMU3DPlanetRMCCact", StringComparison.Ordinal) == true;
-        var feet = (yaw == 0 || rotatingCactus) && heightScale == 1f && sourceFoot == null ? SceneryFeet(modelId) : default;
+        ReadOnlySpan<float> feet = default;
+        if ((yaw == 0 || rotatingCactus) && heightScale == 1f && sourceFoot == null &&
+            modelId != null && SceneryFeet.TryGetValue(modelId, out var offsets))
+            feet = offsets;
         // CMU14 - connected terrain has a thin crown above a full-height band.
         // Round the band to a common center and half-height so its base stays on
         // the floor. Keep cutaways, fitted cutouts and distant shells separate.

@@ -2996,35 +2996,35 @@ public sealed partial class CMU3DLiveSceneSystem
             var height = offsets.GetValueOrDefault(unit.Uid).Z;
             if (height <= 0)
                 continue;
-            var peers = group.ToLookup(e => e.ModelId);
-            if (units.Length == 2 && peers.Contains("CMU3DAlmayerTable") && peers.Contains("CMU3DPortableDefibrillator"))
+            IEnumerable<SheetContact> Peers(string id) => group.Where(entry => entry.ModelId == id);
+            if (units.Length == 2 && Peers("CMU3DAlmayerTable").Any() && Peers("CMU3DPortableDefibrillator").Any())
             {
-                var anchor = peers["CMU3DAlmayerTable"].First().Shape.Position - new Vector2(0, .28125f);
+                var anchor = Peers("CMU3DAlmayerTable").First().Shape.Position - new Vector2(0, .28125f);
                 foreach (var row in units)
                 {
                     offsets[row.Shape.Uid] = new(anchor - row.Shape.Position, height);
                     height += row.Shape.Parts.Max(p => p.Max.Z) + .002f;
                 }
             }
-            else if (units.Length == 1 && peers.Contains("CMU3DSteelTable"))
+            else if (units.Length == 1 && Peers("CMU3DSteelTable").Any())
             {
-                var table = peers["CMU3DSteelTable"].First().Shape;
+                var table = Peers("CMU3DSteelTable").First().Shape;
                 offsets[unit.Uid] = new(table.Position - unit.Position, height);
             }
-            else if (units.Length == 1 && peers["CMU3DMapGaugeCMMiniTank"].Count() == 2 &&
-                     peers["CMU3DMapEyewearRMCGlassesReagentHUDGlasses"].Count() == 2)
+            else if (units.Length == 1 && Peers("CMU3DMapGaugeCMMiniTank").Count() == 2 &&
+                     Peers("CMU3DMapEyewearRMCGlassesReagentHUDGlasses").Count() == 2)
             {
-                var top = peers["CMU3DMapEyewearRMCGlassesReagentHUDGlasses"].Max(e =>
+                var top = Peers("CMU3DMapEyewearRMCGlassesReagentHUDGlasses").Max(e =>
                     offsets.GetValueOrDefault(e.Shape.Uid).Z + e.Shape.Parts.Max(p => p.Max.Z));
                 if (top >= height)
                     offsets[unit.Uid] = new(.15625f, -.125f, top + .002f);
             }
-            else if (units.Length == 1 && peers["CMU3DRMCRecharger"].Count() == 1 &&
-                     peers["CMU3DMapSurgeryToolCMBoneGel"].Count() == 1)
+            else if (units.Length == 1 && Peers("CMU3DRMCRecharger").Count() == 1 &&
+                     Peers("CMU3DMapSurgeryToolCMBoneGel").Count() == 1)
             {
-                offsets[peers["CMU3DRMCRecharger"].First().Shape.Uid] = new(0, .3125f, height);
+                offsets[Peers("CMU3DRMCRecharger").First().Shape.Uid] = new(0, .3125f, height);
                 offsets[unit.Uid] = new(0, -.28125f, height);
-                offsets[peers["CMU3DMapSurgeryToolCMBoneGel"].First().Shape.Uid] =
+                offsets[Peers("CMU3DMapSurgeryToolCMBoneGel").First().Shape.Uid] =
                     new(0, -.1875f, height + unit.Parts.Max(p => p.Max.Z) + .002f);
             }
         }
@@ -3078,7 +3078,7 @@ public sealed partial class CMU3DLiveSceneSystem
                          .ThenByDescending(i => stock[i].Shape.Position.X)
                          .ThenBy(i => stock[i].Shape.Position.Y))
             {
-                List<SheetContact> one = [stock[index]];
+                var one = new List<SheetContact>(1) { stock[index] };
                 ClearPropEdges(offsets, one, edges, nearestFirst: true);
                 if (one[0].ModelId == "CMU3DMapStationFoodFoodBowlBigTrash" && one[0].Shape.Yaw == 0 &&
                     one[0].Shape.Position != stock[index].Shape.Position)

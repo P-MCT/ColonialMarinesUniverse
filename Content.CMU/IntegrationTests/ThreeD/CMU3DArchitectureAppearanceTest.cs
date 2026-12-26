@@ -1057,7 +1057,10 @@ public sealed class CMU3DArchitectureAppearanceTest : GameTest
             using var lease = Client.ResolveDependency<CMU3DModelLibrary>().AcquireWorld();
             var sprites = Client.System<SpriteSystem>();
             var models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>().Where(m => m.HunterDeckLight).ToList();
-            Assert.That(models, Has.Count.EqualTo(27));
+            Assert.That(models, Has.Count.EqualTo(29));
+            Assert.That(models.Any(m => m.SourcePrototypes.Length > 0), Is.True, "Missing placed deck lights");
+            Assert.That(models.Any(m => m.ID.EndsWith("OnSocket", StringComparison.Ordinal)), Is.True,
+                "Missing socket variants of the deck lights");
             foreach (var model in models)
             {
                 var uid = CEntMan.Spawn(model.ReferencePrototype!, MapCoordinates.Nullspace);
@@ -1267,7 +1270,9 @@ public sealed class CMU3DArchitectureAppearanceTest : GameTest
             var scene = Client.System<CMU3DLiveSceneSystem>();
             var roots = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>()
                 .Where(m => m.EmptyHullMount && m.SourcePrototypes.Length > 0).ToArray();
-            Assert.That(roots, Has.Length.EqualTo(14));
+            Assert.That(roots, Has.Length.EqualTo(15));
+            Assert.That(roots.Any(m => m.ReferencePrototype == "RMCEngineAttachmentPoint"), Is.True);
+            Assert.That(roots.Any(m => m.ID.StartsWith("CMU3DAttachmentHull", StringComparison.Ordinal)), Is.True);
             foreach (var model in roots)
             {
                 var uid = CEntMan.Spawn(model.ReferencePrototype!, MapCoordinates.Nullspace);

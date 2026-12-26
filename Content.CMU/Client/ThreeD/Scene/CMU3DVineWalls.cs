@@ -281,7 +281,7 @@ internal sealed class CMU3DVineWalls
         }
         if (edge || model == "CMU3DHybrisaFence")
         {
-            Span<float> lifts = stackalloc float[1024];
+            Span<float> lifts = new float[1024];
             for (var y=0; y<32; y++)
             for (var x=0; x<32; x++)
             {
@@ -542,8 +542,7 @@ internal sealed class CMU3DVineWalls
     {
         var stem = boxes[layers[0]];
         var floor = stem.Center.Z-stem.HalfSize.Z-.012f;
-        Span<float> tops = stackalloc float[16];
-        tops.Clear();
+        var tops = new float[16];
         var found = false;
         foreach (var part in boxes)
         {
@@ -562,7 +561,7 @@ internal sealed class CMU3DVineWalls
         }
         if (!found)
             return;
-        Span<float> lifts = stackalloc float[1024];
+        Span<float> lifts = new float[1024];
         foreach (var i in layers)
         {
             var c = (int)MathF.Round(MathF.Cos(boxes[i].Yaw));
@@ -660,8 +659,7 @@ internal sealed class CMU3DVineWalls
         if (count != expectedParts)
             return;
         var baseHeight = stem.Center.Z-stem.HalfSize.Z;
-        Span<float> lifts = stackalloc float[1024];
-        lifts.Clear();
+        Span<float> lifts = new float[1024];
         foreach (var (left,right,top,bottom,height) in bands)
         {
             for (var y=top; y<bottom; y++)
