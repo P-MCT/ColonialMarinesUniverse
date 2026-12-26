@@ -115,6 +115,9 @@ try {
     # Asymmetric source pixels exercise atlas row addressing, cutouts and room-side mirroring.
     $surfaceType = $content.GetType('Content.Client.CMU14.ThreeD.Scene.CMU3DSceneSurfaces', $true)
     $surfaces = [Activator]::CreateInstance($surfaceType)
+    # The packed floor projection uses an independent 16-bit tile index.
+    $addImage = $surfaceType.GetMethod('AddImage', [Reflection.BindingFlags]'NonPublic, Instance')
+    $tileOffset = $surfaceType.GetField('TileOffset', [Reflection.BindingFlags]'NonPublic, Static').GetRawConstantValue()
     $pixelType = $surfaceType.GetMethod('Add').GetParameters()[3].ParameterType.GetElementType()
     $pixelConstructor = $pixelType.GetConstructor(@([byte], [byte], [byte], [byte]))
     $pixels = [Array]::CreateInstance($pixelType, 4)
@@ -130,8 +133,9 @@ try {
             $slotPixels[2] = $pixels[0]
         }
         $surfaceType.GetMethod('Add').Invoke($surfaces, @([ushort]$slot, 2, 2, $slotPixels)) | Out-Null
+        $addImage.Invoke($surfaces, @(($tileOffset + $slot), 2, 2, $slotPixels)) | Out-Null
     }
-    if ($surfaces.Width * $surfaces.Height -gt 16) {
+    if ($surfaces.Width * $surfaces.Height -gt 32) {
         throw 'Sparse surface IDs must not reserve unused texture cells.'
     }
     $white = $colorConstructor.Invoke(@([float]1, [float]1, [float]1, [float]1))
@@ -488,7 +492,8 @@ try {
         $alphaSurfaces = [Activator]::CreateInstance($surfaceType)
         $alphaPixels = [Array]::CreateInstance($pixelType, 1)
         $alphaPixels.SetValue($pixelConstructor.Invoke(@([byte]255,[byte]0,[byte]0,[byte]$case[0])),0)
-        $surfaceType.GetMethod('Add').Invoke($alphaSurfaces,@([ushort]1,1,1,$alphaPixels)) | Out-Null
+        $alphaSlot = if ($isFloor) { $tileOffset + 1 } else { 1 }
+        $addImage.Invoke($alphaSurfaces,@($alphaSlot,1,1,$alphaPixels)) | Out-Null
         $paint = $colorConstructor.Invoke(@([float]1,[float]1,[float]1,[float]$case[1]))
         $alphaBoxes = [Array]::CreateInstance($boxType,2)
         $alphaBoxes.SetValue($constructor.Invoke(@([System.Numerics.Vector3]::new(0,.5,1.3),

@@ -124,12 +124,13 @@ def render_smoke(gl, program, smoke, native_srgb, uniform_buffers):
         upload_texture(atlas_width,atlas_height,bytes(atlas))
         uniform1i(uniform('sceneSurfaces'),3)
         uniform2f(uniform('surfaceAtlasSize'),atlas_width,atlas_height)
-        info = base64.b64decode(smoke['surfaceInformation'], validate=True) if 'surfaceInformation' in smoke else bytes(4096*4*32)
+        info_height = 64  # Model and tile dimensions followed by their packed origins.
+        info = base64.b64decode(smoke['surfaceInformation'], validate=True) if 'surfaceInformation' in smoke else bytes(4096 * 4 * info_height)
         info_stride = 4096 * 4
-        if len(info) != info_stride * 32:
+        if len(info) != info_stride * info_height:
             raise RuntimeError('Unexpected actual surface information dimensions.')
         active_texture(0x84C4)
-        upload_texture(4096, 32, b''.join(info[row*info_stride:(row+1)*info_stride] for row in reversed(range(32))))
+        upload_texture(4096, info_height, b''.join(info[row*info_stride:(row+1)*info_stride] for row in reversed(range(info_height))))
         uniform1i(uniform('sceneSurfaceInfo'),4)
         for name, key in (('cameraOrigin', 'origin'), ('cameraForward', 'forward'), ('cameraRight', 'right'), ('cameraUp', 'up')):
             uniform3f(uniform(name), *smoke[key])
