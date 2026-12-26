@@ -22,7 +22,7 @@ public sealed class CMU3DDressingTest : GameTest
             var scene = Client.System<CMU3DLiveSceneSystem>();
             var models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>()
                 .Where(m => m.ID.StartsWith("CMU3DMapDressing", StringComparison.Ordinal)).ToArray();
-            Assert.That(models, Has.Length.EqualTo(8));
+            Assert.That(models, Has.Length.EqualTo(9));
             foreach (var model in models)
             {
                 var owner = model.ReferencePrototype!;

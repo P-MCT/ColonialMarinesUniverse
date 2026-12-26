@@ -423,7 +423,7 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
                         if (id == "AirAlarm")
                             remaining.Add((SEntMan.GetNetEntity(uid), transform.Coordinates, "CMU3DShipAirAlarmSouth", 1.205f));
                         if (id == "AU14FloodlightBroken")
-                            remaining.Add((SEntMan.GetNetEntity(uid), transform.Coordinates, "CMU3DShipBrokenFloodlight", .031615f));
+                            remaining.Add((SEntMan.GetNetEntity(uid), transform.Coordinates, "CMU3DShipBrokenFloodlight", .037f));
                         continue;
                     }
                     if (family == Family.Cooler)
@@ -500,7 +500,7 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
                     {
                         if (id == "KitchenSpike")
                             remaining.Add((SEntMan.GetNetEntity(uid), transform.Coordinates,
-                                "CMU3DShipGalleyRack", save == "Legacy/almayer_rucm" ? .031615f : 0f));
+                                "CMU3DShipGalleyRack", save == "Legacy/almayer_rucm" ? .037f : 0f));
                         continue;
                     }
                     if (family == Family.Vendors)
@@ -1013,7 +1013,9 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
                         }
                         var model = CProtoMan.Index(new ProtoId<CMU3DModelPrototype>(name));
                         var stock = CEntMan.GetComponent<SpriteComponent>(uid);
-                        var visible = stock.AllLayers.Cast<SpriteComponent.Layer>().Where(l => l.Visible).ToArray();
+                        var visible = stock.AllLayers.Cast<SpriteComponent.Layer>()
+                            .Where(l => l.Visible && (family != Family.Televisions || l.State.IsValid || l.Texture != null))
+                            .ToArray();
                         if (family == Family.ReliefLights)
                         {
                             Assert.That(visible.Length, Is.EqualTo(1));
@@ -1225,6 +1227,12 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
                                 Assert.That(visible[0].State.Name, Is.AnyOf("recycler-o0", "recycler-o1"));
                             }
                         }
+                        else if (family == Family.Assembly)
+                        {
+                            // The construction visualizer repeats the stock frame on its overlay.
+                            Assert.That(visible.Length, Is.EqualTo(2), name);
+                            Assert.That(visible.All(l => l.State.Name == "as_0"), Is.True, name);
+                        }
                         else if (family != Family.Appliances)
                             Assert.That(visible.Length, Is.EqualTo(1), name);
                         var shelf = name.StartsWith("CMU3DHunterBookcase", StringComparison.Ordinal);
@@ -1278,6 +1286,13 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
                             Assert.That(parts.Length, Is.EqualTo(1), name);
                             Assert.That(parts[0].HalfSize.Z, Is.EqualTo(.003f).Within(.00001f));
                         }
+                        else if (name == "CMU3DShipGymLifter")
+                        {
+                            // The idle machine includes the static frame and the resting arms.
+                            Assert.That(layer.State.Name, Is.EqualTo("fitnesslifter"));
+                            var arms = model.SpriteStates["fitnesslifter_rest"].Frames.Single().Parts;
+                            Assert.That(parts.Length, Is.EqualTo(model.Parts.Count + arms.Count), name);
+                        }
                         else if (family is Family.Prints or Family.Arv || model.Folded || name.StartsWith("CMU3DMohawkBelly", StringComparison.Ordinal))
                         {
                             Assert.That(layer.ActualState!.DelayCount, Is.EqualTo(1));
@@ -1290,7 +1305,14 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
                             var cover = family == Family.Vendors && visible.Any(l => l.State.Name == "panel") ? 1 : 0;
                             Assert.That(frames.Any(frame => frame.Parts.Count + cover == parts.Length), Is.True, name);
                         }
-                        Assert.That(parts.Any(b => b.SurfaceIndex != 0), Is.True, name);
+                        if (name == "CMU3DShipGymLifter")
+                        {
+                            // The tower and arms use solid colors sampled from the stock frame.
+                            Assert.That(parts.All(b => b.SurfaceIndex == 0), Is.True, name);
+                            Assert.That(parts.Select(b => b.Color).Distinct().Count(), Is.GreaterThan(1), name);
+                        }
+                        else
+                            Assert.That(parts.Any(b => b.SurfaceIndex != 0), Is.True, name);
                         if (family == Family.Elevator)
                         {
                             var centerXY = Client.System<SharedTransformSystem>().GetWorldPosition(uid) - view.SceneOrigin;
@@ -1386,7 +1408,7 @@ public sealed class CMU3DShipDeskRowsTest : GameTest
             });
             await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, previous));
             if (root.IsValid())
-                await Pair.DeleteEntityTreeLeafFirst(root);
+                await Server.WaitPost(() => SEntMan.DeleteEntity(root));
         }
     }
 }

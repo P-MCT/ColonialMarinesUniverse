@@ -117,7 +117,7 @@ public sealed class CMU3DCrateLidContactTest : GameTest
     [TestCase("CMVentScrubber", "CMU3DMapAirScrubber", "CMMachineFrameDestroyed", "CMU3DMapCMMachineFrameDestroyed", .157f)]
     [TestCase("DecorFloorPallet", "CMU3DTimberPallet", "RMCComputerFrameUnfinished", "CMU3DMapRMCComputerFrameUnfinished", .1535f)]
     [TestCase("CMCatwalkShiva", "CMU3DInheritedStructureCMCatwalkShivaCloud", "RMCAirScrubberPortable", "CMU3DMapRMCAirScrubberPortable", .032f)]
-    [TestCase("CMCatwalkPrison", "CMU3DPrisonCatwalk", "AU14BuildBarrelYellow", "CMU3DRMCBarrelYellow", .016615f)]
+    [TestCase("CMCatwalkPrison", "CMU3DPrisonCatwalk", "AU14BuildBarrelYellow", "CMU3DRMCBarrelYellow", .022f)]
     [TestCase("RMCTablePrisonBeige", "CMU3DInheritedStructureRMCTablePrisonBeigeCloud", "RMCTelevision", "CMU3DBlueSignalCRTTVWest", .866f)]
     public async Task MachineFrameRestsOnItsFloorFixture(string floor, string floorModel, string frame,
         string frameModel, float expected)

@@ -21,7 +21,7 @@ public sealed class CMU3DMusicTest : GameTest
             var scene = Client.System<CMU3DLiveSceneSystem>();
             var models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>()
                 .Where(m => m.ID.StartsWith("CMU3DMapMusic", StringComparison.Ordinal)).ToArray();
-            Assert.That(models, Has.Length.EqualTo(12));
+            Assert.That(models, Has.Length.EqualTo(16));
             foreach (var model in models)
             foreach (var owner in model.SourcePrototypes)
             {

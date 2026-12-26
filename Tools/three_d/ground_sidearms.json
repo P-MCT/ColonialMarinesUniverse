@@ -123,13 +123,16 @@
     "rsi": "_RMC14/Objects/Weapons/Guns/Pistols/m77.rsi",
     "states": [
       "base",
-      "icon"
+      "bolt-open",
+      "icon",
+      "mag-0"
     ],
     "hashes": {
       "meta.json": "173df8da7629a4fdcff6346196f833e5a7155dbf443ed096f988e50737d23c48",
       "base.png": "42bfac1cce3cf002653756a0cc2ef9780385cbb7ad28a75d9dc220c7b369b360",
       "icon.png": "42bfac1cce3cf002653756a0cc2ef9780385cbb7ad28a75d9dc220c7b369b360",
-      "mag-0.png": "c7c7c30475a0ccf6203a93d0ad3ab4dcda907cfc2ea2c48e88cb654eb067355b"
+      "mag-0.png": "c7c7c30475a0ccf6203a93d0ad3ab4dcda907cfc2ea2c48e88cb654eb067355b",
+      "bolt-open.png": "4a87ecbd3d742612f08436815faf42d6668fc4d9ee7f979f6112c77f48be7373"
     }
   },
   "RMCWeaponPistolM77Empty": {
@@ -137,13 +140,16 @@
     "rsi": "_RMC14/Objects/Weapons/Guns/Pistols/m77.rsi",
     "states": [
       "base",
-      "icon"
+      "bolt-open",
+      "icon",
+      "mag-0"
     ],
     "hashes": {
       "meta.json": "173df8da7629a4fdcff6346196f833e5a7155dbf443ed096f988e50737d23c48",
       "base.png": "42bfac1cce3cf002653756a0cc2ef9780385cbb7ad28a75d9dc220c7b369b360",
       "icon.png": "42bfac1cce3cf002653756a0cc2ef9780385cbb7ad28a75d9dc220c7b369b360",
-      "mag-0.png": "c7c7c30475a0ccf6203a93d0ad3ab4dcda907cfc2ea2c48e88cb654eb067355b"
+      "mag-0.png": "c7c7c30475a0ccf6203a93d0ad3ab4dcda907cfc2ea2c48e88cb654eb067355b",
+      "bolt-open.png": "4a87ecbd3d742612f08436815faf42d6668fc4d9ee7f979f6112c77f48be7373"
     }
   },
   "RMCWeaponPistolMK45": {
@@ -187,7 +193,7 @@
       "mag-0"
     ],
     "hashes": {
-      "meta.json": "bcf3989acdc597106e463058b9b96f124ff634c56da3eddaf799ace9dccb5c3f",
+      "meta.json": "fe191ca657f3a0c2ad552943f892bae46f1d97194631711cf3ea08502a1866a9",
       "icon.png": "423474944af465cfd34dadf0438cfef8b3e31b42acfb12902133c4ebb34e20ad",
       "bolt-open.png": "935eb69117685649adcd681083f56bf86e94c5e93e84d17e73631af88087229a",
       "base.png": "6a2bcf47bcd3d2dbbb15ca2e8abd8431d2b8bdb2b49dbc9c5122df2cc67cda86",
@@ -204,7 +210,7 @@
       "mag-0"
     ],
     "hashes": {
-      "meta.json": "bcf3989acdc597106e463058b9b96f124ff634c56da3eddaf799ace9dccb5c3f",
+      "meta.json": "fe191ca657f3a0c2ad552943f892bae46f1d97194631711cf3ea08502a1866a9",
       "icon.png": "423474944af465cfd34dadf0438cfef8b3e31b42acfb12902133c4ebb34e20ad",
       "bolt-open.png": "935eb69117685649adcd681083f56bf86e94c5e93e84d17e73631af88087229a",
       "base.png": "6a2bcf47bcd3d2dbbb15ca2e8abd8431d2b8bdb2b49dbc9c5122df2cc67cda86",

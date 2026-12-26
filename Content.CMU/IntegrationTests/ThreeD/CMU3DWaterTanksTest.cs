@@ -22,7 +22,10 @@ public sealed class CMU3DWaterTanksTest : GameTest
             var uid = CEntMan.Spawn(prototype, MapCoordinates.Nullspace);
             try
             {
-                var model = CProtoMan.Index<CMU3DModelPrototype>("CMU3DMapWaterTank" + prototype);
+                var highCapacity = prototype == "WaterTankHighCapacity";
+                var model = CProtoMan.Index<CMU3DModelPrototype>(highCapacity
+                    ? "CMU3DShipWaterCart"
+                    : "CMU3DMapWaterTank" + prototype);
                 var appearance = Client.System<AppearanceSystem>();
                 var scene = Client.System<CMU3DLiveSceneSystem>();
                 var sprite = CEntMan.GetComponent<SpriteComponent>(uid);
@@ -32,8 +35,12 @@ public sealed class CMU3DWaterTanksTest : GameTest
                     appearance.SetData(uid, SolutionContainerVisuals.FillFraction, fraction);
                     appearance.SetData(uid, SolutionContainerVisuals.Color, Color.Red);
                     appearance.OnChangeData(uid, sprite);
-                    Assert.That(scene.TrySolutionGlassParts(uid, sprite, model, 0, out var parts, out var key, out _), Is.True);
-                    Assert.That(parts.Any(p => p.Label == "Water level"), Is.EqualTo(level > 0));
+                    var matched = highCapacity
+                        ? scene.TryHunterTank(uid, sprite, model, out var parts, out var key)
+                        : scene.TrySolutionGlassParts(uid, sprite, model, 0, out parts, out key, out _);
+                    Assert.That(matched, Is.True, $"{prototype} at {level}");
+                    var label = highCapacity ? "fill" : "Water level";
+                    Assert.That(parts.Any(p => p.Label == label), Is.EqualTo(level > 0));
                     if (level > 0)
                         Assert.That(key, Does.Contain(prefix + level));
                 }

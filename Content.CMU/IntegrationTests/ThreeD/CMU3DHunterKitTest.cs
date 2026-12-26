@@ -25,7 +25,7 @@ public sealed class CMU3DHunterKitTest : GameTest
             var scene = Client.System<CMU3DLiveSceneSystem>();
             var models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>()
                 .Where(m => m.ID.StartsWith("CMU3DMapHunterKit", StringComparison.Ordinal)).ToArray();
-            Assert.That(models, Has.Length.EqualTo(25));
+            Assert.That(models, Has.Length.EqualTo(32));
             foreach (var model in models)
             {
                 var owner = model.ReferencePrototype!;

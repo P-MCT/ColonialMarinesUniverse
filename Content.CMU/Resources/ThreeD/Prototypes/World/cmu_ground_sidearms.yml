@@ -6446,6 +6446,231 @@
           surfaceAxis: XY
       delays:
       - 1
+    bolt-open:
+      frames:
+      - parts:
+        - label: Upper body
+          min: -0.46875,0.09375,0.01953125
+          max: -0.4375,0.15625,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.15625,0.01953125
+          max: -0.40625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.125,0.01171875
+          max: 0.15625,0.15625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63382
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.4375,0.09375,0.01953125
+          max: -0.34375,0.125,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63383
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.1875,0.01953125
+          max: -0.3125,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60195
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.15625,0.01171875
+          max: -0.3125,0.1875,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60196
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.09375,0.01171875
+          max: 0.15625,0.125,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63384
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.03125,0.01953125
+          max: -0.3125,0.09375,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63385
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.34375,-0.25,0.0078125
+          max: -0.3125,-0.15625,0.09375
+          color: '#0F1013'
+        - label: Upper body
+          min: -0.3125,0.15625,0.01953125
+          max: 0.0625,0.1875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63386
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.3125,0.03125,0.01171875
+          max: 0,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63387
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.3125,0,0.03125
+          max: -0.25,0.03125,0.0703125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.3125,-0.15625,0.0078125
+          max: -0.28125,-0.09375,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.3125,-0.21875,0
+          max: -0.28125,-0.15625,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.3125,-0.25,0.0078125
+          max: -0.28125,-0.21875,0.09375
+          color: '#0F1013'
+        - label: Grip
+          min: -0.28125,-0.09375,0.0078125
+          max: -0.25,-0.03125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60193
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.1875,0
+          max: -0.15625,-0.09375,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63388
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.21875,0.0078125
+          max: -0.15625,-0.1875,0.09375
+          color: '#0F1013'
+        - label: Frame
+          min: -0.25,0,0.015625
+          max: -0.03125,0.03125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60197
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.25,-0.03125,0.03125
+          max: -0.21875,0,0.0703125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.25,-0.09375,0
+          max: -0.125,-0.03125,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60198
+          surfaceAxis: XY
+        - label: Frame
+          min: -0.21875,-0.03125,0.015625
+          max: -0.03125,0,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60199
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.15625,-0.125,0
+          max: -0.125,-0.09375,0.1015625
+          color: '#2B2626'
+        - label: Grip
+          min: -0.15625,-0.1875,0.0078125
+          max: -0.125,-0.125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.125,-0.0625,0
+          max: -0.09375,-0.03125,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.125,-0.125,0.0078125
+          max: -0.09375,-0.0625,0.09375
+          color: '#0F1013'
+        - label: Trim
+          min: -0.09375,-0.0625,0.03125
+          max: 0.0625,-0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63389
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.03125,-0.03125,0.03125
+          max: 0,0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60211
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0,0.0625,0.01171875
+          max: 0.15625,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60056
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0,0.03125,0.01953125
+          max: 0.0625,0.0625,0.08203125
+          color: '#0E0E0E'
+        - label: Upper body
+          min: 0.0625,0.1875,0.01953125
+          max: 0.15625,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60207
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.0625,0.15625,0.01171875
+          max: 0.125,0.1875,0.08984375
+          color: '#434346'
+        - label: Upper body
+          min: 0.0625,0.03125,0.01171875
+          max: 0.15625,0.0625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63390
+          surfaceAxis: XY
+        - label: Trim
+          min: 0.0625,-0.03125,0.03125
+          max: 0.09375,0.03125,0.0703125
+          color: '#0E0E0E'
+        - label: Trim
+          min: 0.09375,0,0.03125
+          max: 0.1875,0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63391
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.125,0.15625,0.01953125
+          max: 0.15625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: 0.15625,0.125,0.0234375
+          max: 0.3125,0.15625,0.078125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63392
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.15625,0.03125,0.015625
+          max: 0.1875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63393
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.1875,0.0625,0.015625
+          max: 0.21875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63394
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.1875,0.03125,0.0234375
+          max: 0.21875,0.0625,0.078125
+          color: '#0F1013'
+        - label: Upper body
+          min: 0.21875,0.09375,0.015625
+          max: 0.25,0.125,0.0859375
+          color: '#232325'
+        - label: Upper body
+          min: 0.21875,0.0625,0.0234375
+          max: 0.25,0.09375,0.078125
+          color: '#141414'
+        - label: Upper body
+          min: 0.25,0.09375,0.0234375
+          max: 0.3125,0.125,0.078125
+          color: '#232325'
+      delays:
+      - 1
     icon:
       frames:
       - parts:
@@ -6681,6 +6906,253 @@
           color: '#FFFFFF'
           surface: CMU3DSidearmArt60211
           surfaceAxis: XY
+      delays:
+      - 1
+    mag-0:
+      frames:
+      - parts:
+        - label: Upper body
+          min: -0.46875,0.09375,0.01953125
+          max: -0.4375,0.15625,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.15625,0.01953125
+          max: -0.40625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.125,0.01171875
+          max: 0.15625,0.15625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63382
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.4375,0.09375,0.01953125
+          max: -0.34375,0.125,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63383
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.1875,0.01953125
+          max: -0.3125,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60195
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.15625,0.01171875
+          max: -0.3125,0.1875,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60196
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.09375,0.01171875
+          max: 0.15625,0.125,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63384
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.03125,0.01953125
+          max: -0.3125,0.09375,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63385
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.34375,-0.25,0.0078125
+          max: -0.3125,-0.15625,0.09375
+          color: '#0F1013'
+        - label: Upper body
+          min: -0.3125,0.15625,0.01953125
+          max: 0.0625,0.1875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63386
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.3125,0.03125,0.01171875
+          max: 0,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63387
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.3125,0,0.01953125
+          max: -0.25,0.03125,0.08203125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.3125,-0.15625,0.0078125
+          max: -0.28125,-0.09375,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.3125,-0.25,0
+          max: -0.1875,-0.15625,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60190
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.3125,-0.28125,0.0078125
+          max: -0.125,-0.25,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60191
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.09375,0.0078125
+          max: -0.25,-0.03125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60193
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.15625,0
+          max: -0.15625,-0.09375,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60194
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.25,0,0.01171875
+          max: -0.03125,0.03125,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60197
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.25,-0.03125,0.03125
+          max: -0.21875,0,0.0703125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.25,-0.09375,0
+          max: -0.125,-0.03125,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60198
+          surfaceAxis: XY
+        - label: Frame
+          min: -0.21875,-0.03125,0.015625
+          max: -0.03125,0,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60199
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.1875,-0.1875,0
+          max: -0.15625,-0.15625,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.1875,-0.21875,0.0078125
+          max: -0.15625,-0.1875,0.09375
+          color: '#0F1013'
+        - label: Grip
+          min: -0.1875,-0.25,0
+          max: -0.15625,-0.21875,0.1015625
+          color: '#434346'
+        - label: Grip
+          min: -0.15625,-0.125,0
+          max: -0.125,-0.09375,0.1015625
+          color: '#2B2626'
+        - label: Grip
+          min: -0.15625,-0.1875,0.0078125
+          max: -0.125,-0.125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.15625,-0.25,0.0078125
+          max: -0.125,-0.21875,0.09375
+          color: '#232325'
+        - label: Grip
+          min: -0.125,-0.0625,0
+          max: -0.09375,-0.03125,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.125,-0.125,0.0078125
+          max: -0.09375,-0.0625,0.09375
+          color: '#0F1013'
+        - label: Trim
+          min: -0.09375,-0.0625,0.03125
+          max: 0.0625,-0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63389
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.03125,0,0.01953125
+          max: 0,0.03125,0.08203125
+          color: '#232325'
+        - label: Trim
+          min: -0.03125,-0.03125,0.03125
+          max: 0,0,0.0703125
+          color: '#434346'
+        - label: Upper body
+          min: 0,0.0625,0.01171875
+          max: 0.15625,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60056
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0,0.03125,0.01953125
+          max: 0.0625,0.0625,0.08203125
+          color: '#0E0E0E'
+        - label: Upper body
+          min: 0.0625,0.1875,0.01953125
+          max: 0.15625,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60207
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.0625,0.15625,0.01171875
+          max: 0.125,0.1875,0.08984375
+          color: '#434346'
+        - label: Upper body
+          min: 0.0625,0.03125,0.01171875
+          max: 0.15625,0.0625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63390
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.0625,0,0.01953125
+          max: 0.15625,0.03125,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60181
+          surfaceAxis: XY
+        - label: Trim
+          min: 0.0625,-0.03125,0.03125
+          max: 0.09375,0,0.0703125
+          color: '#0E0E0E'
+        - label: Upper body
+          min: 0.125,0.15625,0.01953125
+          max: 0.15625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: 0.15625,0.125,0.0234375
+          max: 0.3125,0.15625,0.078125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63392
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.15625,0.03125,0.015625
+          max: 0.1875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63393
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.15625,0,0.0234375
+          max: 0.1875,0.03125,0.078125
+          color: '#0F1013'
+        - label: Upper body
+          min: 0.1875,0.0625,0.015625
+          max: 0.21875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63394
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.1875,0.03125,0.0234375
+          max: 0.21875,0.0625,0.078125
+          color: '#0F1013'
+        - label: Upper body
+          min: 0.21875,0.09375,0.015625
+          max: 0.25,0.125,0.0859375
+          color: '#232325'
+        - label: Upper body
+          min: 0.21875,0.0625,0.0234375
+          max: 0.25,0.09375,0.078125
+          color: '#141414'
+        - label: Upper body
+          min: 0.25,0.09375,0.0234375
+          max: 0.3125,0.125,0.078125
+          color: '#232325'
       delays:
       - 1
   description: Stock ground layers. Depth inferred from the silhouette. See SOURCES_GROUND_SIDEARMS.md.
@@ -7169,6 +7641,231 @@
           surfaceAxis: XY
       delays:
       - 1
+    bolt-open:
+      frames:
+      - parts:
+        - label: Upper body
+          min: -0.46875,0.09375,0.01953125
+          max: -0.4375,0.15625,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.15625,0.01953125
+          max: -0.40625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.125,0.01171875
+          max: 0.15625,0.15625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63382
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.4375,0.09375,0.01953125
+          max: -0.34375,0.125,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63383
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.1875,0.01953125
+          max: -0.3125,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60195
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.15625,0.01171875
+          max: -0.3125,0.1875,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60196
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.09375,0.01171875
+          max: 0.15625,0.125,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63384
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.03125,0.01953125
+          max: -0.3125,0.09375,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63385
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.34375,-0.25,0.0078125
+          max: -0.3125,-0.15625,0.09375
+          color: '#0F1013'
+        - label: Upper body
+          min: -0.3125,0.15625,0.01953125
+          max: 0.0625,0.1875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63386
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.3125,0.03125,0.01171875
+          max: 0,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63387
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.3125,0,0.03125
+          max: -0.25,0.03125,0.0703125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.3125,-0.15625,0.0078125
+          max: -0.28125,-0.09375,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.3125,-0.21875,0
+          max: -0.28125,-0.15625,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.3125,-0.25,0.0078125
+          max: -0.28125,-0.21875,0.09375
+          color: '#0F1013'
+        - label: Grip
+          min: -0.28125,-0.09375,0.0078125
+          max: -0.25,-0.03125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60193
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.1875,0
+          max: -0.15625,-0.09375,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63388
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.21875,0.0078125
+          max: -0.15625,-0.1875,0.09375
+          color: '#0F1013'
+        - label: Frame
+          min: -0.25,0,0.015625
+          max: -0.03125,0.03125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60197
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.25,-0.03125,0.03125
+          max: -0.21875,0,0.0703125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.25,-0.09375,0
+          max: -0.125,-0.03125,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60198
+          surfaceAxis: XY
+        - label: Frame
+          min: -0.21875,-0.03125,0.015625
+          max: -0.03125,0,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60199
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.15625,-0.125,0
+          max: -0.125,-0.09375,0.1015625
+          color: '#2B2626'
+        - label: Grip
+          min: -0.15625,-0.1875,0.0078125
+          max: -0.125,-0.125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.125,-0.0625,0
+          max: -0.09375,-0.03125,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.125,-0.125,0.0078125
+          max: -0.09375,-0.0625,0.09375
+          color: '#0F1013'
+        - label: Trim
+          min: -0.09375,-0.0625,0.03125
+          max: 0.0625,-0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63389
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.03125,-0.03125,0.03125
+          max: 0,0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60211
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0,0.0625,0.01171875
+          max: 0.15625,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60056
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0,0.03125,0.01953125
+          max: 0.0625,0.0625,0.08203125
+          color: '#0E0E0E'
+        - label: Upper body
+          min: 0.0625,0.1875,0.01953125
+          max: 0.15625,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60207
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.0625,0.15625,0.01171875
+          max: 0.125,0.1875,0.08984375
+          color: '#434346'
+        - label: Upper body
+          min: 0.0625,0.03125,0.01171875
+          max: 0.15625,0.0625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63390
+          surfaceAxis: XY
+        - label: Trim
+          min: 0.0625,-0.03125,0.03125
+          max: 0.09375,0.03125,0.0703125
+          color: '#0E0E0E'
+        - label: Trim
+          min: 0.09375,0,0.03125
+          max: 0.1875,0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63391
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.125,0.15625,0.01953125
+          max: 0.15625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: 0.15625,0.125,0.0234375
+          max: 0.3125,0.15625,0.078125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63392
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.15625,0.03125,0.015625
+          max: 0.1875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63393
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.1875,0.0625,0.015625
+          max: 0.21875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63394
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.1875,0.03125,0.0234375
+          max: 0.21875,0.0625,0.078125
+          color: '#0F1013'
+        - label: Upper body
+          min: 0.21875,0.09375,0.015625
+          max: 0.25,0.125,0.0859375
+          color: '#232325'
+        - label: Upper body
+          min: 0.21875,0.0625,0.0234375
+          max: 0.25,0.09375,0.078125
+          color: '#141414'
+        - label: Upper body
+          min: 0.25,0.09375,0.0234375
+          max: 0.3125,0.125,0.078125
+          color: '#232325'
+      delays:
+      - 1
     icon:
       frames:
       - parts:
@@ -7406,32 +8103,319 @@
           surfaceAxis: XY
       delays:
       - 1
+    mag-0:
+      frames:
+      - parts:
+        - label: Upper body
+          min: -0.46875,0.09375,0.01953125
+          max: -0.4375,0.15625,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.15625,0.01953125
+          max: -0.40625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: -0.4375,0.125,0.01171875
+          max: 0.15625,0.15625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63382
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.4375,0.09375,0.01953125
+          max: -0.34375,0.125,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63383
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.1875,0.01953125
+          max: -0.3125,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60195
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.40625,0.15625,0.01171875
+          max: -0.3125,0.1875,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60196
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.09375,0.01171875
+          max: 0.15625,0.125,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63384
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.34375,0.03125,0.01953125
+          max: -0.3125,0.09375,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63385
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.34375,-0.25,0.0078125
+          max: -0.3125,-0.15625,0.09375
+          color: '#0F1013'
+        - label: Upper body
+          min: -0.3125,0.15625,0.01953125
+          max: 0.0625,0.1875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63386
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.3125,0.03125,0.01171875
+          max: 0,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63387
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.3125,0,0.01953125
+          max: -0.25,0.03125,0.08203125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.3125,-0.15625,0.0078125
+          max: -0.28125,-0.09375,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.3125,-0.25,0
+          max: -0.1875,-0.15625,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60190
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.3125,-0.28125,0.0078125
+          max: -0.125,-0.25,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60191
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.09375,0.0078125
+          max: -0.25,-0.03125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60193
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.28125,-0.15625,0
+          max: -0.15625,-0.09375,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60194
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.25,0,0.01171875
+          max: -0.03125,0.03125,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60197
+          surfaceAxis: XY
+        - label: Trim
+          min: -0.25,-0.03125,0.03125
+          max: -0.21875,0,0.0703125
+          color: '#0F1013'
+        - label: Grip
+          min: -0.25,-0.09375,0
+          max: -0.125,-0.03125,0.1015625
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60198
+          surfaceAxis: XY
+        - label: Frame
+          min: -0.21875,-0.03125,0.015625
+          max: -0.03125,0,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60199
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.1875,-0.1875,0
+          max: -0.15625,-0.15625,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.1875,-0.21875,0.0078125
+          max: -0.15625,-0.1875,0.09375
+          color: '#0F1013'
+        - label: Grip
+          min: -0.1875,-0.25,0
+          max: -0.15625,-0.21875,0.1015625
+          color: '#434346'
+        - label: Grip
+          min: -0.15625,-0.125,0
+          max: -0.125,-0.09375,0.1015625
+          color: '#2B2626'
+        - label: Grip
+          min: -0.15625,-0.1875,0.0078125
+          max: -0.125,-0.125,0.09375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60189
+          surfaceAxis: XY
+        - label: Grip
+          min: -0.15625,-0.25,0.0078125
+          max: -0.125,-0.21875,0.09375
+          color: '#232325'
+        - label: Grip
+          min: -0.125,-0.0625,0
+          max: -0.09375,-0.03125,0.1015625
+          color: '#141414'
+        - label: Grip
+          min: -0.125,-0.125,0.0078125
+          max: -0.09375,-0.0625,0.09375
+          color: '#0F1013'
+        - label: Trim
+          min: -0.09375,-0.0625,0.03125
+          max: 0.0625,-0.03125,0.0703125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63389
+          surfaceAxis: XY
+        - label: Upper body
+          min: -0.03125,0,0.01953125
+          max: 0,0.03125,0.08203125
+          color: '#232325'
+        - label: Trim
+          min: -0.03125,-0.03125,0.03125
+          max: 0,0,0.0703125
+          color: '#434346'
+        - label: Upper body
+          min: 0,0.0625,0.01171875
+          max: 0.15625,0.09375,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60056
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0,0.03125,0.01953125
+          max: 0.0625,0.0625,0.08203125
+          color: '#0E0E0E'
+        - label: Upper body
+          min: 0.0625,0.1875,0.01953125
+          max: 0.15625,0.21875,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60207
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.0625,0.15625,0.01171875
+          max: 0.125,0.1875,0.08984375
+          color: '#434346'
+        - label: Upper body
+          min: 0.0625,0.03125,0.01171875
+          max: 0.15625,0.0625,0.08984375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63390
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.0625,0,0.01953125
+          max: 0.15625,0.03125,0.08203125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt60181
+          surfaceAxis: XY
+        - label: Trim
+          min: 0.0625,-0.03125,0.03125
+          max: 0.09375,0,0.0703125
+          color: '#0E0E0E'
+        - label: Upper body
+          min: 0.125,0.15625,0.01953125
+          max: 0.15625,0.1875,0.08203125
+          color: '#232325'
+        - label: Upper body
+          min: 0.15625,0.125,0.0234375
+          max: 0.3125,0.15625,0.078125
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63392
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.15625,0.03125,0.015625
+          max: 0.1875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63393
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.15625,0,0.0234375
+          max: 0.1875,0.03125,0.078125
+          color: '#0F1013'
+        - label: Upper body
+          min: 0.1875,0.0625,0.015625
+          max: 0.21875,0.125,0.0859375
+          color: '#FFFFFF'
+          surface: CMU3DSidearmArt63394
+          surfaceAxis: XY
+        - label: Upper body
+          min: 0.1875,0.03125,0.0234375
+          max: 0.21875,0.0625,0.078125
+          color: '#0F1013'
+        - label: Upper body
+          min: 0.21875,0.09375,0.015625
+          max: 0.25,0.125,0.0859375
+          color: '#232325'
+        - label: Upper body
+          min: 0.21875,0.0625,0.0234375
+          max: 0.25,0.09375,0.078125
+          color: '#141414'
+        - label: Upper body
+          min: 0.25,0.09375,0.0234375
+          max: 0.3125,0.125,0.078125
+          color: '#232325'
+      delays:
+      - 1
   description: Stock ground layers. Depth inferred from the silhouette. See SOURCES_GROUND_SIDEARMS.md.
-  referenceState: base
+  referenceState: bolt-open
   parts:
   - label: Upper body
-    min: -0.34375,0.03125,0.01953125
-    max: -0.3125,0.125,0.08203125
+    min: -0.46875,0.09375,0.01953125
+    max: -0.4375,0.15625,0.08203125
+    color: '#232325'
+  - label: Upper body
+    min: -0.4375,0.15625,0.01953125
+    max: -0.40625,0.1875,0.08203125
+    color: '#232325'
+  - label: Upper body
+    min: -0.4375,0.125,0.01171875
+    max: 0.15625,0.15625,0.08984375
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60187
+    surface: CMU3DSidearmArt63382
+    surfaceAxis: XY
+  - label: Upper body
+    min: -0.4375,0.09375,0.01953125
+    max: -0.34375,0.125,0.08203125
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63383
+    surfaceAxis: XY
+  - label: Upper body
+    min: -0.40625,0.1875,0.01953125
+    max: -0.3125,0.21875,0.08203125
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt60195
+    surfaceAxis: XY
+  - label: Upper body
+    min: -0.40625,0.15625,0.01171875
+    max: -0.3125,0.1875,0.08984375
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt60196
+    surfaceAxis: XY
+  - label: Upper body
+    min: -0.34375,0.09375,0.01171875
+    max: 0.15625,0.125,0.08984375
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63384
+    surfaceAxis: XY
+  - label: Upper body
+    min: -0.34375,0.03125,0.01953125
+    max: -0.3125,0.09375,0.08203125
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63385
     surfaceAxis: XY
   - label: Grip
     min: -0.34375,-0.25,0.0078125
     max: -0.3125,-0.15625,0.09375
     color: '#0F1013'
   - label: Upper body
-    min: -0.3125,0.125,0.01953125
-    max: -0.28125,0.15625,0.08203125
-    color: '#232325'
-  - label: Upper body
-    min: -0.3125,0.03125,0.01171875
-    max: 0,0.125,0.08984375
+    min: -0.3125,0.15625,0.01953125
+    max: 0.0625,0.1875,0.08203125
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60188
+    surface: CMU3DSidearmArt63386
     surfaceAxis: XY
   - label: Upper body
-    min: -0.3125,0,0.01953125
-    max: -0.25,0.03125,0.08203125
+    min: -0.3125,0.03125,0.01171875
+    max: 0,0.09375,0.08984375
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63387
+    surfaceAxis: XY
+  - label: Trim
+    min: -0.3125,0,0.03125
+    max: -0.25,0.03125,0.0703125
     color: '#0F1013'
   - label: Grip
     min: -0.3125,-0.15625,0.0078125
@@ -7440,27 +8424,13 @@
     surface: CMU3DSidearmArt60189
     surfaceAxis: XY
   - label: Grip
-    min: -0.3125,-0.25,0
-    max: -0.1875,-0.15625,0.1015625
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60190
-    surfaceAxis: XY
+    min: -0.3125,-0.21875,0
+    max: -0.28125,-0.15625,0.1015625
+    color: '#141414'
   - label: Grip
-    min: -0.3125,-0.28125,0.0078125
-    max: -0.125,-0.25,0.09375
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60191
-    surfaceAxis: XY
-  - label: Upper body
-    min: -0.28125,0.15625,0.01953125
-    max: -0.25,0.1875,0.08203125
-    color: '#232325'
-  - label: Upper body
-    min: -0.28125,0.125,0.01171875
-    max: 0.1875,0.15625,0.08984375
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60192
-    surfaceAxis: XY
+    min: -0.3125,-0.25,0.0078125
+    max: -0.28125,-0.21875,0.09375
+    color: '#0F1013'
   - label: Grip
     min: -0.28125,-0.09375,0.0078125
     max: -0.25,-0.03125,0.09375
@@ -7468,26 +8438,18 @@
     surface: CMU3DSidearmArt60193
     surfaceAxis: XY
   - label: Grip
-    min: -0.28125,-0.15625,0
+    min: -0.28125,-0.1875,0
     max: -0.15625,-0.09375,0.1015625
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60194
+    surface: CMU3DSidearmArt63388
     surfaceAxis: XY
-  - label: Upper body
-    min: -0.25,0.1875,0.01953125
-    max: -0.15625,0.21875,0.08203125
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60195
-    surfaceAxis: XY
-  - label: Upper body
-    min: -0.25,0.15625,0.01171875
-    max: -0.15625,0.1875,0.08984375
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60196
-    surfaceAxis: XY
-  - label: Upper body
-    min: -0.25,0,0.01171875
-    max: -0.03125,0.03125,0.08984375
+  - label: Grip
+    min: -0.28125,-0.21875,0.0078125
+    max: -0.15625,-0.1875,0.09375
+    color: '#0F1013'
+  - label: Frame
+    min: -0.25,0,0.015625
+    max: -0.03125,0.03125,0.0859375
     color: '#FFFFFF'
     surface: CMU3DSidearmArt60197
     surfaceAxis: XY
@@ -7508,24 +8470,6 @@
     surface: CMU3DSidearmArt60199
     surfaceAxis: XY
   - label: Grip
-    min: -0.1875,-0.1875,0
-    max: -0.15625,-0.15625,0.1015625
-    color: '#141414'
-  - label: Grip
-    min: -0.1875,-0.21875,0.0078125
-    max: -0.15625,-0.1875,0.09375
-    color: '#0F1013'
-  - label: Grip
-    min: -0.1875,-0.25,0
-    max: -0.15625,-0.21875,0.1015625
-    color: '#434346'
-  - label: Upper body
-    min: -0.15625,0.15625,0.01953125
-    max: 0.1875,0.1875,0.08203125
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60200
-    surfaceAxis: XY
-  - label: Grip
     min: -0.15625,-0.125,0
     max: -0.125,-0.09375,0.1015625
     color: '#2B2626'
@@ -7536,10 +8480,6 @@
     surface: CMU3DSidearmArt60189
     surfaceAxis: XY
   - label: Grip
-    min: -0.15625,-0.25,0.0078125
-    max: -0.125,-0.21875,0.09375
-    color: '#232325'
-  - label: Grip
     min: -0.125,-0.0625,0
     max: -0.09375,-0.03125,0.1015625
     color: '#141414'
@@ -7547,100 +8487,92 @@
     min: -0.125,-0.125,0.0078125
     max: -0.09375,-0.0625,0.09375
     color: '#0F1013'
-  - label: Grip
-    min: -0.09375,-0.0625,0.0078125
-    max: -0.03125,-0.03125,0.09375
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60201
-    surfaceAxis: XY
-  - label: Upper body
-    min: -0.03125,0,0.01953125
-    max: 0,0.03125,0.08203125
-    color: '#232325'
   - label: Trim
-    min: -0.03125,-0.0625,0.03125
-    max: 0,0,0.0703125
+    min: -0.09375,-0.0625,0.03125
+    max: 0.0625,-0.03125,0.0703125
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60202
+    surface: CMU3DSidearmArt63389
+    surfaceAxis: XY
+  - label: Trim
+    min: -0.03125,-0.03125,0.03125
+    max: 0,0.03125,0.0703125
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt60211
     surfaceAxis: XY
   - label: Upper body
     min: 0,0.0625,0.01171875
-    max: 0.1875,0.125,0.08984375
+    max: 0.15625,0.09375,0.08984375
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60203
+    surface: CMU3DSidearmArt60056
     surfaceAxis: XY
   - label: Upper body
     min: 0,0.03125,0.01953125
     max: 0.0625,0.0625,0.08203125
     color: '#0E0E0E'
-  - label: Trim
-    min: 0,-0.0625,0.03125
-    max: 0.0625,-0.03125,0.0703125
-    color: '#0E0E0E'
   - label: Upper body
-    min: 0.0625,0.03125,0.01171875
-    max: 0.1875,0.0625,0.08984375
+    min: 0.0625,0.1875,0.01953125
+    max: 0.15625,0.21875,0.08203125
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60204
+    surface: CMU3DSidearmArt60207
     surfaceAxis: XY
   - label: Upper body
-    min: 0.0625,0,0.01953125
-    max: 0.1875,0.03125,0.08203125
+    min: 0.0625,0.15625,0.01171875
+    max: 0.125,0.1875,0.08984375
+    color: '#434346'
+  - label: Upper body
+    min: 0.0625,0.03125,0.01171875
+    max: 0.15625,0.0625,0.08984375
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60205
+    surface: CMU3DSidearmArt63390
     surfaceAxis: XY
   - label: Trim
     min: 0.0625,-0.03125,0.03125
-    max: 0.09375,0,0.0703125
+    max: 0.09375,0.03125,0.0703125
     color: '#0E0E0E'
+  - label: Trim
+    min: 0.09375,0,0.03125
+    max: 0.1875,0.03125,0.0703125
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63391
+    surfaceAxis: XY
   - label: Upper body
-    min: 0.1875,0.15625,0.0234375
-    max: 0.21875,0.1875,0.078125
+    min: 0.125,0.15625,0.01953125
+    max: 0.15625,0.1875,0.08203125
     color: '#232325'
   - label: Upper body
-    min: 0.1875,0.0625,0.015625
-    max: 0.21875,0.15625,0.0859375
+    min: 0.15625,0.125,0.0234375
+    max: 0.3125,0.15625,0.078125
     color: '#FFFFFF'
-    surface: CMU3DSidearmArt60206
+    surface: CMU3DSidearmArt63392
+    surfaceAxis: XY
+  - label: Upper body
+    min: 0.15625,0.03125,0.015625
+    max: 0.1875,0.125,0.0859375
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63393
+    surfaceAxis: XY
+  - label: Upper body
+    min: 0.1875,0.0625,0.015625
+    max: 0.21875,0.125,0.0859375
+    color: '#FFFFFF'
+    surface: CMU3DSidearmArt63394
     surfaceAxis: XY
   - label: Upper body
     min: 0.1875,0.03125,0.0234375
     max: 0.21875,0.0625,0.078125
     color: '#0F1013'
   - label: Upper body
-    min: 0.21875,0.1875,0.0234375
-    max: 0.3125,0.21875,0.078125
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60207
-    surfaceAxis: XY
-  - label: Upper body
     min: 0.21875,0.09375,0.015625
-    max: 0.25,0.1875,0.0859375
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60208
-    surfaceAxis: XY
+    max: 0.25,0.125,0.0859375
+    color: '#232325'
   - label: Upper body
     min: 0.21875,0.0625,0.0234375
     max: 0.25,0.09375,0.078125
     color: '#141414'
   - label: Upper body
-    min: 0.25,0.125,0.015625
-    max: 0.28125,0.1875,0.0859375
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60209
-    surfaceAxis: XY
-  - label: Upper body
     min: 0.25,0.09375,0.0234375
     max: 0.3125,0.125,0.078125
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60210
-    surfaceAxis: XY
-  - label: Upper body
-    min: 0.28125,0.125,0.0234375
-    max: 0.3125,0.1875,0.078125
-    color: '#FFFFFF'
-    surface: CMU3DSidearmArt60211
-    surfaceAxis: XY
+    color: '#232325'
 - type: cmu3DModel
   id: CMU3DMapSidearmRMCWeaponPistolMK45
   status: draft

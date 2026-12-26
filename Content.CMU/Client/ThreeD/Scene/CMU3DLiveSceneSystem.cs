@@ -2134,6 +2134,24 @@ public sealed partial class CMU3DLiveSceneSystem : EntitySystem
         return CMU3DDoorAppearance.TryParts(model, door.State, Snapshot(basis), false, out parts, out key);
     }
 
+    private bool StockTubeOffset(EntityUid uid, Vector2 offset)
+    {
+        if (offset == Vector2.UnitY)
+            return true;
+        if (!HasComp<Content.Shared._RMC14.Light.RMCLightOffsetComponent>(uid))
+            return false;
+
+        // RMCLightOffsetSystem moves the padded sprite onto the wall face in 2D.
+        return Transform(uid).LocalRotation.GetDir() switch
+        {
+            Direction.South => offset == new Vector2(.45f, -.32f),
+            Direction.East => offset == new Vector2(.7f, -1.45f),
+            Direction.North => offset == new Vector2(-.5f, -1.5f),
+            Direction.West => offset == new Vector2(-.7f, -.4f),
+            _ => false,
+        };
+    }
+
     internal bool TryPoweredLightParts(EntityUid uid, SpriteComponent sprite, CMU3DModelPrototype model,
         out IReadOnlyList<CMU3DModelPart> parts, out string key)
     {
@@ -2142,7 +2160,7 @@ public sealed partial class CMU3DLiveSceneSystem : EntitySystem
         // The existing visualizer owns both state changes and randomized blink timing.
         // RMCLightOffset's padded screen offset is intentionally not a ground translation.
         if (model.ID.StartsWith("CMU3DMapTubeHousing", StringComparison.Ordinal) &&
-            (sprite.Offset != Vector2.UnitY || sprite.Rotation != Angle.Zero || sprite.NoRotation ||
+            (!StockTubeOffset(uid, sprite.Offset) || sprite.Rotation != Angle.Zero || sprite.NoRotation ||
              sprite.SnapCardinals || sprite.GranularLayersRendering || _sprites.GetPostShaders(sprite).Count > 0))
             return false;
         if (!HasComp<Content.Client.Light.Visualizers.PoweredLightVisualsComponent>(uid) ||

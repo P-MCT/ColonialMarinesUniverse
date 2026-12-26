@@ -445,7 +445,7 @@ public sealed class CMU3DArchitectureAppearanceTest : GameTest
             var scene=Client.System<CMU3DLiveSceneSystem>();
             var sprites=Client.System<SpriteSystem>();
             var models=CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>().Where(m=>m.ID.StartsWith("CMU3DShopCabinet")).ToArray();
-            Assert.That(models.Length, Is.EqualTo(13));
+            Assert.That(models.Length, Is.EqualTo(15));
             var counter = models.Single(m => m.SourcePrototypes.Contains("AU14ShopkeeperVendor"));
             var wall = CProtoMan.Index<CMU3DModelPrototype>("CMU3DHybrisaRibbedWall");
             Assert.That(CMU3DLiveSceneSystem.ShopSideClearance(counter.Parts, wall.Parts,
@@ -594,7 +594,7 @@ public sealed class CMU3DArchitectureAppearanceTest : GameTest
             var models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>().Where(m =>
                 m.ID.StartsWith("CMU3DPrintedAU14WallFlag") || m.ID.StartsWith("CMU3DPrintedRMCOverheadBillboard") ||
                 m.ID.StartsWith("CMU3DPrintedRMCOverheadRoadsign") || m.ID=="CMU3DPrintedRMCBannerTSE").ToArray();
-            Assert.That(models.Length, Is.EqualTo(57));
+            Assert.That(models.Length, Is.EqualTo(72));
             foreach (var model in models)
             foreach (var source in model.SourcePrototypes)
             {
@@ -1280,8 +1280,12 @@ public sealed class CMU3DArchitectureAppearanceTest : GameTest
                 {
                     var sprite = CEntMan.GetComponent<SpriteComponent>(uid);
                     Assert.That(scene.HullMountEmpty(uid, sprite, model), Is.True, model.ReferencePrototype);
-                    Client.System<SpriteSystem>().LayerSetColor((uid, sprite), 0, Color.Red);
-                    Assert.That(scene.HullMountEmpty(uid, sprite, model), Is.False);
+                    // The engine socket has a hidden attachment before the visible base.
+                    var basis = Array.FindIndex(sprite.AllLayers.ToArray(),
+                        layer => layer.Visible && layer.RsiState.Name == model.ReferenceState);
+                    Assert.That(basis, Is.GreaterThanOrEqualTo(0), model.ID);
+                    Client.System<SpriteSystem>().LayerSetColor((uid, sprite), basis, Color.Red);
+                    Assert.That(scene.HullMountEmpty(uid, sprite, model), Is.False, model.ID);
                 }
                 finally
                 {

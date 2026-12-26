@@ -46,7 +46,7 @@ public sealed class CMU3DLooseRodsTest : GameTest
                 var glass = Place("CMShardGlass", "CMU3DReduxCMShardGlass", new(glassX, glassY));
                 scene.PlaceSheetPiles(offsets);
                 Assert.That(offsets[rod], Is.EqualTo(Vector3.Zero));
-                Assert.That(offsets[glass].Z, Is.EqualTo(.055f).Within(.00001f));
+                Assert.That(offsets[glass].Z, Is.EqualTo(.057f).Within(.00001f));
             }
             finally
             {

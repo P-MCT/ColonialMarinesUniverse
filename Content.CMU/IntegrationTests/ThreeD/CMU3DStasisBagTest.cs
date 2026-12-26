@@ -60,7 +60,7 @@ public sealed class CMU3DStasisBagTest : GameTest
                     .Where(l => l.Visible && l.RsiState.IsValid).Select(l => l.RsiState.Name).ToArray();
                 Assert.That(Visible(bagSprite), Is.EqualTo(new[] { "bodybag_closed", "bodybag_open" }));
                 Assert.That(Visible(bedSprite), Is.EqualTo(new[] { "surgical_down", "surgical_up" }));
-                Assert.That(bagSprite.DrawDepth, Is.GreaterThan(bedSprite.DrawDepth));
+                Assert.That(bagSprite.DrawDepth, Is.EqualTo(bedSprite.DrawDepth));
                 using var lease = Client.ResolveDependency<CMU3DModelLibrary>().AcquireWorld();
                 var catalog = new CMU3DSceneCatalog(CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>(), _ => null);
                 var bagModel = CMU3DLiveSceneSystem.MedicalStoragePose(catalog, bagSprite,

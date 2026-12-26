@@ -180,7 +180,8 @@ public sealed partial class CMU3DLiveSceneSystem
             basis.ActualState?.DelayCount != 1 || light.ActualState == null)
             return false;
         foreach (var layer in sprite.AllLayers)
-            if (layer.Visible && layer != basis && layer != light)
+            if (layer.Visible && layer != basis && layer != light &&
+                (layer.RsiState.IsValid || layer.Texture != null))
                 return false;
         if (medical && (index != 1 || light.ShaderPrototype != "unshaded" ||
                         light.Texture != null || light.Offset != System.Numerics.Vector2.Zero ||

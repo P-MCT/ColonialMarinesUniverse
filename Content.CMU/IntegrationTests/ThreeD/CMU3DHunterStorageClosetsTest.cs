@@ -22,7 +22,7 @@ public sealed class CMU3DHunterStorageClosetsTest : GameTest
     public override PoolSettings PoolSettings => new() { Connected = true, Dirty = true };
 
     [TestCase("huntership",16)]
-    [TestCase("huntership_lower",6)]
+    [TestCase("huntership_lower",11)]
     [TestCase("huntership_upper",4)]
     public async Task SavedClosetsPreserveTheirContentsAndDoors(string save,int expected)
     {
@@ -41,7 +41,7 @@ public sealed class CMU3DHunterStorageClosetsTest : GameTest
                 models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>()
                     .Where(m => m.ID.StartsWith("CMU3DHunterStorageCloset",StringComparison.Ordinal))
                     .SelectMany(m => m.SourcePrototypes.Select(id => (id,m.ID))).ToDictionary(t => t.id,t => t.ID);
-                Assert.That(models,Has.Count.EqualTo(21));
+                Assert.That(models,Has.Count.EqualTo(23));
             });
             await Server.WaitAssertion(() =>
             {
@@ -53,12 +53,22 @@ public sealed class CMU3DHunterStorageClosetsTest : GameTest
                 {
                     if (transform.MapUid != root || meta.EntityPrototype is not {} proto || !models.TryGetValue(proto.ID,out var model))
                         continue;
-                    var fill = (StorageFillComponent)proto.Components["StorageFill"].Component;
                     var contents = storage.Contents.ContainedEntities.Select(e => SEntMan.GetComponent<MetaDataComponent>(e).EntityPrototype?.ID).ToList();
-                    foreach (var item in fill.Contents)
+                    if (proto.ID.StartsWith("CMUHunterShipPlacedCMLockerFridgeClosedSouth", StringComparison.Ordinal))
                     {
-                        Assert.That(item.SpawnProbability,Is.EqualTo(1));
-                        Assert.That(contents.Count(id => id==item.PrototypeId?.Id),Is.EqualTo(item.Amount),proto.ID);
+                        Assert.That(contents, Is.Empty, proto.ID);
+                        // The four double closets sit on the raised tiles on the lower deck.
+                        if (proto.ID == "CMUHunterShipPlacedCMLockerFridgeClosedSouth")
+                            model += "RaisedDeck";
+                    }
+                    else
+                    {
+                        var fill = (StorageFillComponent)proto.Components["StorageFill"].Component;
+                        foreach (var item in fill.Contents)
+                        {
+                            Assert.That(item.SpawnProbability,Is.EqualTo(1));
+                            Assert.That(contents.Count(id => id==item.PrototypeId?.Id),Is.EqualTo(item.Amount),proto.ID);
+                        }
                     }
                     Assert.That(storage.Open,Is.False);
                     remaining.Add((uid,SEntMan.GetNetEntity(uid),transform.Coordinates,model));
@@ -108,7 +118,8 @@ public sealed class CMU3DHunterStorageClosetsTest : GameTest
                             var parts = model.SpriteStates[opened==true ? "open" : "closed"].Frames[0].Parts;
                             var boxes = snapshot.Where(b => b.Source==CEntMan.GetEntity(item.Net)).ToArray();
                             Assert.That(boxes.Length,Is.EqualTo(parts.Count),item.Model);
-                            Assert.That(boxes.Min(b => b.Center.Z-b.HalfSize.Z),Is.EqualTo(0).Within(.00001f));
+                            var floor = item.Model.EndsWith("RaisedDeck", StringComparison.Ordinal) ? .054f : 0f;
+                            Assert.That(boxes.Min(b => b.Center.Z-b.HalfSize.Z),Is.EqualTo(floor).Within(.00001f),item.Model);
                         }
                     });
                 }

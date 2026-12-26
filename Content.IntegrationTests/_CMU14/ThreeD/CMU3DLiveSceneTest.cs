@@ -242,7 +242,9 @@ public sealed class CMU3DLiveSceneTest : GameTest
             await Client.WaitPost(() => Client.System<CMU3DLiveSceneSystem>().Close());
             await Server.WaitPost(() => Server.PlayerMan.SetAttachedEntity(session, previous));
             if (mapRoot.IsValid())
-                await Pair.DeleteEntityTreeLeafFirst(mapRoot);
+                // CMU14: terminate owners together with their actions and ammunition.
+                // await Pair.DeleteEntityTreeLeafFirst(mapRoot);
+                await Server.WaitPost(() => SEntMan.DeleteEntity(mapRoot));
         }
     }
 

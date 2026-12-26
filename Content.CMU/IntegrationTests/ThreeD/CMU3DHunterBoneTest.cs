@@ -22,7 +22,7 @@ public sealed class CMU3DHunterBoneTest : GameTest
             var scene = Client.System<CMU3DLiveSceneSystem>();
             var models = CProtoMan.EnumeratePrototypes<CMU3DModelPrototype>()
                 .Where(m => m.ID.StartsWith("CMU3DMapHunterBone", StringComparison.Ordinal)).ToArray();
-            Assert.That(models, Has.Length.EqualTo(67));
+            Assert.That(models, Has.Length.EqualTo(76));
             foreach (var model in models)
             {
                 var owner = model.ReferencePrototype!;

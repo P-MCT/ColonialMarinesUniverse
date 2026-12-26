@@ -30,6 +30,7 @@ public sealed class CMU3DOpenVialTest : GameTest
                 foreach (var fraction in new[] { 0f, .5f, 1f, 0f })
                 {
                     appearance.SetData(uid, SolutionContainerVisuals.FillFraction, fraction);
+                    appearance.SetData(uid, SolutionContainerVisuals.Color, Color.Red);
                     appearance.SetData(uid, OpenableVisuals.Opened, opened);
                     appearance.OnChangeData(uid, sprite);
                     Assert.That(scene.TrySpriteParts(sprite, model, out _, out _),

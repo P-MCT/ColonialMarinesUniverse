@@ -12,8 +12,8 @@
   sourceDirections: 1
   sourcePinnedFacing: true
   referenceTint: '#FFFFFF'
-  sourceSpriteOffset: 0.125,0.2813
-  groundOffset: 0.125, 0.28125
+  sourceSpriteOffset: 0,0
+  groundOffset: 0, 0
   placement: surface
   parts:
   - label: Rolled end
@@ -132,8 +132,8 @@
   sourceDirections: 1
   sourcePinnedFacing: true
   referenceTint: '#FFFFFF'
-  sourceSpriteOffset: 0.1875,0
-  groundOffset: 0.1875, 0
+  sourceSpriteOffset: 0,0
+  groundOffset: 0, 0
   placement: surface
   parts:
   - label: Rolled end
@@ -252,8 +252,8 @@
   sourceDirections: 1
   sourcePinnedFacing: true
   referenceTint: '#FFFFFF'
-  sourceSpriteOffset: 0.2188,0.2188
-  groundOffset: 0.21875, 0.21875
+  sourceSpriteOffset: 0,0
+  groundOffset: 0, 0
   placement: surface
   parts:
   - label: Rolled end
@@ -372,8 +372,8 @@
   sourceDirections: 1
   sourcePinnedFacing: true
   referenceTint: '#FFFFFF'
-  sourceSpriteOffset: 0.0313,0.0313
-  groundOffset: 0.03125, 0.03125
+  sourceSpriteOffset: 0,0
+  groundOffset: 0, 0
   placement: surface
   parts:
   - label: Rolled end
@@ -492,8 +492,8 @@
   sourceDirections: 1
   sourcePinnedFacing: true
   referenceTint: '#FFFFFF'
-  sourceSpriteOffset: 0.25,0.0313
-  groundOffset: 0.25, 0.03125
+  sourceSpriteOffset: 0,0
+  groundOffset: 0, 0
   placement: surface
   parts:
   - label: Rolled end
@@ -612,8 +612,8 @@
   sourceDirections: 1
   sourcePinnedFacing: true
   referenceTint: '#FFFFFF'
-  sourceSpriteOffset: -0.1875,0
-  groundOffset: -0.1875, 0
+  sourceSpriteOffset: 0,0
+  groundOffset: 0, 0
   placement: surface
   parts:
   - label: Rolled end

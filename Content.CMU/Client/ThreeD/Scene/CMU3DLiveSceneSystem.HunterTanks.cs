@@ -10,7 +10,7 @@ namespace Content.Client.CMU14.ThreeD.Scene;
 
 public sealed partial class CMU3DLiveSceneSystem
 {
-    private bool TryHunterTank(EntityUid uid, SpriteComponent sprite, CMU3DModelPrototype model,
+    internal bool TryHunterTank(EntityUid uid, SpriteComponent sprite, CMU3DModelPrototype model,
         out IReadOnlyList<CMU3DModelPart> parts, out string key)
     {
         parts = [];

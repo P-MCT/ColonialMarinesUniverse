@@ -25,7 +25,7 @@ public sealed class CMU3DShipCabinetsTest : GameTest
         "SpecialistGear",
         "MedicalEquipment",
         "Intel",
-        "RequisitionsAmmo"], 10);
+        "RequisitionsAmmo"], 12);
 
     [Test]
     public async Task ServiceCabinetsFollowStockTiming()

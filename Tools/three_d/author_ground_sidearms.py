@@ -13,6 +13,9 @@ from surfaces import png_bytes
 
 HERE = Path(__file__).resolve().parent
 FIRST = 60044
+# CMU14: the next atlas range belongs to other fixtures. Append the M77
+# slide art separately so existing sidearm textures retain their IDs.
+SLIDE_FIRST = 63382
 
 
 def geometry(image, surface, cylinder):
@@ -74,7 +77,7 @@ def build(project, output, defaults):
     def surface(image):
         key = image.size, image.tobytes()
         if key not in seen:
-            slot = FIRST + len(textures)
+            slot = next(slots)
             alpha = image.getchannel('A').getextrema()[0] < 255
             prefix = 'CMU3DPortableAlpha' if alpha else 'CMU3DSidearmArt'
             sid = prefix + str(slot)
@@ -85,6 +88,8 @@ def build(project, output, defaults):
             seen[key] = sid
         return seen[key]
 
+    slots = iter(range(FIRST, 60469))
+    deferred = []
     for owner, record in json.loads((HERE / 'ground_sidearms.json').read_bytes()).items():
         folder = project / record['folder']
         for file, digest in record['hashes'].items():
@@ -92,6 +97,10 @@ def build(project, output, defaults):
                 raise ValueError((owner, file))
         states = {}
         for state in record['states']:
+            if folder.name == 'm77.rsi' and state in ('bolt-open', 'mag-0'):
+                deferred.append((states, folder, state))
+                states[state] = None
+                continue
             parts = geometry(composite(folder, state), surface, 'icon' not in record['states'])
             states[state] = dict(frames=[dict(parts=parts)], delays=[1])
         model = dict(type='cmu3DModel', id='CMU3DMapSidearm'+owner, status='draft', label=owner,
@@ -102,10 +111,14 @@ def build(project, output, defaults):
         state, reason = saved_sidearm(model, defaults[owner], {})
         if reason or state not in states:
             raise ValueError((owner, reason, state))
-        model.update(referenceState=state, parts=copy.deepcopy(states[state]['frames'][0]['parts']))
+        model.update(referenceState=state)
         models.append(model)
-    if FIRST + len(textures) > 65536:
-        raise ValueError('Surface index limit')
+    slots = iter(range(SLIDE_FIRST, 65536))
+    for states, folder, state in deferred:
+        parts = geometry(composite(folder, state), surface, False)
+        states[state] = dict(frames=[dict(parts=parts)], delays=[1])
+    for model in models:
+        model['parts'] = copy.deepcopy(model['spriteStates'][model['referenceState']]['frames'][0]['parts'])
     for name, data in [('cmu_ground_sidearms', models), ('cmu_ground_sidearms_art', textures)]:
         (world / (name + '.yml')).write_bytes(yaml.safe_dump(data, sort_keys=False, width=112).encode())
     return models, textures

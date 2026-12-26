@@ -63745,7 +63745,7 @@
       "status": "draft",
       "parts": 8,
       "triangles": 96,
-      "sha256": "8c63dfc25f6c362785a158ff013ac90b5caa65f6e32560d49390b0d22990a6f5",
+      "sha256": "6926bed8a58bef480b95fa1c1e814b0dbc1938ce01559d18eebbfb3ba21262d5",
       "sourcePrototypes": [
         "CMUHunterShipPlacedCMUYautjaAdvancedBruisePackBruteHerbsSouthOffset4x9"
       ],
@@ -63760,7 +63760,7 @@
       "status": "draft",
       "parts": 8,
       "triangles": 96,
-      "sha256": "d779e429a9f55f7be8bddf3c260ed198d92b9b8e881cbfad18b58efb2b738739",
+      "sha256": "cf09b5578c55f889fa1e649e114956e815bd6ebd710b181f70582f5fd65733e8",
       "sourcePrototypes": [
         "CMUHunterShipPlacedCMUYautjaAdvancedBruisePackBruteHerbsSouthOffset6x0"
       ],
@@ -63775,7 +63775,7 @@
       "status": "draft",
       "parts": 8,
       "triangles": 96,
-      "sha256": "149fbd2d93ff861255bd9f90586bf969b50b961eb02d80e85aeba9dad76cef6d",
+      "sha256": "39c0424162699a356f346ee4ed6c3f41ae7c4e426c5ba3b850a1f1beaa7ee4d7",
       "sourcePrototypes": [
         "CMUHunterShipPlacedCMUYautjaAdvancedBruisePackBruteHerbsSouthOffset7x7"
       ],
@@ -63790,7 +63790,7 @@
       "status": "draft",
       "parts": 8,
       "triangles": 96,
-      "sha256": "52ac4093fa0fac70f4b9aac61f3a6283610b06c47fac47a88d09b490550593d0",
+      "sha256": "9e2da683b5ce301349ae84a5e22616ea2b38ddd5c683f8512f31162dee1d36c5",
       "sourcePrototypes": [
         "CMUHunterShipPlacedCMUYautjaAdvancedOintmentBurnHerbsSouthOffset1x1"
       ],
@@ -63805,7 +63805,7 @@
       "status": "draft",
       "parts": 8,
       "triangles": 96,
-      "sha256": "05b7ac2d4de0cd4fdd41bd18e33f643cc240a70b3e44776d95f3532d7b557fcf",
+      "sha256": "bdcd7ded0c3560abfc0df61dda903222e90b10059ab9cf31af767bf85839ed02",
       "sourcePrototypes": [
         "CMUHunterShipPlacedCMUYautjaAdvancedOintmentBurnHerbsSouthOffset8x1"
       ],
@@ -63820,7 +63820,7 @@
       "status": "draft",
       "parts": 8,
       "triangles": 96,
-      "sha256": "d39f97e8760d5bc6306eb19bbf3b9c13d81b8c73cc334a6d39ae202de63a14fc",
+      "sha256": "5d8286589c3ea973274f155f059c2807710ebfbd2bb58d581bbc24020c57401e",
       "sourcePrototypes": [
         "CMUHunterShipPlacedCMUYautjaAdvancedOintmentBurnHerbsSouthOffsetNeg6x0"
       ],
@@ -75310,28 +75310,28 @@
       "status": "draft",
       "parts": 45,
       "triangles": 540,
-      "sha256": "692e33ef86570866b292dcda2cecfa24475e1dafdbcc66229b2ab67ca8901a50",
+      "sha256": "dc405f0f0c952aeefb96d426e201ded7240c5532cfa6d421d15bf6b6e0e7b53c",
       "sourcePrototypes": [
         "RMCWeaponPistolM77"
       ],
       "animationClips": 0,
-      "staticSpriteScenes": 2,
-      "storedFrameParts": 90
+      "staticSpriteScenes": 4,
+      "storedFrameParts": 181
     },
     {
       "id": "CMU3DMapSidearmRMCWeaponPistolM77Empty",
       "label": "RMCWeaponPistolM77Empty",
       "file": "CMU3DMapSidearmRMCWeaponPistolM77Empty.glb",
       "status": "draft",
-      "parts": 45,
-      "triangles": 540,
-      "sha256": "4a5287aaa976cbf022299666a2eb260e099d77ade991deff40fda5c57801079a",
+      "parts": 43,
+      "triangles": 516,
+      "sha256": "fb25f5297f58a8d287aecab8940118eda9d54b395bc582786bb9f0c6f35119c4",
       "sourcePrototypes": [
         "RMCWeaponPistolM77Empty"
       ],
       "animationClips": 0,
-      "staticSpriteScenes": 2,
-      "storedFrameParts": 90
+      "staticSpriteScenes": 4,
+      "storedFrameParts": 181
     },
     {
       "id": "CMU3DMapSidearmRMCWeaponPistolMK45",
