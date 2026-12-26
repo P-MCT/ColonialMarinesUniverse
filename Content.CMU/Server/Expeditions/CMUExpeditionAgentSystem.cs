@@ -425,7 +425,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
         if (agent.State == CMUExpeditionAgentState.HoldAngle)
         {
-            if (seen != null)
+            if (seen != null && _transform.InRange(uid, seen.Value, WeaponFireRange(uid, agent)))
             {
                 if (now >= agent.PositionCommittedUntil && now >= agent.NextReposition)
                 {
@@ -456,7 +456,8 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                 // Ready the rifle while hidden, then evaluate the same cone the trigger will use.
                 if (now < agent.FireAt || !CanLeaveCover(uid, agent))
                     return;
-                if (!GrenadeDanger(peek) && FiringLaneClear(uid, peek, threat))
+                if (_transform.InRange(peek, threat, WeaponFireRange(uid, agent))
+                    && !GrenadeDanger(peek) && FiringLaneClear(uid, peek, threat))
                 {
                     BeginMove(uid, agent, peek, CMUExpeditionAgentState.Peeking, now);
                     return;
@@ -523,7 +524,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
 
         var separation = Vector2.Distance(_transform.GetWorldPosition(uid), _transform.GetWorldPosition(seen.Value));
         var engagementRange = WeaponFireRange(uid, agent);
-        if (separation > engagementRange || agent.State == CMUExpeditionAgentState.Investigate && separation > engagementRange - 1.25f)
+        if (separation > engagementRange || agent.State == CMUExpeditionAgentState.Investigate && separation > ApproachRange(uid, agent) + 0.25f)
         {
             if (agent.State != CMUExpeditionAgentState.Investigate)
                 ClearCover(agent);
@@ -621,6 +622,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         var stance = agent.State == CMUExpeditionAgentState.Recover && agent.PeekPosition is { } peek
             ? peek : transform.Coordinates;
         var armed = _guns.TryGetGun(uid, out var rifle);
+        var range = armed ? EngagementRange(uid, agent, rifle) : 0;
         var shotNeighbors = _observationShotNeighbors;
         shotNeighbors.Clear();
         if (armed && candidates.Count > 0)
@@ -637,7 +639,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
                 (index >= 6 || !IsMeleeThreat(hostile)))
                 continue;
             var point = Transform(hostile).Coordinates;
-            var usable = armed && _transform.InRange(stance, point, agent.FireRange) &&
+            var usable = armed && _transform.InRange(stance, point, range) &&
                 SafeShot(uid, agent, rifle, point, stance, shotNeighbors);
             var score = distance + (usable ? 0 : agent.DetectionRange + 4);
             if (readyRocket && ArmedVehicle(hostile))
@@ -919,8 +921,11 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
             Move(uid, destination, validated: true);
             return true;
         }
-        if (state is CMUExpeditionAgentState.Reposition or CMUExpeditionAgentState.Retreat or CMUExpeditionAgentState.OutOfAmmo or CMUExpeditionAgentState.Withdraw &&
-            agent.LastSeen != null && !_transform.InRange(Transform(uid).Coordinates, destination, 2) && !BuildTacticalRoute(uid, agent, destination))
+        var start = Transform(uid).Coordinates;
+        if (state is CMUExpeditionAgentState.Reposition or CMUExpeditionAgentState.Retreat or CMUExpeditionAgentState.OutOfAmmo or CMUExpeditionAgentState.Withdraw
+            && agent.LastSeen != null && (!_transform.InRange(start, destination, 2)
+                || !KnownDangerPassage(uid, agent, start, destination) || !RoutePassage(uid, start, destination))
+            && !BuildTacticalRoute(uid, agent, destination))
         {
             agent.MoveUntil = now;
             ReleaseManeuver(uid, agent);
@@ -954,7 +959,7 @@ public sealed partial class CMUExpeditionAgentSystem : EntitySystem
         // stance near the destination has the required firing cone, not at an arbitrary tile centre.
         var clearStance = precise && agent.LastSeen is { } threat &&
             _transform.InRange(transform.Coordinates, destination, 0.7f) &&
-            _transform.InRange(transform.Coordinates, threat, agent.FireRange - 0.25f) &&
+            _transform.InRange(transform.Coordinates, threat, WeaponFireRange(uid, agent) - 0.25f) &&
             FiringLaneClear(uid, transform.Coordinates, threat);
         var shelteredStop = (seekingShelter || agent.State is CMUExpeditionAgentState.Reposition or CMUExpeditionAgentState.Withdraw) &&
             _transform.InRange(transform.Coordinates, destination, 0.55f) && BodyFits(uid, transform.Coordinates) &&

@@ -68,9 +68,9 @@ public sealed partial class CMUExpeditionAgentSystem
             var agent = Comp<CMUExpeditionAgentComponent>(uid);
             if (!ApplySpawnOutfit(uid, outfit, i))
                 Log.Error($"Expedition outfit {outfit} could not be equipped on {ToPrettyString(uid)}; retained original equipment.");
+            staged.Add(uid);
             if (kits is { Count: > 0 })
             {
-                staged.Add(uid);
                 if (kits[i].Length != 0 && !EquipSquadKit(uid, agent, kits[i]))
                 {
                     foreach (var member in staged)
@@ -83,6 +83,7 @@ public sealed partial class CMUExpeditionAgentSystem
             agent.Home = positions[i];
             agent.NextThink = _timing.CurTime + TimeSpan.FromSeconds(i * 0.02);
         }
+        IssueRifleScopes(staged, kits);
         if (map != null)
             map.GuardsSpawned = true;
         // A panel opened earlier this tick may have cached an empty squad list.
