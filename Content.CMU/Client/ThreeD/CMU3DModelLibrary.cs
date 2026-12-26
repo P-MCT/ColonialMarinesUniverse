@@ -1,3 +1,5 @@
+using Content.Client.CMU14.ThreeD.Scene;
+using Robust.Client.ResourceManagement;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Serialization.Markdown.Sequence;
@@ -13,6 +15,18 @@ namespace Content.Client.CMU14.ThreeD;
 public sealed partial class CMU3DModelLibrary : IPostInjectInit
 {
     [Dependency] private IPrototypeManager _prototypes = default!;
+
+    // Source pixels belong to the active catalog. Views still own their GPU
+    // textures and picking state independently.
+    private CMU3DSceneSurfaces? _surfaces;
+
+    internal CMU3DSceneSurfaces GetSurfaces(IResourceCache resources)
+    {
+        if (!_world.Loaded)
+            return CMU3DSceneSurfaces.Load(_prototypes, resources);
+
+        return _surfaces ??= CMU3DSceneSurfaces.Load(_prototypes, resources);
+    }
 
     private readonly Library _world = new(new ResPath("/ThreeD/Prototypes/World"));
     private readonly Library _equipment = new(new ResPath("/ThreeD/Prototypes/Equipment"));
@@ -73,7 +87,10 @@ public sealed partial class CMU3DModelLibrary : IPostInjectInit
         if (equipment && --_equipment.Users == 0)
             Unload(_equipment);
         if (--_world.Users == 0)
+        {
+            _surfaces = null;
             Unload(_world);
+        }
     }
 
     private void Unload(Library library)
@@ -105,6 +122,7 @@ public sealed partial class CMU3DModelLibrary : IPostInjectInit
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
+        _surfaces = null;
         if (args.Removed == null)
             return;
 

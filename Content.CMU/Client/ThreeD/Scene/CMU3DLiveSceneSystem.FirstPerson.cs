@@ -51,9 +51,25 @@ public sealed partial class CMU3DLiveSceneSystem
     private Vector2 _sceneOrigin;
     private CMU3DSceneControl? View => _firstPersonView ?? _window?.View;
 
+    // Losing control or replacing the gameplay screen revokes the live view
+    // immediately. Remember only the player's choice for this connection.
+    private bool _resumeFirstPerson;
+
+    private void SuspendView()
+    {
+        if (_firstPersonView == null || !_network.IsConnected)
+        {
+            Close();
+            return;
+        }
+
+        _resumeFirstPerson = true;
+        CloseFirstPerson();
+    }
+
     public bool ToggleFirstPerson()
     {
-        if (_firstPersonView == null)
+        if (_firstPersonView == null && !_resumeFirstPerson)
             return OpenFirstPerson();
         Close();
         return true;
@@ -65,6 +81,7 @@ public sealed partial class CMU3DLiveSceneSystem
             return false;
         if (_firstPersonView != null)
             return true;
+        var resuming = _resumeFirstPerson;
         Close();
         _modelLease = _modelLibrary.AcquireWorld();
         _firstPersonHost = viewport;
@@ -89,7 +106,8 @@ public sealed partial class CMU3DLiveSceneSystem
         _untilRefresh = 0;
         Refresh();
         UpdateFirstPersonCamera();
-        ShowCaptureControls();
+        if (!resuming && _firstPersonView != null)
+            ShowCaptureControls();
         Log.Info($"First-person 3D enabled: {_boxes.Count} scene solids, {_spriteEntities.Count} sprite candidates, {ViewRadius} tile radius.");
         return true;
     }
@@ -99,8 +117,9 @@ public sealed partial class CMU3DLiveSceneSystem
         if (_firstPersonView == null)
             return;
         CloseCaptureControls();
+        _surfaceFrames.Clear();
+        _pendingSurfaceFrames.Clear();
         ClearGeometryCache();
-        _viewConfig.SetCVar(CMU3DViewSettings.Enabled, false);
         SetMouseCapture(false, "first-person view closed");
         if (_viewEyes.MainViewport == _firstPersonView && _previousViewport != null)
             _viewEyes.MainViewport = _previousViewport;
@@ -126,7 +145,7 @@ public sealed partial class CMU3DLiveSceneSystem
         if (_ui.ActiveScreen?.GetWidget<MainViewport>() != _firstPersonHost ||
             !TryContext(out var actor, out var xform))
         {
-            Close();
+            SuspendView();
             return;
         }
         var rotation = TryComp(actor, out InputMoverComponent? mover)
@@ -179,9 +198,11 @@ public sealed partial class CMU3DLiveSceneSystem
             rotation += Vector2.Dot(recoil.CurrentKick, right) * .08f;
             pitch -= Vector2.Dot(recoil.CurrentKick, forward) * .08f;
         }
-        view.SetCameraOverride(CMU3DFirstPersonCamera.Frame(_transform.GetWorldPosition(xform) - _sceneOrigin,
+        var mounted = TryCabinRiderMount(actor,out var mount,out var deck);
+        var eyePosition = mounted ? mount : _transform.GetWorldPosition(xform);
+        view.SetCameraOverride(CMU3DFirstPersonCamera.Frame(eyePosition - _sceneOrigin,
             rotation, pitch, view.PixelSize, _viewConfig.GetCVar(CMU3DViewSettings.Fov),
-            _elevation.CameraHeight(actor, view.SceneDepth)));
+            _elevation.CameraHeight(actor, view.SceneDepth)+deck));
     }
 
     public bool ToggleMouseCapture()
