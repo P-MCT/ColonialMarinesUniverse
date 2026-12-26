@@ -7,6 +7,7 @@ using Content.Shared._RMC14.Xenonids.Invisibility;
 using Content.Shared._RMC14.Xenonids.Leap;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
+using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.EntitySerialization.Systems;
@@ -23,6 +24,7 @@ public sealed class CMULurkerCombatTest : GameTest
     public async Task UsesCasteAbilitiesInSolaris(bool vampire)
     {
         EntityUid map = default, grid = default, xeno = default, marine = default;
+        FixedPoint2 critical = default, dead = default;
         try
         {
             await Server.WaitAssertion(() =>
@@ -39,6 +41,8 @@ public sealed class CMULurkerCombatTest : GameTest
                 SEntMan.EnsureComponent<MarineComponent>(marine);
                 Server.System<SharedTransformSystem>().SetWorldRotation(marine, Angle.FromWorldVec(Vector2.UnitX));
                 var thresholds = Server.System<MobThresholdSystem>();
+                critical = thresholds.GetThresholdForState(marine, MobState.Critical);
+                dead = thresholds.GetThresholdForState(marine, MobState.Dead);
                 thresholds.SetMobStateThreshold(marine, 1000, MobState.Critical);
                 thresholds.SetMobStateThreshold(marine, 2000, MobState.Dead);
                 xeno = SSpawnAtPosition(vampire ? "CMUXenoLurkerVampireNPC" : "CMUXenoLurkerNPC",
@@ -66,16 +70,17 @@ public sealed class CMULurkerCombatTest : GameTest
                 Assert.That(hunter.LandedSlashes, Is.Positive);
                 if (!vampire) return;
                 Assert.That(Server.System<DamageableSystem>().GetTotalDamage(xeno).Float(), Is.LessThan(25f));
-                // Use an ordinary marine for the finisher. The sparring target above has inflated thresholds.
-                var position = Server.System<SharedTransformSystem>().GetMoverCoordinates(marine);
-                SEntMan.DeleteEntity(marine);
-                marine = SSpawnAtPosition("CMMobHuman", position);
-                SEntMan.EnsureComponent<MarineComponent>(marine);
-                Assert.That(Server.System<MobThresholdSystem>().TryGetThresholdForState(marine, MobState.Critical, out var critical), Is.True);
+                // Keep the same combatant and its live physics contacts through the finisher.
+                // Restore the thresholds raised for sparring before putting it into critical.
+                var damage = Server.System<DamageableSystem>();
+                damage.SetAllDamage(marine, FixedPoint2.Zero);
+                var thresholds = Server.System<MobThresholdSystem>();
+                thresholds.SetMobStateThreshold(marine, critical, MobState.Critical);
+                thresholds.SetMobStateThreshold(marine, dead, MobState.Dead);
                 // This scenario starts after the one-second human injury grace has expired.
                 SEntMan.RemoveComponent<CriticalGraceTimeComponent>(marine);
-                Server.System<DamageableSystem>().TryChangeDamage(marine,
-                    new DamageSpecifier { DamageDict = new() { ["Blunt"] = critical!.Value + 2 } }, ignoreResistances: true);
+                damage.TryChangeDamage(marine,
+                    new DamageSpecifier { DamageDict = new() { ["Blunt"] = critical + 2 } }, ignoreResistances: true);
                 Assert.That(Server.System<MobStateSystem>().IsCritical(marine), Is.True);
             });
             if (vampire)
