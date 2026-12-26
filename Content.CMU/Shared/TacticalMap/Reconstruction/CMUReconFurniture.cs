@@ -188,5 +188,13 @@ public static class CMUReconFurniture
         return pixels;
     }
 
-    private static byte Encode(float value) => checked((byte) MathF.Round(value * 100));
+    private static byte Encode(float value)
+    {
+        // The 297.0.6 client verifier cannot read the checked byte conversion instruction.
+        var centimetres = MathF.Round(value * 100);
+        if (centimetres is not (>= byte.MinValue and <= byte.MaxValue))
+            throw new ArgumentOutOfRangeException(nameof(value));
+
+        return (byte) centimetres;
+    }
 }
