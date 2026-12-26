@@ -188,13 +188,6 @@ public static class CMUReconFurniture
         return pixels;
     }
 
-    private static byte Encode(float value)
-    {
-        // The 297.0.6 client verifier cannot read the checked byte conversion instruction.
-        var centimetres = MathF.Round(value * 100);
-        if (centimetres is not (>= byte.MinValue and <= byte.MaxValue))
-            throw new ArgumentOutOfRangeException(nameof(value));
-
-        return (byte) centimetres;
-    }
+    // Wizden 297.0.6 cannot load the conv.ovf.u1 instruction emitted by a checked byte cast.
+    private static byte Encode(float value) => byte.CreateChecked(MathF.Round(value * 100));
 }
