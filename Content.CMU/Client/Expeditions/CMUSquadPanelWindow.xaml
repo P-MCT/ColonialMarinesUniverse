@@ -8,6 +8,7 @@ xmlns:controls="clr-namespace:Content.Client.CMU14.Expeditions" Title="{Loc cmu-
                 <BoxContainer Name="UnitRow" Access="Public" SeparationOverride="6">
                     <Label Text="{Loc cmu-op-ai-unit}" StyleClasses="LabelHeading" FontColorOverride="#8FD9CD" />
                     <OptionButton Access="Public" Name="Squad" MinHeight="28" HorizontalExpand="True" />
+                    <ui:CMUActionButton Access="Public" Name="Xenos" Text="{Loc cmu-xeno-open}" />
                     <ui:CMUActionButton Access="Public" Name="Refresh" Text="{Loc cmu-squads-refresh}" />
                     <ui:CMUActionButton Access="Public" Name="CopyDiagnostics" Text="{Loc cmu-squads-copy}" ToolTip="{Loc cmu-squads-copy-tip}" Disabled="True" />
                     <CheckBox Access="Public" Name="Live" Text="{Loc cmu-squads-live}" Pressed="True" />

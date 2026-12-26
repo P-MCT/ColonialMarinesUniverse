@@ -349,11 +349,13 @@ public sealed partial class CMUQueenSwarmSystem : EntitySystem
         }
     }
 
-    private static void ConfigureSteering(NPCSteeringComponent steering)
+    public static void ConfigureSteering(NPCSteeringComponent steering, bool group = false)
     {
         // These lessers inherit climbing and prying, but have no HTN blackboard
         // from which the general steering system could infer those capabilities.
         steering.Flags = PathFlags.Climbing | PathFlags.Prying | PathFlags.Interact;
+        if (group)
+            steering.Flags |= PathFlags.PreferSharedDoors;
         // Keep planning around nearby obstacles until within the arrival radius.
         // The normal 1.5-tile shortcut can strand a lesser on the other side of a corner.
         steering.RepathRange = 0.2f;
