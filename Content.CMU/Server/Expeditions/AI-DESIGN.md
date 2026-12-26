@@ -287,11 +287,18 @@ Follow-up verification for equipment and ammunition exhaustion:
   native melee only when an enemy reaches contact distance. Orders, knockdown and player possession
   must release retrieval claims. Existing grenade and rocket limits remain in force.
 
-Grenades are considered on initial contact with multiple enemies, or as a last resort after
-repeated failed exposures or severe pressure. Reservations cap a squad decision at two
-throwers in a two-second window; the squad then waits 35 seconds. Smoke for withdrawals and casualty recovery
-shares that budget. Throw preparation rechecks the friendly blast area and only primes a
-grenade after a successful physical throw.
+Guards look for visible clusters on initial contact and again when taking fire later in a
+fight. Repeated failed exposures or severe pressure can justify a last-resort throw.
+A squad can commit two explosive throwers within two seconds, then waits 35 seconds.
+Smoke has a separate limit of one screen per squad every 25 seconds. Each thrower waits
+at least four seconds before switching types. Wounded guards taking fire and squads caught
+in crossfire prioritize a screen when they have a viable withdrawal route. Throw preparation
+rechecks the friendly blast area and only primes a grenade after a successful physical throw.
+
+Recent gunfire can prompt a flare towards the estimated sound position on a dark, open
+approach. Hearing alone never provides a firing solution. Gunners deploy bipods for held
+positions, overwatch, supporting a mover or protected firing lanes. A brief pause between
+steps in the open leaves the gun mobile.
 
 Bounded aggregate exposure/flank outcomes are persisted by biome and disposition (or the
 `Ordinary` environment for maps without expedition metadata) to

@@ -4,6 +4,7 @@ using System.Reflection;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.Expeditions;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared.CMU14.Expeditions;
 using Content.Shared.Damage.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.NPC.Prototypes;
@@ -216,6 +217,143 @@ public sealed class CMUInfantryTacticsTest : GameTest
             var safe = find(uid, agent, transform, true);
             Assert.That(safe?.Anchor.Y, Is.LessThan(start.Y), "A safe endpoint alone cannot certify its approach.");
             Assert.That(agent.LastSearchCells, Is.LessThanOrEqualTo(256));
+        });
+    }
+
+    [Test]
+    public async Task LateExplosivesNeedPressureAndAVisibleClusterWithAClearBlastArea()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            Floor(map.Grid, map.Tile.Tile);
+            var start = new EntityCoordinates(map.Grid, 6.5f, 8.5f);
+            var (uid, agent) = Guard(start);
+            var point = start.Offset(new Vector2(8, 0));
+            var enemy = Enemy(point);
+            var grenade = Method<Func<EntityUid, bool, EntityUid?>>("Grenade")(uid, false);
+            Assert.That(grenade, Is.Not.Null);
+            var blast = Method<Func<EntityUid, CMUExpeditionAgentComponent, EntityUid, EntityCoordinates?>>("BlastPoint");
+            agent.FirstContact = SGameTiming.CurTime - TimeSpan.FromSeconds(20);
+            agent.ThreatSectors[0] = new CMUExpeditionThreat(enemy, point, 1);
+            agent.VisibleThreats.Add(point);
+            agent.VisibleThreats.Add(point.Offset(Vector2.UnitY));
+            Assert.That(blast(uid, agent, grenade!.Value), Is.Null);
+            agent.IncomingFireUntil = SGameTiming.CurTime + TimeSpan.FromSeconds(1);
+            Assert.That(blast(uid, agent, grenade.Value), Is.Not.Null);
+            agent.VisibleThreats.RemoveAt(1);
+            Assert.That(blast(uid, agent, grenade.Value), Is.Null);
+            agent.VisibleThreats.Add(point.Offset(Vector2.UnitY));
+            Guard(point.Offset(new Vector2(0, -2)));
+            Assert.That(blast(uid, agent, grenade.Value), Is.Null, "A friendly in the blast area must veto the throw.");
+        });
+    }
+
+    [Test]
+    public async Task PinnedGuardScreensAWithdrawalDuringExplosiveCooldownWithoutDuplicatingSmoke()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid uid = default;
+        var start = new EntityCoordinates(map.Grid, 9.5f, 8.5f);
+        await Server.WaitAssertion(() =>
+        {
+            Floor(map.Grid, map.Tile.Tile);
+            var (guard, agent) = Guard(start);
+            uid = guard;
+            var (other, buddy) = Guard(start.Offset(new Vector2(0, 4)));
+            agent.Squad = buddy.Squad = 72;
+            var now = SGameTiming.CurTime;
+            var available = Method<Func<EntityUid, CMUExpeditionAgentComponent, TimeSpan, bool, bool>>("GrenadeDecisionAvailable");
+            var run = Method<Func<EntityUid, CMUExpeditionAgentComponent, bool, float, bool, TimeSpan, bool>>("RunPlan");
+            agent.NextGrenade = buddy.NextGrenade = now;
+            agent.SquadGrenadeReady = buddy.SquadGrenadeReady = now + TimeSpan.FromSeconds(20);
+            agent.PlanningEnabled = true;
+            agent.LastSeen = start.Offset(new Vector2(8, 0));
+            agent.LastContact = now;
+            agent.ForgetAt = now + agent.MemoryDuration;
+            agent.IncomingFireUntil = now + TimeSpan.FromSeconds(2);
+            agent.VisibleThreats.Add(agent.LastSeen.Value);
+            Assert.That(available(uid, agent, now, false), Is.False);
+            agent.LastContactWasMelee = true;
+            Assert.That(run(uid, agent, true, agent.HealDamage, false, now), Is.False);
+            agent.LastContactWasMelee = false;
+            agent.NextPlan = now;
+            Assert.That(run(uid, agent, true, 0, false, now), Is.False, "Healthy single-contact duel.");
+            agent.NextPlan = now;
+            Assert.That(run(uid, agent, true, agent.HealDamage, false, now), Is.True);
+            Assert.That(agent.Action, Is.EqualTo(CMUTacticalAction.ThrowGrenade));
+            Assert.That(agent.SmokeGrenade, Is.True);
+            Assert.That(agent.GrenadeTarget?.X, Is.InRange(start.X + 1, start.X + 7));
+            Assert.That(agent.SmokeWithdrawalDestination?.X, Is.LessThan(start.X));
+            Assert.That(available(other, buddy, now, true), Is.False);
+            agent.NextThink = now;
+        });
+        await Pair.RunSeconds(3);
+        await Server.WaitAssertion(() =>
+        {
+            var agent = SEntMan.GetComponent<CMUExpeditionAgentComponent>(uid);
+            Assert.That(agent.SmokesThrown, Is.EqualTo(1), agent.GrenadeDecision);
+            Assert.That(agent.LastBlast, Is.EqualTo(TimeSpan.Zero));
+            Assert.That(SEntMan.GetComponent<TransformComponent>(uid).Coordinates.X, Is.LessThan(start.X));
+        });
+    }
+
+    [Test]
+    public async Task GunnerWaitsForAFiringAssignmentBeforeBracingInTheOpen()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            Floor(map.Grid, map.Tile.Tile);
+            var (uid, agent) = Guard(new EntityCoordinates(map.Grid, 6.5f, 8.5f), "CMUExpeditionScavengerMachinegunner");
+            var configure = Method<Action<EntityUid, CMUExpeditionAgentComponent, Entity<GunComponent>>>("ConfigureEquipment");
+            agent.LastHit = SGameTiming.CurTime - TimeSpan.FromSeconds(3);
+            agent.State = CMUExpeditionAgentState.Guard;
+            agent.NextEquipmentAction = SGameTiming.CurTime;
+            configure(uid, agent, Weapon(uid));
+            Assert.That(agent.WeaponDecision, Is.Not.EqualTo("bipod-deployment-requested"));
+            agent.Duty = CMUSquadDuty.Overwatch;
+            agent.NextEquipmentAction = SGameTiming.CurTime;
+            configure(uid, agent, Weapon(uid));
+            Assert.That(agent.WeaponDecision, Is.EqualTo("bipod-deployment-requested"));
+        });
+    }
+
+    [Test]
+    public async Task FlareIlluminatesRecentGunfireWithoutAcquiringAShooter()
+    {
+        var map = await Pair.CreateTestMap();
+        EntityUid uid = default;
+        await Server.WaitAssertion(() =>
+        {
+            Floor(map.Grid, map.Tile.Tile);
+            var start = new EntityCoordinates(map.Grid, 6.5f, 8.5f);
+            var (guard, agent) = Guard(start);
+            uid = guard;
+            var run = Method<Func<EntityUid, CMUExpeditionAgentComponent, TimeSpan, bool>>("RunFlare");
+            var now = SGameTiming.CurTime;
+            agent.LastHit = now - TimeSpan.FromSeconds(3);
+            agent.GuardAnchor = null;
+            agent.MinimumSightLight = 100;
+            agent.HeardKind = "gunfire";
+            agent.HeardPoint = start.Offset(new Vector2(8, 0));
+            agent.HeardAt = now - TimeSpan.FromSeconds(6);
+            agent.HeardUntil = now + TimeSpan.FromSeconds(4);
+            agent.NextFlare = now;
+            Assert.That(run(uid, agent, now), Is.False, "Stale gunfire.");
+            agent.HeardAt = agent.NextFlare = now;
+            Assert.That(run(uid, agent, now), Is.True);
+            Assert.That(agent.FlareDestination, Is.EqualTo(start.Offset(new Vector2(6, 0))));
+            Assert.That(agent.Target, Is.Null);
+            Assert.That(agent.LastSeen, Is.Null);
+            agent.NextThink = now;
+        });
+        await Pair.RunSeconds(2);
+        await Server.WaitAssertion(() =>
+        {
+            var agent = SEntMan.GetComponent<CMUExpeditionAgentComponent>(uid);
+            Assert.That(agent.FlaresUsed, Is.EqualTo(1));
+            Assert.That(agent.LastShotAt, Is.EqualTo(TimeSpan.Zero));
         });
     }
 

@@ -45,8 +45,9 @@ public sealed partial class CMUExpeditionAgentSystem
 
         // Repeated steps must leave the planner a turn between bursts, especially
         // when two opponents are visible together during the opening exchange.
-        if (agent.PlanningEnabled && agent.VisibleThreats.Count >= 2 && now >= agent.NextPlan && now >= agent.NextGrenade
-            && agent.State is CMUExpeditionAgentState.HoldAngle or CMUExpeditionAgentState.Recover)
+        if (agent.PlanningEnabled && now >= agent.NextPlan && now >= agent.NextGrenade &&
+            (agent.VisibleThreats.Count >= 2 || NeedsWithdrawalScreen(agent, agent.LastDamage, now)) &&
+            agent.State is CMUExpeditionAgentState.HoldAngle or CMUExpeditionAgentState.Recover)
             return false;
 
         var underFire = now < agent.IncomingFireUntil || now < agent.SuppressedUntil || now - agent.LastHit < TimeSpan.FromSeconds(2);

@@ -61,7 +61,7 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.BipodsDeployed++;
                 agent.WeaponDecision = "bipod-deployed";
             }
-        if (_timing.CurTime < agent.NextEquipmentAction)
+        if (agent.ActiveBipod != null || _timing.CurTime < agent.NextEquipmentAction)
             return;
         if (CommittedMovement(agent) || agent.SpacingDestination != null || agent.Action != null || agent.Treatment != null ||
             agent.PendingWeapon != null || agent.RushTarget != null || agent.FlareItem != null || agent.ScavengeTarget != null ||
@@ -78,6 +78,12 @@ public sealed partial class CMUExpeditionAgentSystem
             if (!_weaponAttachments.TryGetAttachable((gun, holder), slot, out var attachment) ||
                 !TryComp<AttachableToggleableComponent>(attachment, out var toggle) || toggle.Active ||
                 toggle.InstantToggle != AttachableInstantToggleConditions.Brace)
+                continue;
+            // A momentary pause between steps is not a firing position. Set up for
+            // orders, supporting a mover or a protected lane with a distant contact.
+            if (!agent.HoldPosition && !agent.Entrench && !HasCoverCommitment(uid, agent, _timing.CurTime) &&
+                agent.Duty is not (CMUSquadDuty.Overwatch or CMUSquadDuty.RearGuard) &&
+                (agent.Target == null || !ShelteredFromKnownThreats(uid, agent, Transform(uid).Coordinates)))
                 continue;
             // Native deployment validates ownership/wielding, braces on suitable surfaces,
             // takes its normal time on the ground, and breaks when moving or turning away.

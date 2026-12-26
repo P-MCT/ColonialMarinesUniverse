@@ -225,17 +225,20 @@ public sealed partial class CMUExpeditionAgentSystem
                 if (success)
                 {
                     agent.GrenadesThrown++;
-                    agent.LastGrenade = _timing.CurTime;
                     agent.GrenadeReservationUntil = TimeSpan.Zero;
-                    agent.NextGrenade = _timing.CurTime + TimeSpan.FromSeconds(35);
+                    agent.NextGrenade = _timing.CurTime + TimeSpan.FromSeconds(4);
                     var grenade = Comp<CMUExpeditionGrenadeComponent>(item);
                     if (grenade.Smoke)
                     {
+                        agent.LastSmoke = _timing.CurTime;
                         agent.SmokesThrown++;
                         _smokeScreens.Add((target, _timing.CurTime + TimeSpan.FromSeconds(35)));
                     }
                     else
+                    {
+                        agent.LastBlast = _timing.CurTime;
                         _grenadeHazards.Add((target, _timing.CurTime + Comp<TimerTriggerComponent>(item).Delay + TimeSpan.FromSeconds(2), grenade.SafeRadius));
+                    }
                 }
             }
         }
