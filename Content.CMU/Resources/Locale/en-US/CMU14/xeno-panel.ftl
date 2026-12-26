@@ -1,0 +1,26 @@
+cmd-cmu-xenos-desc = Manage xeno AI packs and inspect their tactics.
+cmd-cmu-xenos-help = cmu-xenos
+cmu-xeno-title = Xeno AI · Pack management
+cmu-xeno-open = Xeno AI
+cmu-xeno-deploy-heading = Deployment
+cmu-xeno-deploy = New pack
+cmu-xeno-reinforce = Add to pack
+cmu-xeno-count = Count (1–30 per pack)
+cmu-xeno-orders = Orders
+cmu-xeno-rally = Rally
+cmu-xeno-fortify = Fortify
+cmu-xeno-order-help = Rally gathers the pack. Assault advances until contact. Guard returns after combat.
+    Fortify sends Drones and Hivelords to grow resin. Other castes guard the site.
+cmu-xeno-release = Resume autonomous combat
+cmu-xeno-dismiss = Dismiss pack
+cmu-xeno-confirm = Confirm removal of NPCs
+cmu-xeno-invalid = Check the count, coordinates and selected pack. Use a clear floor on the same grid.
+cmu-xeno-no-room = No accessible deployment space nearby.
+cmu-xeno-no-builders = Add a Drone or Hivelord to this pack first.
+cmu-xeno-no-plan = No layout fits here. Try a wider area or Switchback.
+cmu-xeno-none = Deploy a pack to start. Select an individual caste to build a custom mix.
+cmu-xeno-hive = New packs join { $name }.
+cmu-xeno-fallback = New packs use a separate event hive when the round has no active hive.
+cmu-xeno-applied = Order applied to { $count } NPCs.
+cmu-xeno-spawned = Deployed { $count } of { $requested } requested xenos.
+cmu-xeno-pick = Manage xeno pack

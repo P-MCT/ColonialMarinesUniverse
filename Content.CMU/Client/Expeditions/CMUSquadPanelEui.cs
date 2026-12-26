@@ -30,6 +30,7 @@ public sealed partial class CMUSquadPanelEui : BaseEui
         _window.Count.OnTextChanged += _ => UpdateDeployment();
         _window.Custom.OnToggled += _ => UpdateDeployment();
         _window.CommandTabs.OnTabChanged += _ => UpdateDeployment();
+        _window.Xenos.OnPressed += _ => IoCManager.Resolve<Robust.Shared.Console.IConsoleHost>().ExecuteCommand("cmu-xenos");
         _window.Refresh.OnPressed += _ => Send(CMUSquadPanelAction.Refresh);
         _window.CopyDiagnostics.OnPressed += _ => CopyDiagnostics();
         _window.Squad.OnItemSelected += args =>
