@@ -22415,5 +22415,37 @@
   id: 1252
   time: '2026-12-26T14:08:30.0000000+00:00'
   url: https://github.com/cmss13-devs/ColonialMarines14/pull/2899
+- author: TheHellFireo
+  changes:
+  - message: Deploy mixed xeno AI packs, inspect their decisions and order them to
+      move, attack, guard or grow resin fortifications.
+    type: Admin
+  id: 1253
+  time: '2026-12-26T17:09:32.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2901
+- author: TheHellFireo
+  changes:
+  - message: Deploy mixed xeno AI packs, inspect their decisions and order them to
+      move, attack, guard or grow resin fortifications.
+    type: Admin
+  - message: Human infantry can move while firing and use weapon-specific engagement
+      ranges.
+    type: Tweak
+  id: 1254
+  time: '2026-12-26T17:09:33.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2902
+- author: TheHellFireo
+  changes:
+  - message: Expanded the 3D models for colonies, ships, vehicles and interiors.
+    type: Add
+  - message: First person now resumes after temporary loss of control and follows
+      map changes.
+    type: Fix
+  - message: Adjusted selected stair and platform elevations on Bosenmori, Charon,
+      Shepherds Pride and Varadero.
+    type: Map
+  id: 1255
+  time: '2026-12-26T17:39:56.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2900
 Name: CMU
 Order: -1
