@@ -2,6 +2,7 @@ using Content.Shared._RMC14.Attachable.Components;
 using Content.Shared._RMC14.Attachable.Events;
 using Content.Shared._RMC14.Attachable.Systems;
 using Content.Shared._RMC14.Weapons.Ranged.IFF;
+using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
@@ -12,6 +13,33 @@ public sealed partial class CMUExpeditionAgentSystem
 {
     [Dependency] private AttachableHolderSystem _weaponAttachments = default!;
     [Dependency] private GunIFFSystem _weaponIff = default!;
+    private const string RailSlot = "rmc-aslot-rail";
+    private static readonly ProtoId<TagPrototype> SmgTag = "RMCWeaponSMG";
+
+    // A random offset gives small groups a chance at an optic without rolling a whole
+    // squad of long-range shooters. Only count rifle kits with a free rail.
+    private void IssueRifleScope(EntityUid uid, CMUExpeditionAgentComponent agent, ref int index)
+    {
+        if (agent.CombatRole is not (CMUExpeditionCombatRole.Rifleman or CMUExpeditionCombatRole.Flanker)
+            || agent.AntiVehicle || !_guns.TryGetGun(uid, out var gun) || _tags.HasTag(gun, SmgTag)
+            || !TryComp<AttachableHolderComponent>(gun, out var holder) || !_weaponAttachments.HasSlot((gun, holder), RailSlot)
+            || _weaponAttachments.TryGetAttachable((gun, holder), RailSlot, out _))
+            return;
+
+        if (index-- > 0)
+            return;
+        index = 9;
+        var scope = SpawnAtPosition("RMCAttachmentS42xTelescopicMiniscope", Transform(uid).Coordinates);
+        if (_weaponAttachments.Attach((gun, holder), scope, uid, RailSlot))
+            EnsureComp<CMUExpeditionWeaponComponent>(gun).IssuedScope = scope;
+        else
+            Del(scope);
+    }
+
+    private bool HasIssuedScope(EntityUid weapon) =>
+        TryComp<CMUExpeditionWeaponComponent>(weapon, out var equipment) && equipment.IssuedScope is { } scope
+        && TryComp<AttachableHolderComponent>(weapon, out var holder)
+        && _weaponAttachments.TryGetAttachable((weapon, holder), RailSlot, out var mounted) && mounted.Owner == scope;
 
     private void ConfigureEquipment(EntityUid uid, CMUExpeditionAgentComponent agent, Entity<GunComponent> gun)
     {

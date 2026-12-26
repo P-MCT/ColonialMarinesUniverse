@@ -67,6 +67,38 @@ and reserves until the replacement succeeds, and rolls back on insertion failure
 take ammunition from the supplied reserves. Weapon qualification components enable the appropriate
 native specialist actions; fire rate, projectile damage, wielding and aiming remain native.
 
+## Infantry movement and engagement range
+
+An ordinary shooter can recognize contacts at the existing detection distance and opens fire
+within nine tiles. A squad gets a random slot in each group of ten eligible rifle kits for
+an S4 mini-scope. The native attachment must fit an empty rail and remain on the issued gun
+for the shooter to engage out to twelve tiles. Dedicated marksmen retain their weapon and
+role limits. Long shots get short volleys with a pause. Rocket impact and blast checks are
+unchanged.
+
+The preferred distance uses the equipped gun's early burst spread. SMGs aim to work within
+4.5 tiles. A shooter outside effective range can advance diagonally while firing, or close
+straight down a clear corridor. Once in range the same controller favors lateral movement.
+Short steps retain the current volley's shot count. Hold orders, active bipods, native aimed
+shots, committed cover and covering duties take priority. Teammates can step at the same time
+when their paths, destinations and firing lanes permit it.
+
+### RimWorld source review
+
+| Reference | CM14 adaptation |
+| --- | --- |
+| [CAI-5000 avoidance](https://github.com/kbatbouta/CAI-5000/blob/main/Source/Rule56/AvoidanceTracker.cs) and [cover search](https://github.com/kbatbouta/CAI-5000/blob/main/Source/Rule56/CoverPositionFinder.cs) | A bounded search prices the approach to each shelter and firing position. A snapshot of nearby squadmates and up to four metres of each active movement leg discourages bunching. A shared corridor remains usable. |
+| [Combat Extended suppression](https://github.com/CombatExtended-Continued/CombatExtended/blob/Development/Source/CombatExtended/CombatExtended/SuppressionUtility.cs) | Weigh travel, obstacles, danger and incoming shot direction. A legal shelter still needs full body protection from every observed threat. |
+| [Smarter Raider AI avoidance](https://github.com/pogoman/Smarter-Raider-AI/blob/master/Source/Pogoman/Patches/AvoidGrid.cs) and [attack decisions](https://github.com/pogoman/Smarter-Raider-AI/blob/master/Source/Pogoman/Patches/JobGiver_AIFightEnemy.cs) | Keep the danger assessment when turning a route into movement. A shortcut must preserve both the peak and total sampled cost of the intermediate cells it replaces. Hard passage checks still apply. |
+
+These are independent implementations in the existing server controller. They use observed
+contacts and local squad state. The route search evaluates incoming sight lines along local
+moves and within eight tiles of an assault bound's start. Long strategic travel keeps its
+existing cheaper checks. The soft costs help choose between possible paths and cannot grant
+sight, trigger permission or clearance through a wall.
+
+Run the headless `CMUInfantryTacticsTest` fixture for range, strafe and route scenarios.
+
 ## Sources and adaptations
 
 - [Jeff Orkin, Three States and a Plan: The A.I. of F.E.A.R., GDC 2006](https://www.gamedevs.org/uploads/three-states-plan-ai-of-fear.pdf).
@@ -194,8 +226,8 @@ the native interruptible action still consumes a compatible carried magazine or 
 
 New contact retains the original order route and up to two metres of its current leg for at most
 1.25 seconds, provided body clearance, threat exposure and melee separation still permit it.
-Support/marksman roles settle when they have a useful shot. Firing remains independent of travel,
-including a guard waiting in a queue. After combat, the retained route is revalidated from the actual
+Support gunners and marksmen can finish the same short leg while firing. A covering assignment,
+deployed bipod or native aimed shot can still require a stop. After combat, the retained route is revalidated from the actual
 position and rebuilt if necessary. Target changes alone do not cancel an active physical flank.
 
 A useful firing position receives a role-configured commitment (two to six seconds in the supplied
@@ -431,8 +463,9 @@ or reload interruption rules. Imminent melee still takes precedence.
 Movement and firing have separate executors. Repositions, peeks, withdrawals, retreats,
 investigation and cover/flank plan movement can fire at visible targets without unregistering
 steering or waiting for arrival. Opening contact preserves a patrol/investigation's current
-movement for up to 750 ms while responding. Moving volleys have their own ammunition counters;
-they do not finish a movement action or overwrite its destination.
+movement for up to 750 ms while responding. Travel volleys have their own ammunition counters
+and leave the movement action and destination intact. Short strafes during an engagement use
+the current volley and recovery timer so a change of direction cannot grant a fresh burst.
 
 A newly acquired target, incoming fire or imminent melee bypasses the extra AI aim pause.
 Exposed guards under that pressure can resume stationary fire without waiting out an artificial

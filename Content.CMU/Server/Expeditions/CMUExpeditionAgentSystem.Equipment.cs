@@ -204,7 +204,7 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.Reloads++;
                 // Under contact, one live shell is enough to return fire. Top off only
                 // without a visible target; otherwise a shotgun can spend the whole fight loading.
-                var returnFire = agent.Target is { } contact && Visible(ent, contact, agent.FireRange)
+                var returnFire = agent.Target is { } contact && Visible(ent, contact, EngagementRange(ent, agent, tubeGun))
                     && WeaponAmmo(tubeGun) > 0;
                 if (!returnFire && ReloadAmmunition(ent, tubeGun) is { } next && _timing.CurTime < agent.ActionUntil)
                 {

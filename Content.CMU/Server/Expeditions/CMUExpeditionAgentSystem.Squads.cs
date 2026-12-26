@@ -56,6 +56,7 @@ public sealed partial class CMUExpeditionAgentSystem
         if (map != null)
             map.NextSquad = squad + 1;
         var composition = SquadPresets[variant];
+        var scopeIndex = _visionRandom.Next(10);
         var staged = new List<EntityUid>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var unit = nameUnit == "auto" ? outfit == "scavenger" ? "none" : outfit : nameUnit;
@@ -81,6 +82,9 @@ public sealed partial class CMUExpeditionAgentSystem
             NameSoldier(uid, unit, names);
             agent.Squad = squad;
             agent.Home = positions[i];
+            // Keep a primary explicitly selected by the squad editor as configured.
+            if (kits is not { Count: > 0 } || !kits[i].Split(',').Any(edit => edit.StartsWith("hand=", StringComparison.Ordinal)))
+                IssueRifleScope(uid, agent, ref scopeIndex);
             agent.NextThink = _timing.CurTime + TimeSpan.FromSeconds(i * 0.02);
         }
         if (map != null)

@@ -71,7 +71,9 @@ public sealed partial class CMUExpeditionAdvancedAgentTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(Server.System<DamageableSystem>().GetTotalDamage(guard).Float(), Is.LessThan(30),
-                "Once contact expires, use the lull for real medical treatment.");
+                // CMU14: Preserve the sequence of decisions leading into the lull.
+                "Once contact expires, use the lull for real medical treatment. " +
+                string.Join(" | ", SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard).DecisionHistory));
             Assert.That(SEntMan.GetComponent<StackComponent>(medicine).Count, Is.LessThan(3));
             SEntMan.DeleteEntity(map);
         });
@@ -87,6 +89,8 @@ public sealed partial class CMUExpeditionAdvancedAgentTest : GameTest
         await Server.WaitAssertion(() =>
         {
             (map, guard, enemy) = Arena(prototype);
+            // CMU14: Free riflemen strafe between volleys. An explicit hold must retain this angle.
+            SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard).HoldPosition = true;
             initial = SEntMan.GetComponent<TransformComponent>(guard).Coordinates;
             Assert.That(Server.System<GunSystem>().TryGetGun(guard, out var gun), Is.True);
             rifle = gun.Owner;

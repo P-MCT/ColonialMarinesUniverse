@@ -64,7 +64,8 @@ public sealed partial class CMUExpeditionAgentSystem
                 agent.Casualty = FindCasualty(uid, agent);
             if (agent.Casualty != null)
                 goal = CMUTacticalGoal.Rescue;
-            else if ((available || agent.State is CMUExpeditionAgentState.Aim or CMUExpeditionAgentState.Engage) &&
+            else if ((available || agent.State is CMUExpeditionAgentState.Aim or CMUExpeditionAgentState.Engage ||
+                agent.State == CMUExpeditionAgentState.HoldAngle && agent.VisibleThreats.Count >= 2) &&
                 now >= agent.NextGrenade && GrenadeDecisionAvailable(uid, agent, now) &&
                 TryPlanGrenade(uid, agent, now))
             {
