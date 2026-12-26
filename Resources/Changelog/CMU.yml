@@ -22217,5 +22217,73 @@
   id: 1238
   time: '2026-12-24T04:16:46.0000000+00:00'
   url: https://github.com/cmss13-devs/ColonialMarines14/pull/2818
+- author: ararajdadasdasda
+  changes:
+  - message: back whitelists for weapon specs, at worse they'll be reusing weapon
+      spec gear from the dead or gibbed bodies. (was already intended for them)
+    type: Add
+  - message: boots slot, purely cosmetic because they looked like shit without boots.
+    type: Add
+  - message: buffed HP back to its approved levels, 185.
+    type: Tweak
+  - message: added end 2, melee weapons 1, in return for -1 firearm skill
+    type: Tweak
+  - message: buffed blunt damage of their fists.
+    type: Tweak
+  - message: reduced HUMANOID drone slowdown for melee combat module
+    type: Tweak
+  - message: melee combat module, high endurance/cqc and high melee weapons in return
+      for having 0 firearms skill.
+    type: Add
+  - message: add another slot for drone operator for govfor!
+    type: Tweak
+  id: 1239
+  time: '2026-12-24T21:11:22.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2804
+- author: humumy
+  changes:
+  - message: Fixed Queen ovipositor and Pathogen Overmind being able to expand or
+      plant weeds onto and through walls, windows, closed airlocks, and barricades.
+    type: Fix
+  id: 1240
+  time: '2026-12-25T00:38:39.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2881
+- author: humumy
+  changes:
+  - message: Fixed Acid Runner windup and explosion sounds not being audible across
+      Z-levels.
+    type: Fix
+  id: 1241
+  time: '2026-12-25T00:38:52.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2882
+- author: humumy
+  changes:
+  - message: Fixed Pathogen Poppers, spore traps, spore clouds, and spore casters
+      being able to infect hive-allied humans.
+    type: Fix
+  id: 1242
+  time: '2026-12-25T00:39:11.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2883
+- author: sunsetxyz
+  changes:
+  - message: The flash police tool no longer stuns in a single hit, it's slowdown
+      is also removed but the vision loss remains. To stun someone it requires two
+      hits, minimum. It's charges have been increased from 2 -> 3.
+    type: Tweak
+  id: 1243
+  time: '2026-12-25T00:39:23.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2886
+- author: TheHellFireo
+  changes:
+  - message: Marines and xenos now collapse immediately at crit unless another effect
+      such as Warding grants extra time.
+    type: Tweak
+  - message: While critical or dead, use `permadie confirm` in the console to immediately
+      rot your body and permanently prevent revival. Available to all characters in
+      every round.
+    type: Add
+  id: 1244
+  time: '2026-12-25T16:49:22.0000000+00:00'
+  url: https://github.com/cmss13-devs/ColonialMarines14/pull/2891
 Name: CMU
 Order: -1
