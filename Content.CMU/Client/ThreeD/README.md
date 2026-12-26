@@ -1,5 +1,7 @@
 # Garrison 3D renderer and asset workbench
 
+![Sample 3D models including colony vehicles, Charon temple stairs and a Mohawk cabin seat](model-overview.png)
+
 ## Player controls
 
 On any map, run `cmu3d` in the client console (tilde by default)
