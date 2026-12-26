@@ -56,7 +56,6 @@ public sealed partial class CMUExpeditionAgentSystem
         if (map != null)
             map.NextSquad = squad + 1;
         var composition = SquadPresets[variant];
-        var scopeIndex = _visionRandom.Next(10);
         var staged = new List<EntityUid>();
         var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var unit = nameUnit == "auto" ? outfit == "scavenger" ? "none" : outfit : nameUnit;
@@ -69,9 +68,9 @@ public sealed partial class CMUExpeditionAgentSystem
             var agent = Comp<CMUExpeditionAgentComponent>(uid);
             if (!ApplySpawnOutfit(uid, outfit, i))
                 Log.Error($"Expedition outfit {outfit} could not be equipped on {ToPrettyString(uid)}; retained original equipment.");
+            staged.Add(uid);
             if (kits is { Count: > 0 })
             {
-                staged.Add(uid);
                 if (kits[i].Length != 0 && !EquipSquadKit(uid, agent, kits[i]))
                 {
                     foreach (var member in staged)
@@ -82,11 +81,9 @@ public sealed partial class CMUExpeditionAgentSystem
             NameSoldier(uid, unit, names);
             agent.Squad = squad;
             agent.Home = positions[i];
-            // Keep a primary explicitly selected by the squad editor as configured.
-            if (kits is not { Count: > 0 } || !kits[i].Split(',').Any(edit => edit.StartsWith("hand=", StringComparison.Ordinal)))
-                IssueRifleScope(uid, agent, ref scopeIndex);
             agent.NextThink = _timing.CurTime + TimeSpan.FromSeconds(i * 0.02);
         }
+        IssueRifleScopes(staged, kits);
         if (map != null)
             map.GuardsSpawned = true;
         // A panel opened earlier this tick may have cached an empty squad list.

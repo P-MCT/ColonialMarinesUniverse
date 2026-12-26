@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared._RMC14.Attachable.Components;
 using Content.Shared._RMC14.Attachable.Events;
 using Content.Shared._RMC14.Attachable.Systems;
@@ -6,6 +7,7 @@ using Content.Shared.Tag;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server.CMU14.Expeditions;
 
@@ -16,24 +18,40 @@ public sealed partial class CMUExpeditionAgentSystem
     private const string RailSlot = "rmc-aslot-rail";
     private static readonly ProtoId<TagPrototype> SmgTag = "RMCWeaponSMG";
 
-    // A random offset gives small groups a chance at an optic without rolling a whole
-    // squad of long-range shooters. Only count rifle kits with a free rail.
-    private void IssueRifleScope(EntityUid uid, CMUExpeditionAgentComponent agent, ref int index)
+    private void IssueRifleScopes(IReadOnlyList<EntityUid> members, IReadOnlyList<string>? kits)
     {
-        if (agent.CombatRole is not (CMUExpeditionCombatRole.Rifleman or CMUExpeditionCombatRole.Flanker)
-            || agent.AntiVehicle || !_guns.TryGetGun(uid, out var gun) || _tags.HasTag(gun, SmgTag)
-            || !TryComp<AttachableHolderComponent>(gun, out var holder) || !_weaponAttachments.HasSlot((gun, holder), RailSlot)
-            || _weaponAttachments.TryGetAttachable((gun, holder), RailSlot, out _))
-            return;
+        // Some MAR40s roll a sight or harness at spawn. Count the whole rifle group,
+        // then choose among free rails without displacing gear or editing custom primaries.
+        var rifles = 0;
+        var free = new List<(EntityUid User, Entity<AttachableHolderComponent> Gun)>();
+        for (var i = 0; i < members.Count; i++)
+        {
+            var uid = members[i];
+            var agent = Comp<CMUExpeditionAgentComponent>(uid);
+            if (agent.CombatRole is not (CMUExpeditionCombatRole.Rifleman or CMUExpeditionCombatRole.Flanker)
+                || agent.AntiVehicle || kits is { Count: > 0 } && kits[i].Split(',').Any(edit => edit.StartsWith("hand=", StringComparison.Ordinal))
+                || !_guns.TryGetGun(uid, out var gun) || _tags.HasTag(gun, SmgTag)
+                || !TryComp<AttachableHolderComponent>(gun, out var holder) || !_weaponAttachments.HasSlot((gun, holder), RailSlot))
+                continue;
 
-        if (index-- > 0)
-            return;
-        index = 9;
-        var scope = SpawnAtPosition("RMCAttachmentS42xTelescopicMiniscope", Transform(uid).Coordinates);
-        if (_weaponAttachments.Attach((gun, holder), scope, uid, RailSlot))
-            EnsureComp<CMUExpeditionWeaponComponent>(gun).IssuedScope = scope;
-        else
-            Del(scope);
+            rifles++;
+            if (!_weaponAttachments.TryGetAttachable((gun, holder), RailSlot, out _))
+                free.Add((uid, (gun.Owner, holder)));
+        }
+
+        var remaining = (rifles + _visionRandom.Next(10)) / 10;
+        while (remaining > 0 && free.Count > 0)
+        {
+            var (user, weapon) = _visionRandom.PickAndTake(free);
+            var scope = SpawnAtPosition("RMCAttachmentS42xTelescopicMiniscope", Transform(user).Coordinates);
+            if (!_weaponAttachments.Attach(weapon, scope, user, RailSlot))
+            {
+                Del(scope);
+                continue;
+            }
+            EnsureComp<CMUExpeditionWeaponComponent>(weapon.Owner).IssuedScope = scope;
+            remaining--;
+        }
     }
 
     private bool HasIssuedScope(EntityUid weapon) =>

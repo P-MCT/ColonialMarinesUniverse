@@ -70,8 +70,9 @@ native specialist actions; fire rate, projectile damage, wielding and aiming rem
 ## Infantry movement and engagement range
 
 An ordinary shooter can recognize contacts at the existing detection distance and opens fire
-within nine tiles. A squad gets a random slot in each group of ten eligible rifle kits for
-an S4 mini-scope. The native attachment must fit an empty rail and remain on the issued gun
+within nine tiles. A squad gets one S4 mini-scope per ten eligible rifle kits, with a
+proportional chance for a partial group. Random sights and harnesses count towards the
+group size and stay in place. The scope must fit an empty rail and remain on the issued gun
 for the shooter to engage out to twelve tiles. Dedicated marksmen retain their weapon and
 role limits. Long shots get short volleys with a pause. Rocket impact and blast checks are
 unchanged.

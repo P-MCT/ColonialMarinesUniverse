@@ -4,6 +4,8 @@ using System.Reflection;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.CMU14.Expeditions;
 using Content.Server.Weapons.Ranged.Systems;
+using Content.Shared._RMC14.Attachable.Components;
+using Content.Shared._RMC14.Attachable.Systems;
 using Content.Shared.CMU14.Expeditions;
 using Content.Shared.Damage.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -69,6 +71,42 @@ public sealed class CMUInfantryTacticsTest : GameTest
             var marksman = Guard(center, "CMUExpeditionScavengerMarksman");
             marksman.Agent.Target = Enemy(center.Offset(new Vector2(13, 0)));
             Assert.That(aim(marksman.Uid, marksman.Agent, Weapon(marksman.Uid), out _), Is.True);
+        });
+    }
+
+    [Test]
+    public async Task ScopeGoesToTheOnlyEmptyRailWithoutReplacingExistingSights()
+    {
+        var map = await Pair.CreateTestMap();
+        await Server.WaitAssertion(() =>
+        {
+            Floor(map.Grid, map.Tile.Tile);
+            const string slot = "rmc-aslot-rail";
+            var attachments = Server.System<AttachableHolderSystem>();
+            var members = new List<EntityUid>();
+            var sights = new List<(EntityUid Gun, EntityUid Sight)>();
+            for (var i = 0; i < 10; i++)
+            {
+                var start = new EntityCoordinates(map.Grid, 1.5f + i * 2, 8.5f);
+                var (uid, _) = Guard(start, "CMUExpeditionScavengerRich");
+                members.Add(uid);
+                if (i == 9)
+                    break;
+                var gun = Weapon(uid).Owner;
+                var holder = SEntMan.GetComponent<AttachableHolderComponent>(gun);
+                var sight = SEntMan.SpawnAtPosition("RMCAttachmentS6ReflexSight", start);
+                Assert.That(attachments.Attach((gun, holder), sight, uid, slot), Is.True);
+                sights.Add((gun, sight));
+            }
+            Method<Action<IReadOnlyList<EntityUid>, IReadOnlyList<string>?>>("IssueRifleScopes")(members, null);
+            var last = Weapon(members[^1]).Owner;
+            Assert.That(SEntMan.GetComponent<CMUExpeditionWeaponComponent>(last).IssuedScope, Is.Not.Null);
+            foreach (var (gun, sight) in sights)
+            {
+                var holder = SEntMan.GetComponent<AttachableHolderComponent>(gun);
+                Assert.That(attachments.TryGetAttachable((gun, holder), slot, out var installed), Is.True);
+                Assert.That(installed.Owner, Is.EqualTo(sight));
+            }
         });
     }
 
