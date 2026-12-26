@@ -65,6 +65,9 @@ public sealed partial class CMUExpeditionAdvancedAgentTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Assert.That(Ammo(rifle), Is.LessThan(initialAmmo), "The patient must still contribute to the fight while postponing treatment.");
+            // Keep the last known position beyond inspection range. Treatment must not
+            // depend on a particular strafe ending close enough to finish the search early.
+            SEntMan.GetComponent<CMUExpeditionAgentComponent>(guard).HoldPosition = true;
             SEntMan.DeleteEntity(enemy);
         });
         await Pair.RunSeconds(12);
