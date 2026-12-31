@@ -41,6 +41,10 @@ public sealed partial class CMUCasFalloutComponent : Component
     [DataField, AutoNetworkedField]
     public float Radius = 3f;
 
+    /// <summary>Whether <see cref="CMUCasFalloutType.WeedKiller"/> also works where a rocket could not reach.</summary>
+    [DataField, AutoNetworkedField]
+    public bool ReachesIndoors;
+
     [DataField]
     public DamageSpecifier? Damage;
 
@@ -126,7 +130,8 @@ public sealed class CMUCasFalloutSystem : EntitySystem
 
     public bool IsWeedKilled(MapCoordinates coordinates)
     {
-        return Exposed(coordinates) && InZone(CMUCasFalloutType.WeedKiller, coordinates);
+        return InZone(CMUCasFalloutType.WeedKiller, coordinates, true) ||
+            InZone(CMUCasFalloutType.WeedKiller, coordinates) && Exposed(coordinates);
     }
 
     public bool IsObscured(MapCoordinates coordinates)
@@ -134,7 +139,7 @@ public sealed class CMUCasFalloutSystem : EntitySystem
         return InZone(CMUCasFalloutType.Obscurant, coordinates);
     }
 
-    private bool InZone(CMUCasFalloutType type, MapCoordinates coordinates)
+    private bool InZone(CMUCasFalloutType type, MapCoordinates coordinates, bool indoors = false)
     {
         if (coordinates.MapId == MapId.Nullspace)
             return false;
@@ -142,7 +147,7 @@ public sealed class CMUCasFalloutSystem : EntitySystem
         var query = EntityQueryEnumerator<CMUCasFalloutComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var fallout, out var xform))
         {
-            if (fallout.Type != type || xform.MapID != coordinates.MapId)
+            if (fallout.Type != type || indoors && !fallout.ReachesIndoors || xform.MapID != coordinates.MapId)
                 continue;
             var position = _transform.GetWorldPosition(xform);
             if ((position - coordinates.Position).LengthSquared() <= fallout.Radius * fallout.Radius)

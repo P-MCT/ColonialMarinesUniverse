@@ -541,5 +541,10 @@ public enum LogType
     /// A third party was called in from a console.
     /// </summary>
     CMUThirdPartyCall = 20000,
+
+    /// <summary>
+    /// Anything that decides a Crash round: its ship, disks and nuke, the hive's larva and the result.
+    /// </summary>
+    CMUCrash = CMUThirdPartyCall + 1,
     // cmu edit end
 }

@@ -1,0 +1,26 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:crash="clr-namespace:Content.Client.CMU14.Crash"
+                      x:Class="Content.Client.CMU14.Crash.CMUCrashNukeWindow"
+                      Title="{Loc 'cmu-crash-nuke-window-title'}"
+                      Resizable="False">
+    <!-- Twice the size of its texture, so the pixels stay square. The hazard stripes take up the top. -->
+    <PanelContainer Name="Case" SetSize="380 320" HorizontalAlignment="Center" VerticalAlignment="Top">
+        <BoxContainer Orientation="Vertical" Margin="16 32 16 16" SeparationOverride="8">
+            <PanelContainer Name="Screen" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" VerticalAlignment="Center">
+                    <Label Name="StatusLabel" Access="Public" HorizontalAlignment="Center" />
+                    <Label Name="TimeLabel" Access="Public" HorizontalAlignment="Center" />
+                </BoxContainer>
+            </PanelContainer>
+            <BoxContainer Name="DiskList" Orientation="Horizontal" SeparationOverride="6" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                <crash:CMUCrashNukeButton Name="EjectButton" Access="Public" HorizontalExpand="True" MinHeight="28" Text="{Loc 'cmu-crash-nuke-window-eject'}" />
+                <crash:CMUCrashNukeButton Name="DeployButton" Access="Public" HorizontalExpand="True" MinHeight="28" />
+                <crash:CMUCrashNukeButton Name="SafetyButton" Access="Public" HorizontalExpand="True" MinHeight="28" />
+            </BoxContainer>
+            <crash:CMUCrashNukeButton Name="ArmButton" Access="Public" MinHeight="44" />
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>

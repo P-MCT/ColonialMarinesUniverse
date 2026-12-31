@@ -48,6 +48,7 @@ internal static class LobbyHighJobPreview
         ("ForceOnForce", "FOF"), // CMU14: FoF joins the preview; its rows read the dealing priority below.
         ("Insurgency", "INS"),
         ("DistressSignal", "DS"),
+        ("CMUCrash", "CR"), // CMU14
         ("ColonyFall", "CF"),
         // ("Jailbreak", "JB"),
         // ("Prometheus", "PRO"),

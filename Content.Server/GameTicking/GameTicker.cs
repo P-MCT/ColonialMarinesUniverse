@@ -154,7 +154,9 @@ namespace Content.Server.GameTicking
             }
 
             var presetId = CurrentPreset?.ID?.ToLowerInvariant();
-            if (presetId != "forceonforce")
+            // CMU14: presets can allow respawning too
+            // if (presetId != "forceonforce")
+            if (presetId != "forceonforce" && CurrentPreset?.RespawnDelay == null)
             {
                 _chatManager.DispatchServerMessage(args.SenderSession, "Respawn is disabled in this gamemode");
                 return;
@@ -178,7 +180,8 @@ namespace Content.Server.GameTicking
             if (remaining > TimeSpan.Zero)
             {
                 _chatManager.DispatchServerMessage(args.SenderSession,
-                    Loc.GetString("cmu-fof-respawn-wait", ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
+                    Loc.GetString(presetId == "forceonforce" ? "cmu-fof-respawn-wait" : "cmu-respawn-wait", // CMU14
+                        ("seconds", (int) Math.Ceiling(remaining.TotalSeconds))));
                 return;
             }
 

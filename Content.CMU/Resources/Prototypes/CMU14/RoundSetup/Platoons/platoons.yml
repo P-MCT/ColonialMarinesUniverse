@@ -86,6 +86,7 @@
     AU14JobGOVFOROfficerMedical: CMUGearLACNGOVFOROfficerMedical
     AU14JobGOVFORPlatCo: CMUGearLACNGOVFORPlatCo
     AU14JobGOVFORAdjutant: CMUGearLACNGOVFORAdjutant
+    CMUJobGOVFORFieldCommander: CMUGearLACNGOVFORFieldCommander
     AU14JobGOVFORadvisor: CMUGearLACNGOVFORadvisor
     AU14JobGOVFOROfficerIntel: CMUGearLACNGOVFOROfficerIntel
     AU14JobGOVFOROfficerMP: CMUGearLACNGOVFOROfficerMP
@@ -2444,6 +2445,7 @@
     AU14JobGOVFOROfficerMedical: CMUGearProdigyGOVFOROfficerMedical
     AU14JobGOVFORPlatCo: CMUGearProdigyGOVFORPlatCo
     AU14JobGOVFORAdjutant: CMUGearProdigyGOVFORAdjutant
+    CMUJobGOVFORFieldCommander: CMUGearProdigyGOVFORFieldCommander
     AU14JobGOVFORRadioTelephoneOperator: CMUGearProdigyGOVFORRadioTelephoneOperator
     AU14JobGOVFORadvisor: CMUGearProdigyGOVFORadvisor
     AU14JobGOVFOROfficerIntel: CMUGearProdigyGOVFOROfficerIntel

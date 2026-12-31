@@ -439,6 +439,14 @@
                                 <BoxContainer Name="DistressGovernmentJobList" Orientation="Vertical" />
                             </ScrollContainer>
                         </BoxContainer>
+                        <!-- CMU14 Begin: Crash, a Distress Signal submode -->
+                        <BoxContainer Orientation="Vertical">
+                            <Label Text="{Loc 'cmu-profile-editor-crash-explanation'}" Margin="6 4" StyleClasses="CrtText" />
+                            <ScrollContainer VerticalExpand="True">
+                                <BoxContainer Name="CrashGovernmentJobList" Orientation="Vertical" />
+                            </ScrollContainer>
+                        </BoxContainer>
+                        <!-- CMU14 End -->
                         <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="6">
                             <PanelContainer StyleClasses="CrtInsetPanel" MinWidth="330" Margin="3 3 0 3">
                                 <ScrollContainer VerticalExpand="True">

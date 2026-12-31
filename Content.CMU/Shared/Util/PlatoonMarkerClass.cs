@@ -44,5 +44,6 @@ namespace Content.Shared.CMU14.util
         MessDrink,
         CommanderWeapons,
         CommanderClothing,
+        CrashSentryDeployer,
     }
 }

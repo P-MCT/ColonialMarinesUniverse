@@ -26,6 +26,9 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
     private readonly Dictionary<NetUserId, RoundJobSide> _sides = new();
     public static readonly TimeSpan RespawnDelay = TimeSpan.FromMinutes(5);
 
+    /// <summary>The wait in the current gamemode, which its preset can set for itself.</summary>
+    public TimeSpan CurrentDelay => _ticker.CurrentPreset?.RespawnDelay ?? RespawnDelay;
+
     public override void Initialize()
     {
         SubscribeLocalEvent<MindContainerComponent, MobStateChangedEvent>(OnMobStateChanged);
@@ -104,7 +107,7 @@ public sealed partial class ForceOnForceRespawnSystem : EntitySystem
     public TimeSpan Remaining(NetUserId player)
     {
         return _deaths.TryGetValue(player, out var death)
-            ? TimeSpan.FromSeconds(Math.Max(0, (death + RespawnDelay - _timing.CurTime).TotalSeconds))
+            ? TimeSpan.FromSeconds(Math.Max(0, (death + CurrentDelay - _timing.CurTime).TotalSeconds))
             : TimeSpan.Zero;
     }
 

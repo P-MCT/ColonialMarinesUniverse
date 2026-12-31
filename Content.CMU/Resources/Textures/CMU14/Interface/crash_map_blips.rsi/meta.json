@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Taken from tgmc at https://github.com/tgstation/TerraGov-Marine-Corps, icons/UI_icons/map_blips_large.dmi. ship made for Colonial Marines Universe",
+    "size": {
+        "x": 10,
+        "y": 10
+    },
+    "states": [
+        {
+            "name": "blue_disk"
+        },
+        {
+            "name": "green_disk"
+        },
+        {
+            "name": "nuke"
+        },
+        {
+            "name": "red_disk"
+        },
+        {
+            "name": "ship"
+        }
+    ]
+}

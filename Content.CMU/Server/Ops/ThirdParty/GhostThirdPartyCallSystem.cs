@@ -118,7 +118,7 @@ public sealed partial class GhostThirdPartyCallSystem : EntitySystem
     private bool IsEnabled()
     {
         if (!_cfg.GetCVar(CCVars.GhostThirdPartyCallEnabled) ||
-            _ticker.CurrentPreset?.ID == AuRoundSystem.DistressSignalPresetId)
+            _ticker.CurrentPreset?.ID is AuRoundSystem.DistressSignalPresetId or "CMUCrash")
             return false;
 
         var distressSignal = EntityQueryEnumerator<CMDistressSignalRuleComponent>();

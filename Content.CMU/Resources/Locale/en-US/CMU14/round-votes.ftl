@@ -19,3 +19,9 @@ cmu-fof-balance-confirm-join = Join {$target}
 cmu-fof-balance-confirm-join-desc = Joining now places you with {$target} to even the sides. If the gap falls back under {$max} before you spawn, your original choice is respected.
 cmu-fof-balance-confirm-stay = Stay in lobby
 cmu-fof-balance-confirm-stay-desc = Keep your current pick and wait for the teams to even out.
+cmu-vote-title-submode = {$mode}: which mode?
+cmu-vote-name-submode = submode
+cmu-respawn-wait = You can respawn in {$seconds} seconds.
+
+cmu-setgovforship-wrong-ship = {$mode} brings its own ships. Pick one of: {$ships}
+cmu-setgovforship-wrong-mode = {$ship} only flies in {$mode}. Set that gamemode first: setgamepreset {$preset}

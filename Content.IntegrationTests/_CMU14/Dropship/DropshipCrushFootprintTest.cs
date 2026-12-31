@@ -1,5 +1,4 @@
 using System.Numerics;
-using System.Reflection;
 using System.Linq;
 using Content.IntegrationTests.Fixtures;
 using Content.Server.Shuttles.Systems;
@@ -44,8 +43,7 @@ public sealed class DropshipCrushFootprintTest : GameTest
         await Server.WaitAssertion(() =>
         {
             Server.System<SharedTransformSystem>().SetCoordinates(ship, new EntityCoordinates(map.MapUid, origin));
-            typeof(ShuttleSystem).GetMethod("Smimsh", BindingFlags.Instance | BindingFlags.NonPublic)!
-                .Invoke(Server.System<ShuttleSystem>(), new object[] { ship, null, null, null });
+            Server.System<ShuttleSystem>().Smimsh(ship);
             Assert.That(SEntMan.IsQueuedForDeletion(outside), Is.False,
                 "Touching the outer edge must not crush someone outside the actual shuttle tile.");
             Assert.That(SEntMan.IsQueuedForDeletion(inside), Is.True,

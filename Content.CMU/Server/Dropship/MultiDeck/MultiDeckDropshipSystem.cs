@@ -114,6 +114,38 @@ public sealed partial class MultiDeckDropshipSystem : EntitySystem
         }
     }
 
+    /// <summary>
+    ///     Makes a ship out of grids a game map already loaded one above the other, lowest first after the primary.
+    ///     The primary deck lands on the ground itself.
+    /// </summary>
+    public void RegisterDecks(EntityUid primary, IReadOnlyList<EntityUid> above)
+    {
+        if (HasComp<MultiDeckDropshipComponent>(primary))
+            return;
+
+        var assembly = new MultiDeckDropshipComponent { LandingOffset = 0, DecksInitialized = true };
+        AddComp(primary, assembly);
+
+        var primaryDeck = EnsureComp<DropshipDeckComponent>(primary);
+        primaryDeck.Ship = primary;
+        primaryDeck.Offset = 0;
+        Dirty(primary, primaryDeck);
+
+        for (var i = 0; i < above.Count; i++)
+        {
+            var grid = above[i];
+            RemComp<ShuttleComponent>(grid);
+            _physics.SetBodyType(grid, BodyType.Kinematic);
+            _physics.SetFixedRotation(grid, true);
+
+            var deck = EnsureComp<DropshipDeckComponent>(grid);
+            deck.Ship = primary;
+            deck.Offset = i + 1;
+            Dirty(grid, deck);
+            assembly.Decks.Add(i + 1, grid);
+        }
+    }
+
     private void OnMove(Entity<MultiDeckDropshipComponent> ship, ref MoveEvent args)
     {
         if (!ship.Comp.Synchronizing && ship.Comp.DecksInitialized)

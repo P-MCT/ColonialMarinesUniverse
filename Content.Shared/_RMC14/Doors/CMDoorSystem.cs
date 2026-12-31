@@ -1,3 +1,4 @@
+using Content.Shared.CMU14.Crash; // CMU14
 using Content.Shared.CMU14.Doors;
 using Content.Shared.CMU14.PowerLoader; // CMU14
 using Content.Shared.CMU14.Threats.Mobs.Ape; // CMU14
@@ -180,6 +181,16 @@ public sealed partial class CMDoorSystem : EntitySystem
             DoPodDoorButtonAnimation(button, button.Comp.DeniedState);
             return;
         }
+
+        // CMU14 Begin: a crash ship seals its outer doors in flight
+        var attempt = new CMUDoorButtonAttemptEvent(user);
+        RaiseLocalEvent(button, ref attempt);
+        if (attempt.Cancelled)
+        {
+            DoPodDoorButtonAnimation(button, button.Comp.DeniedState);
+            return;
+        }
+        // CMU14 End
 
         var time = _timing.CurTime;
         if (time < button.Comp.LastUse + button.Comp.Cooldown)

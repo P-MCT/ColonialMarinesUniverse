@@ -62,7 +62,7 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
         }
 
         // If the platoon has a jobSlotOverride, use ONLY those jobs and skip all other job logic
-        if (platoon != null && platoon.JobSlotOverride.Count > 0)
+        if (!component.FixedRoster && platoon != null && platoon.JobSlotOverride.Count > 0)
         {
             var jobsToAdd = new Dictionary<ProtoId<JobPrototype>, int>();
             var team = component.ShipFaction != null && component.ShipFaction.Equals("opfor", StringComparison.OrdinalIgnoreCase)
@@ -97,7 +97,9 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
             var isFof = !string.IsNullOrEmpty(presetId) &&
                         presetId.Equals("forceonforce", StringComparison.InvariantCultureIgnoreCase);
 
-            if (isDistressPreset || isColonyFallPreset)
+            if (component.JobScaling is { } ownScaling)
+                protoMgr.TryIndex(ownScaling, out scaleDef);
+            else if (isDistressPreset || isColonyFallPreset)
             {
                 // ColonyFall / Distress — scaling comes from the selected threat
                 var threat = _auRoundSystem.SelectedThreat;
@@ -215,7 +217,7 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
         // --- END: Job Scaling Logic ---
 
         // The Foxtrot squad's slots sit on top of the regular, scaled slots.
-        if (component.Jobs != null && !string.IsNullOrEmpty(component.ShipFaction))
+        if (!component.FixedRoster && component.Jobs != null && !string.IsNullOrEmpty(component.ShipFaction))
         {
             var side = component.ShipFaction.ToLowerInvariant() switch
             {
@@ -244,8 +246,8 @@ public sealed partial class AddJobsRuleSystem : GameRuleSystem<AddJobsRuleCompon
 
             if (faction == "govfor")
             {
-                addToShip = planet.GovforInShip;
-                addToPlanet = !planet.GovforInShip;
+                addToShip = planet.GovforInShip || component.FixedRoster;
+                addToPlanet = !addToShip;
             }
             else if (faction == "opfor")
             {

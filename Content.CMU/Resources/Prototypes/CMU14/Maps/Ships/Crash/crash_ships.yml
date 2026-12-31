@@ -1,0 +1,23 @@
+# The ship is TGMC's Bigbury (_maps/shuttles/tgs_bigbury.dmm) under the Canterbury's name.
+# A new ship needs a map here and a line in the Crash preset's govforShips.
+- type: gameMap
+  id: CMUCrashCanterbury
+  mapName: Canterbury
+  allegiance: Neutral
+  mapPath: /Maps/CMU14/Ships/Crash/canterbury.yml
+  mapsAbove:
+  - /Maps/CMU14/Ships/Crash/canterbury_roof.yml
+  zLevelsComponentOverrides:
+  - type: ZBuildableMap
+    enabled: false
+  isGrid: true
+  minPlayers: 0
+  maxPlayers: 60
+  maxRandomOffset: 0
+  randomRotation: false
+  stations:
+    CMUCrashCanterbury:
+      stationProto: StandardUNMCWarship
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: Canterbury

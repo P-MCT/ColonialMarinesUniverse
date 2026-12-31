@@ -99,6 +99,23 @@ public sealed partial class CMUPresetVoteSystem : EntitySystem
             return;
 
         if (_lastPlayedPreset is { } previous && presets.Count > 1)
-            presets.Remove(previous);
+            presets.Remove(GetVotedPreset(previous, presets));
+    }
+
+    /// <summary>
+    ///     The vote option that leads to a preset: itself, or the gamemode it is a submode of.
+    /// </summary>
+    private string GetVotedPreset(ProtoId<GamePresetPrototype> played, Dictionary<string, string> presets)
+    {
+        if (presets.ContainsKey(played))
+            return played;
+
+        foreach (var option in presets.Keys)
+        {
+            if (_prototypes.TryIndex<GamePresetPrototype>(option, out var preset) && preset.SubModes.Contains(played))
+                return option;
+        }
+
+        return played;
     }
 }

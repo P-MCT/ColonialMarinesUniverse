@@ -153,6 +153,7 @@ public sealed partial class HumanoidProfileEditor
         _jobCategories.Clear();
         _jobPriorities.Clear();
         LoadFoFColonyJobs(); // CMU14
+        LoadCrashJobs(); // CMU14
 
         var departments = _prototypeManager.EnumeratePrototypes<DepartmentPrototype>()
             .Where(department => !department.EditorHidden)
@@ -378,6 +379,7 @@ public sealed partial class HumanoidProfileEditor
         yield return ColonyThreatJobList;
         yield return DistressGovernmentJobList;
         yield return DistressThreatJobList;
+        yield return CrashGovernmentJobList; // CMU14
     }
 
     private BoxContainer GetOrCreateJobCategory(
@@ -443,6 +445,16 @@ public sealed partial class HumanoidProfileEditor
         if (department.Faction == "govfor")
         {
             var (key, title) = GetMilitaryJobSegment(job);
+            // CMU14 Begin: Crash only lists the crew its ship carries, some of which no other mode has
+            if (IsCrashJob(job))
+                yield return (
+                    CrashGovernmentJobList,
+                    GamemodeCrash,
+                    $"crash-govfor-{key}",
+                    Loc.GetString("humanoid-profile-editor-government-forces-label", ("segmentTitle", title)));
+            if (job.ID == CrashOnlyJob)
+                yield break;
+            // CMU14 End
             // CMU14: FoF rows are built once from both sides by AddForceOnForceJobSelectors.
             // yield return (FoFJobList, GamemodeForceOnForce, $"fof-{key}", title);
             yield return (

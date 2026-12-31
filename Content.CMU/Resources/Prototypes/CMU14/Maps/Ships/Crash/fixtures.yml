@@ -1,0 +1,165 @@
+- type: entity
+  parent: RMCPodDoorButtonShip
+  id: CMUCrashDoorButton
+  name: Umbilical Control
+  description: Opens and closes the ship's outer doors. Locked out in flight.
+  suffix: Crash Ship
+  components:
+  - type: CMUCrashDoorButton
+
+# Becomes the platoon's own deployer at round start, like VMarkerShipSentryDeployer.
+- type: entity
+  parent: VMarkerShipSentryDeployer
+  id: CMUVMarkerCrashShipSentryDeployer
+  name: Crash Ship Sentry Deployer Marker
+  suffix: Crash Ship
+  components:
+  - type: VendorMarker
+    class: CrashSentryDeployer
+
+- type: entity
+  parent: RMCDeployerSentry
+  id: CMUCrashDeployerSentry
+  suffix: Crash Ship
+  components:
+  - type: RMCEquipmentDeployer
+    alertLevelRequired: Green # usable from the moment the ship is down
+  - type: CMUCrashSentryDeployer
+
+- type: entity
+  parent: AU14DeployerSentryWeYu
+  id: CMUCrashDeployerSentryWeYu
+  suffix: Crash Ship
+  components:
+  - type: RMCEquipmentDeployer
+    alertLevelRequired: Green
+  - type: CMUCrashSentryDeployer
+
+- type: entity
+  parent: AU14CommsArrayShipGovfor
+  id: CMUCommsArrayLowYield
+  name: Low Yield Communications Array
+  description: A compact communications array. It carries every radio net, but only over a short distance.
+  suffix: GOVFOR, Crash Ship, All Nets
+  components:
+  - type: ANPRCRelayAnchor
+    fullRange: 100
+    partialRange: 225
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUCrashEvacuationConsole
+  name: Flight Console
+  description: The ship's flight controls. The autopilot can still lift off once, if the drive holds together.
+  suffix: Crash Ship
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Corrodible
+    isCorrodible: false
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _RMC14/Structures/Machines/computer.rsi
+    state: shuttle
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#e6e227"
+  - type: AccessReader
+    access: [["AU14AccessGovforCommand"]]
+    breakOnAccessBreaker: false
+  - type: UserInterface
+    interfaces:
+      enum.DialogUiKey.Key:
+        type: DialogBui
+  - type: CMUCrashEvacuationConsole
+
+- type: entity
+  parent: RMCGeneratorFusionFake
+  id: CMUCrashFusionReactor
+  name: S-52 Fusion Reactor
+  description: A compact fusion reactor that powers the whole ship.
+  suffix: Crash Ship
+  components:
+  - type: Sprite
+    layers:
+    - state: on-100
+
+- type: entity
+  parent: CMBaseStructure
+  id: CMUCrashEngine
+  name: Engine
+  description: Still warm. It is not going anywhere without the rest of the ship.
+  suffix: Crash Ship
+  components:
+  - type: Transform
+    anchored: true
+  - type: Corrodible
+    isCorrodible: false
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - WallLayer
+  - type: Sprite
+    sprite: _RMC14/Structures/Walls/shuttle.rsi
+    state: propulsion
+
+- type: entity
+  parent: CMUCrashEngine
+  id: CMUCrashEngineLeft
+  suffix: Crash Ship, Left
+  components:
+  - type: Sprite
+    state: burst_l
+
+- type: entity
+  parent: CMUCrashEngine
+  id: CMUCrashEngineRight
+  suffix: Crash Ship, Right
+  components:
+  - type: Sprite
+    state: burst_r
+
+# Spawned on the planet under the middle of the ship once it is down.
+- type: entity
+  parent: CMUCrashMapTracked
+  id: CMUCrashShipMapMarker
+  name: Crashed Ship
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/crash_map_blips.rsi
+      state: ship
+
+# Spawned on every level of the crash site once the ship is down. Clears the weeds in reach, then keeps them away.
+- type: entity
+  id: CMUCrashWeedKiller
+  name: Crash Site Weedkiller
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: CMUCasFallout
+    fallout: WeedKiller
+    radius: 40
+    reachesIndoors: true
+  - type: TimedDespawn
+    lifetime: 480 # as long as a dropship's

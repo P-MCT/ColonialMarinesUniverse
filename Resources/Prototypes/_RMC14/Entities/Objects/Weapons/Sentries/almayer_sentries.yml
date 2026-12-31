@@ -73,8 +73,14 @@
   components:
   - type: Transform
     anchored: true
+  # CMU14 Begin: the hatch is flush with the floor, only the turret it raises is in the way.
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  # CMU14 End
   - type: Appearance
   - type: Sprite
+    drawdepth: FloorObjects # CMU14
     sprite: _RMC14/Structures/Machines/sentry_deployer.rsi
     layers:
     - state: floor_sentry_installed

@@ -795,6 +795,20 @@ namespace Content.Server.GameTicking
                 return;
             }
 
+            // CMU14 Begin: presets that allow respawning make reconnected players wait as well
+            if (lateJoin && CurrentPreset?.RespawnDelay != null)
+            {
+                var wait = EntityManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>()
+                    .Remaining(player.UserId);
+                if (wait > TimeSpan.Zero)
+                {
+                    _chatManager.DispatchServerMessage(player, Loc.GetString("cmu-respawn-wait",
+                        ("seconds", (int) Math.Ceiling(wait.TotalSeconds))));
+                    return;
+                }
+            }
+            // CMU14 End
+
             if (lateJoin && CurrentPreset?.ID.Equals("ForceOnForce", StringComparison.OrdinalIgnoreCase) == true)
             {
                 var respawn = EntityManager.System<Content.Server.CMU14.ForceOnForce.ForceOnForceRespawnSystem>();

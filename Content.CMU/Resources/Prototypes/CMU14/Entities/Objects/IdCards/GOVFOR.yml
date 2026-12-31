@@ -88,6 +88,14 @@
     job: AU14JobGOVFORAdjutant
 
 - type: entity
+  parent: CMUIDCardGoldGOVFOR
+  id: CMUIDCardGOVFORFieldCommander
+  name: Field Commander ID Card
+  components:
+  - type: PresetIdCard
+    job: CMUJobGOVFORFieldCommander
+
+- type: entity
   parent: CMUIDCardSilverGOVFOR
   id: AU14IDCardGOVFORPlatOp
   name: plt. operations officer ID card

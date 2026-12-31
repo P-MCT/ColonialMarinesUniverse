@@ -450,6 +450,7 @@ public sealed partial class ObjectiveControlSystem : EntitySystem
             "insurgency" => ["govfor", "clf", "weyu"],
             "forceonforce" => ["govfor", "opfor", "weyu"],
             "distresssignal" => ["govfor"],
+            "cmucrash" => [], // the nuke is the only objective
             _ => ["weyu"], // corporate fallback (e.g. colonyfall)
         };
 

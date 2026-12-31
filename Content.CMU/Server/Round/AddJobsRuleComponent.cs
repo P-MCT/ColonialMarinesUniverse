@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Content.Server.GameTicking.Rules.Components;
+using Content.Shared.CMU14.util;
 using Content.Shared.Roles;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Prototypes;
@@ -23,6 +24,18 @@ namespace Content.Server.CMU14.Round
         /// </summary>
         [DataField("shipFaction")]
         public string? ShipFaction { get; set; } = null;
+
+        /// <summary>
+        /// Use exactly these jobs aboard the ship this mode brings, whatever roster the platoon or its Foxtrot squad has.
+        /// </summary>
+        [DataField]
+        public bool FixedRoster;
+
+        /// <summary>
+        /// Scales these jobs with the population. Leave empty for modes that take their scaling from the planet or threat.
+        /// </summary>
+        [DataField]
+        public ProtoId<JobScalePrototype>? JobScaling;
 
     }
 

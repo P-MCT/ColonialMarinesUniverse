@@ -44,3 +44,20 @@
   - CMUPlanetCharonsCrucible # LV-376 Charon's Crucible
   - CMUPlanetHybrisaProspera
   - CMUPlanetBanerjeesCanal
+
+# The Distress Signal maps a Crash ship can come down on.
+- type: GamePlanetPool
+  id: CMUCrashPlanetPool
+  planets:
+# - AUPlanetBosenmoriBasho # left out of Crash on purpose
+  - AUPlanetLV327 # Port Nereid
+  - AUPlanetSorokyne
+  - CMUPlanetSolarisRidge
+  - CMUPlanetFortMcNeil
+  - AUPlanetTrijent
+  - AuPlanetShivasSnowball
+  - CMUPlanetLV624
+  - CMUPlanetVaradero
+  - CMUPlanetCharonsCrucible # LV-376 Charon's Crucible
+  - CMUPlanetHybrisaProspera
+  - CMUPlanetBanerjeesCanal

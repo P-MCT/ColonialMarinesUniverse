@@ -8,6 +8,7 @@
   roles:
   - AU14JobGOVFORPlatCo
   - AU14JobGOVFORAdjutant
+  - CMUJobGOVFORFieldCommander
   - AU14JobGOVFORPlatOp
   - AU14JobGOVFORadvisor
   - AU14JobGOVFOROfficerIntel

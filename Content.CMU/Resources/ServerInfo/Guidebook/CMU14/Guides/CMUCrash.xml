@@ -1,0 +1,52 @@
+<Document>
+  # Crash
+
+  Crash is a [bold]Distress Signal[/bold] submode for up to 60 players. A lone ship goes down on an infested colony. Its crew has to print three disks, arm a nuke and get off the planet again, while the hive tries to stop them.
+
+  ## How a Round Goes
+  - [bold]The flight[/bold] lasts 10 minutes. Gear up aboard. The hive is already awake on the planet and can evolve at once.
+  - [bold]The crash[/bold] ends the flight. It flattens everything within 6 tiles of the hull, breaks windows and damages walls up to 20 tiles away, and starts fires. The outer doors open, and both sides are told where the ship came down. Anyone near the site gets three warnings in the last 30 seconds.
+  - [bold]Weedkiller[/bold] clears every weed within 40 tiles of the crash site, and none can be planted there for 8 minutes.
+  - [bold]The disks[/bold] come next: decrypt and print the red, green and blue authentication disks.
+  - [bold]The nuke[/bold] takes all three disks. Deploy it, arm it and hold it.
+  - [bold]The escape[/bold]: get back aboard and launch before it goes off.
+
+  The ship, the three terminals and the nuke are marked on the [bold]tactical map[/bold] of both sides.
+
+  ## Marines: Printing the Disks
+  - Each terminal decrypts one disk in 5 segments of 90 seconds. Someone has to come back and start every segment by hand, so count on about 9 minutes per disk.
+  - Terminals need [bold]area power[/bold]. On most colonies that means repairing a reactor first, and sometimes the area's APC as well. A terminal that loses power loses the segment it was running.
+  - Different terminals can run at the same time. Splitting up is faster, but easier to pick off.
+  - Lost a disk? A finished terminal prints another one in 15 seconds, as often as you like.
+
+  ## Marines: The Nuke
+  - Drag it where you want it and put in all three disks. It only deploys on the planet, never aboard the ship.
+  - In its window: [bold]Deploy[/bold], [bold]Turn safety off[/bold], then [bold]Arm[/bold].
+  - The countdown is always [bold]8 minutes[/bold]. Everyone is told that it is armed, where it is and how long is left.
+  - Guard it: a xeno left alone with it can defuse it in 15 seconds.
+  - The blast turns everyone left on the planet to ash, on every floor, marine or xeno.
+
+  ## Marines: Getting Out
+  - Launch from the flight console aboard. It only answers to a [bold]command ID[/bold]. The drive needs 10 seconds to start, and everyone outside is left behind.
+  - At least one living marine has to be aboard when the nuke goes off, or the escape does not count.
+  - The ship only flies once. Leaving without an armed nuke hands the hive a victory.
+  - The ship's sentries work once it is on the ground. Use them to keep the way back open.
+
+  ## Crew
+  - The [bold]Field Commander[/bold] leads, with the rest of the platoon behind them.
+  - Pick your Crash roles in the [bold]Crash[/bold] tab of the character editor. Until you change something there, your Distress Signal roles are used. Threat jobs are always taken from the [bold]Threat Jobs[/bold] tab.
+  - The dead can come back as a new crew member after 15 minutes, for as long as the round goes on.
+
+  ## Xenos
+  - The hive starts small and gets more larva to keep up with the number of marines. After an hour it gets more and more of them.
+  - Marines at a terminal have to stay in one area and keep its power on. The hive is told where the first time each terminal is started. Hit them there, or go for the reactors and APCs.
+  - The hive is told when the nuke is armed, where it is, and when 5 minutes, 2 minutes, 1 minute, 30 seconds and 10 seconds are left.
+  - Once the nuke is armed, claw at it for 15 seconds without moving or getting hurt to defuse it. The marines can arm it again, so stay on it.
+  - If the nuke cannot be stopped, stop the ship: nobody aboard means nobody gets away.
+
+  ## Who Wins
+  - [color=#5b88b0][bold]Marine major[/bold][/color]: the nuke goes off on the planet, and the ship gets away with at least one living marine aboard.
+  - [color=#5b88b0][bold]Marine minor[/bold][/color]: the nuke goes off on the planet, but nobody gets away on the ship.
+  - [color=#a565c4][bold]Xeno minor[/bold][/color]: the ship leaves without the nuke going off.
+  - [color=#a565c4][bold]Xeno major[/bold][/color]: every marine is dead, or the nuke goes off anywhere but on the planet.
+</Document>

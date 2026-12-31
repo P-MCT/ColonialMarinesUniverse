@@ -5,6 +5,7 @@
   priority: 0
   text: "/ServerInfo/Guidebook/CMU14/CMUGuidebook.xml"
   children:
+  - CMUGuideCrash
   - AU14Comms
   - CMUGuideCAS
   - CMUGuideOverwatch
@@ -24,6 +25,13 @@
   - CMUGuideCooking
   - CMUGuideLore
   - CMUGuideRankEquivalencies
+
+- type: guideEntry
+  parent: RMC
+  id: CMUGuideCrash
+  name: cmu-guide-entry-crash
+  priority: 0
+  text: "/ServerInfo/Guidebook/CMU14/Guides/CMUCrash.xml"
 
 - type: guideEntry
   parent: RMC

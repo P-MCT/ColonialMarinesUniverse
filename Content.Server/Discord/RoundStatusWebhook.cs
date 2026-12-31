@@ -200,7 +200,8 @@ public static class RoundStatusWebhook
         if (string.IsNullOrWhiteSpace(presetId))
             return null;
 
-        if (presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase))
+        if (presetId.Equals("DistressSignal", StringComparison.OrdinalIgnoreCase) ||
+            presetId.Equals("CMUCrash", StringComparison.OrdinalIgnoreCase)) // CMU14
             return NullIfEmpty(distressSignalRole);
 
         if (presetId.Equals("ColonyFall", StringComparison.OrdinalIgnoreCase))

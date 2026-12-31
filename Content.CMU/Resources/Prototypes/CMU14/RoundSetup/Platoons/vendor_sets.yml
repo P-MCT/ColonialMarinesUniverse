@@ -10,6 +10,7 @@
     MilitaryDoctor: AU14MilitaryDoctorGenericVendor
     VehicleCrew: AU14VehicleCrewmanVendorUSCM
     SentryDeployer: RMCDeployerSentry
+    CrashSentryDeployer: CMUCrashDeployerSentry
     EngiEquipment: AU14EngineeringStaffVendor
     MessFood: RMCNutriCoVendor
     MessDrink: RMCVendorNutriCoDrink
@@ -122,6 +123,7 @@
     MilitaryPolice: AU14MilitaryPolicemanGenericVendor
     ReqVend: AU14WYPMCRequisitionVendor
     SentryDeployer: AU14DeployerSentryWeYu
+    CrashSentryDeployer: CMUCrashDeployerSentryWeYu
     EngiEquipment: AU14EngineeringStaffVendor
     VehicleCrew: AU14VehicleCrewmanVendorWYPMC
 

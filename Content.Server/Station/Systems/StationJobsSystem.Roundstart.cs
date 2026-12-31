@@ -433,7 +433,11 @@ public sealed partial class StationJobsSystem
                 }
 
                 // Distress signal: put them as GOVFOR rifleman if possible and prefer GOVFOR ships
-                if (chosenOverflow == null && !string.IsNullOrEmpty(presetId) && presetId.Equals("DistressSignal", StringComparison.InvariantCultureIgnoreCase))
+                // CMU14: and its Crash submode
+                // if (chosenOverflow == null && !string.IsNullOrEmpty(presetId) && presetId.Equals("DistressSignal", StringComparison.InvariantCultureIgnoreCase))
+                if (chosenOverflow == null && !string.IsNullOrEmpty(presetId) &&
+                    (presetId.Equals("DistressSignal", StringComparison.InvariantCultureIgnoreCase) ||
+                     presetId.Equals("CMUCrash", StringComparison.InvariantCultureIgnoreCase)))
                 {
                     // Prefer GOVFOR stations (ships) if present
                     if (stationFaction.TryGetValue(station, out var faction) && faction != null && faction == "govfor")

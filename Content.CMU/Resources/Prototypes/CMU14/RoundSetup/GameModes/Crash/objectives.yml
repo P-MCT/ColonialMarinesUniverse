@@ -1,0 +1,249 @@
+# On the tactical map of both sides, who fight over the same places: the terminals, the nuke and the ship.
+- type: entity
+  abstract: true
+  id: CMUCrashMapTracked
+  components:
+  - type: GovforMapTracked
+  - type: TacticalMapTracked
+  - type: TacticalMapAlwaysVisible
+    visibleToMarines: true
+    visibleToGovfor: true
+    visibleToXenos: true
+    visibleAsXenoStructure: true
+
+# Placed at runtime by CMUCrashRuleSystem, so no planet map needs them.
+- type: entity
+  abstract: true
+  parent:
+  - CMBaseStructure
+  - CMUCrashMapTracked
+  id: CMUCrashDiskTerminalBase
+  name: Disk Encryption Terminal
+  description: Decrypts and prints a nuclear authentication disk, one segment at a time.
+  suffix: Crash
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        mask:
+        - TabletopMachineMask
+        layer:
+        - TabletopMachineLayer
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Corrodible
+    isCorrodible: false # a round without its terminals cannot be won
+  - type: Speech
+    speechSounds: SyndieBorg
+  - type: AmbientSound
+    volume: -14
+    range: 5
+    sound:
+      path: /Audio/Ambience/Objects/server_fans.ogg
+  - type: ApcPowerReceiver # holds whether it is powered; the area only tells it
+  - type: RMCPowerReceiver
+    idleLoad: 50
+    activeLoad: 500
+    channel: Equipment
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _RMC14/Structures/Machines/computer.rsi
+  - type: PointLight
+    radius: 2
+    energy: 2
+  - type: CMUCrashDiskTerminal
+
+- type: entity
+  parent: CMUCrashDiskTerminalBase
+  id: CMUCrashDiskTerminalRed
+  name: Red Disk Encryption Terminal
+  components:
+  - type: Sprite
+    state: explosive
+  - type: PointLight
+    color: "#ff4030"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/crash_map_blips.rsi
+      state: red_disk
+  - type: CMUCrashDiskTerminal
+    disk: CMUCrashDiskRed
+
+- type: entity
+  parent: CMUCrashDiskTerminalBase
+  id: CMUCrashDiskTerminalGreen
+  name: Green Disk Encryption Terminal
+  components:
+  - type: Sprite
+    state: comm_traffic
+  - type: PointLight
+    color: "#40ff40"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/crash_map_blips.rsi
+      state: green_disk
+  - type: CMUCrashDiskTerminal
+    disk: CMUCrashDiskGreen
+
+- type: entity
+  parent: CMUCrashDiskTerminalBase
+  id: CMUCrashDiskTerminalBlue
+  name: Blue Disk Encryption Terminal
+  components:
+  - type: Sprite
+    state: medcomp
+  - type: PointLight
+    color: "#4080ff"
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/crash_map_blips.rsi
+      state: blue_disk
+  - type: CMUCrashDiskTerminal
+    disk: CMUCrashDiskBlue
+
+- type: entity
+  abstract: true
+  parent: RMCDisk
+  id: CMUCrashDiskBase
+  description: Part of a three-disk nuclear authentication set. The device needs all three.
+  suffix: Crash
+  components:
+  - type: Corrodible
+    isCorrodible: false
+  - type: Sprite
+    layers:
+    - state: datadisk2
+
+- type: entity
+  parent: CMUCrashDiskBase
+  id: CMUCrashDiskRed
+  name: Red Nuclear Authentication Disk
+  components:
+  - type: Sprite
+    layers:
+    - state: datadisk2
+      color: "#ff6050"
+  - type: CMUCrashDisk
+    color: Red
+
+- type: entity
+  parent: CMUCrashDiskBase
+  id: CMUCrashDiskGreen
+  name: Green Nuclear Authentication Disk
+  components:
+  - type: Sprite
+    layers:
+    - state: datadisk2
+      color: "#60e060"
+  - type: CMUCrashDisk
+    color: Green
+
+- type: entity
+  parent: CMUCrashDiskBase
+  id: CMUCrashDiskBlue
+  name: Blue Nuclear Authentication Disk
+  components:
+  - type: Sprite
+    layers:
+    - state: datadisk2
+      color: "#6090ff"
+  - type: CMUCrashDisk
+    color: Blue
+
+- type: entity
+  parent:
+  - CMBaseStructure
+  - StructureWheeled
+  - CMUCrashMapTracked
+  id: CMUCrashNuke
+  name: Nuclear Fission Explosive
+  description: Enough to sterilise the whole site. Takes three authentication disks and has to be deployed before it can be armed.
+  suffix: Crash
+  components:
+  - type: Transform
+    anchored: false # anchored means deployed
+    noRot: true
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.35,0.45,0.35"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MachineLayer
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Pullable
+  - type: Corrodible
+    isCorrodible: false # a round without its nuke cannot be won
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _RMC14/Structures/Machines/Nuke.rsi
+    layers:
+    - state: nuke
+    - state: deployed
+      map: [ "enum.CMUCrashNukeVisuals.Deployed" ]
+      visible: false
+    - state: unsafe
+      map: [ "enum.CMUCrashNukeVisuals.Unsafe" ]
+      visible: false
+    - state: timing
+      map: [ "enum.CMUCrashNukeVisuals.Armed" ]
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.CMUCrashNukeVisuals.Deployed:
+        enum.CMUCrashNukeVisuals.Deployed:
+          "True": { visible: true }
+          "False": { visible: false }
+      enum.CMUCrashNukeVisuals.Unsafe:
+        enum.CMUCrashNukeVisuals.Unsafe:
+          "True": { visible: true }
+          "False": { visible: false }
+      enum.CMUCrashNukeVisuals.Armed:
+        enum.CMUCrashNukeVisuals.Armed:
+          "True": { visible: true }
+          "False": { visible: false }
+  - type: ContainerContainer
+    containers:
+      cmu_crash_nuke_disks: !type:Container
+  - type: ActivatableUI
+    key: enum.CMUCrashNukeUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.CMUCrashNukeUiKey.Key:
+        type: CMUCrashNukeBui
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/crash_map_blips.rsi
+      state: nuke
+  - type: CMUCrashNuke
+
+# The blast of the upstream nuke, which uses the default explosion. It has its own type so that it can turn whoever it hits to ash.
+- type: explosion
+  id: CMUCrashNuke
+  damagePerIntensity:
+    types:
+      Heat: 5
+      Blunt: 5
+      Piercing: 5
+  tileBreakChance: [ 0, 0.5, 1 ]
+  tileBreakIntensity: [ 0, 50, 75 ]
+  tileBreakRerollReduction: 25
+  lightColor: Orange
+  texturePath: /Textures/Effects/fire.rsi
+  fireStates: 3
+  temperature: 800

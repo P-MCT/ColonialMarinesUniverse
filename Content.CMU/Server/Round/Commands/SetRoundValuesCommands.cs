@@ -63,9 +63,7 @@ namespace Content.Server.CMU14.Round.Commands
             if (args.Length == 2 && args[0].Equals("ship", StringComparison.OrdinalIgnoreCase))
             {
                 var roundSystem = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<AuRoundSystem>();
-                roundSystem.SetGovforShip(args[1]);
-                roundSystem.StopVoteSequence();
-                shell.WriteLine($"Govfor ship set to: {args[1]}");
+                RoundCommandCompletion.SetGovforShip(shell, roundSystem, args[1]);
                 return;
             }
 
@@ -89,7 +87,7 @@ namespace Content.Server.CMU14.Round.Commands
         }
 
         public CompletionResult GetCompletion(IConsoleShell _, string[] args)
-            => RoundCommandCompletion.PlatoonOrShipCompletion(args);
+            => RoundCommandCompletion.PlatoonOrShipCompletion(args, govfor: true);
     }
 
     [AdminCommand(AdminFlags.Admin)]
@@ -131,13 +129,11 @@ namespace Content.Server.CMU14.Round.Commands
                 return;
             }
             var roundSystem = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<AuRoundSystem>();
-            roundSystem.SetGovforShip(args[0]);
-            roundSystem.StopVoteSequence();
-            shell.WriteLine($"Govfor ship set to: {args[0]}");
+            RoundCommandCompletion.SetGovforShip(shell, roundSystem, args[0]);
         }
 
         public CompletionResult GetCompletion(IConsoleShell _, string[] args)
-            => RoundCommandCompletion.ShipCompletion(args);
+            => RoundCommandCompletion.ShipCompletion(args, govfor: true);
     }
 
     [AdminCommand(AdminFlags.Admin)]
@@ -198,14 +194,27 @@ namespace Content.Server.CMU14.Round.Commands
             return CompletionResult.FromHintOptions(options, "<planetPrototypeId>");
         }
 
-        internal static CompletionResult ShipCompletion(string[] args)
+        internal static void SetGovforShip(IConsoleShell shell, AuRoundSystem round, string shipId)
+        {
+            if (round.GetGovforShipProblem(shipId) is { } problem)
+            {
+                shell.WriteError(problem);
+                return;
+            }
+
+            round.SetGovforShip(shipId);
+            round.StopVoteSequence();
+            shell.WriteLine($"Govfor ship set to: {shipId}");
+        }
+
+        internal static CompletionResult ShipCompletion(string[] args, bool govfor = false)
         {
             if (args.Length != 1) return CompletionResult.Empty;
 
-            return CompletionResult.FromHintOptions(GetShipIds(), "<shipId>");
+            return CompletionResult.FromHintOptions(GetShipIds(govfor), "<shipId>");
         }
 
-        internal static CompletionResult PlatoonOrShipCompletion(string[] args)
+        internal static CompletionResult PlatoonOrShipCompletion(string[] args, bool govfor = false)
         {
             if (args.Length == 1)
             {
@@ -220,13 +229,16 @@ namespace Content.Server.CMU14.Round.Commands
             }
 
             if (args.Length == 2 && args[0].Equals("ship", StringComparison.OrdinalIgnoreCase))
-                return CompletionResult.FromHintOptions(GetShipIds(), "<shipId>");
+                return CompletionResult.FromHintOptions(GetShipIds(govfor), "<shipId>");
 
             return CompletionResult.Empty;
         }
 
-        private static List<string> GetShipIds()
+        private static List<string> GetShipIds(bool govfor)
         {
+            if (govfor)
+                return IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<AuRoundSystem>().GetGovforShipOptions();
+
             var protoMan = IoCManager.Resolve<IPrototypeManager>();
             return protoMan.EnumeratePrototypes<PlatoonPrototype>()
                 .SelectMany(p => p.PossibleShips)

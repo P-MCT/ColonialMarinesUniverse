@@ -26,6 +26,11 @@
   name: cmu-gamemode-distresssignal-name
   showInVote: true
   description: cmu-gamemode-distresssignal-desc
+  subModeName: cmu-gamemode-distresssignal-classic-name
+  # Voted on after Distress Signal wins. A new submode only needs a preset and a line here.
+  subModes:
+  - DistressSignal
+  - CMUCrash
   requiresGovforVote: true
   strandedYautjaEnabled: true
   thirdPartyForceShuttle: true

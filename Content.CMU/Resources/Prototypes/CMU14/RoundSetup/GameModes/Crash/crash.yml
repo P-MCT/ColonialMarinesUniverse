@@ -1,0 +1,130 @@
+# Crash, a Distress Signal submode ported from TGMC: the ship crashes on the planet, and its crew has to print three
+# disks, arm the nuke and get off the planet again.
+- type: gamePreset
+  id: CMUCrash
+  allowDiggingDown: false
+  alias:
+  - crash
+  - cmucrash
+  name: cmu-gamemode-crash-name
+  subModeName: cmu-gamemode-crash-name
+  showInVote: false # reached through the Distress Signal submode vote
+  maxPlayers: 60
+  description: cmu-gamemode-crash-desc
+  requiresGovforVote: true
+  forcedThreat: CMUCrashXenoThreat
+  govforShips:
+  - CMUCrashCanterbury
+  respawnDelay: 900
+  supportedPlanets:
+  - CMUCrashPlanetPool
+  rules:
+  - CMUCrashVoteRule
+  - PlatoonSpawn
+  - RemoveAllJobs
+  - CMUCrashAddGovfor
+  - CMUCrashRule
+
+# AuVoteRule without its bioscan. Nobody aboard has the equipment for one, and the hive is meant to hunt.
+- type: entity
+  parent: BaseGameRule
+  id: CMUCrashVoteRule
+  name: Start Game Votes (Crash)
+  components:
+  - type: AuVoteRule
+
+- type: entity
+  parent: BaseGameRule
+  id: CMUCrashRule
+  name: Crash
+  description: Runs the crash landing, the nuke and the evacuation.
+  components:
+  - type: CMUCrashRule
+    jobLarvaPoints:
+      CMUJobGOVFORFieldCommander: 1
+      AU14JobGOVFORPlatOp: 1
+      AU14JobGOVFOROfficerMedical: 1
+      AU14JobGOVFORMilitaryDoctor: 1
+      AU14JobGOVFORNurse: 1
+
+- type: entity
+  parent: BaseGameRule
+  id: CMUCrashAddGovfor
+  name: Add GOVFOR (Crash)
+  components:
+  - type: AddJobsRule
+    addToShip: true
+    shipFaction: govfor
+    fixedRoster: true
+    jobScaling: CMUCrashScale
+    jobs:
+      CMUJobGOVFORFieldCommander: 1
+      AU14JobGOVFORPlatOp: 1
+      AU14JobGOVFORSquadSergeant: 2
+      AU14JobGOVFORRadioTelephoneOperator: 2
+      AU14JobGOVFORSquadRifleman: 75
+      AU14JobGOVFORWeaponsSpecialist: 1
+      AU14JobGOVFORSquadAutomaticRifleman: 1
+      AU14JobGOVFORSquadCombatTech: 1
+      AU14JobGOVFORPlatoonCorpsman: 1
+      AU14JobGOVFOROfficerMedical: 1
+      AU14JobGOVFORMilitaryDoctor: 1
+      AU14JobGOVFORNurse: 1
+      AU14JobGOVFORAuxSupportSynth: 1
+
+# Lists every Crash job, also those that never scale: the lobby's Crash tab shows the jobs named here.
+- type: jobScale
+  id: CMUCrashScale
+  jobs:
+    CMUJobGOVFORFieldCommander: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORPlatOp: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORRadioTelephoneOperator: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFOROfficerMedical: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORNurse: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORMilitaryDoctor: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORAuxSupportSynth: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORSquadRifleman: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORSquadSergeant: { scale: 0, whenToBeginScaling: 0 }
+    AU14JobGOVFORWeaponsSpecialist:
+      scale: 0.034
+      whenToBeginScaling: 25
+      maximum: 3
+    AU14JobGOVFORSquadAutomaticRifleman:
+      scale: 0.034
+      whenToBeginScaling: 20
+      maximum: 3
+    AU14JobGOVFORSquadCombatTech:
+      scale: 0.07
+      whenToBeginScaling: 10
+      maximum: 5
+    AU14JobGOVFORPlatoonCorpsman:
+      scale: 0.1
+      whenToBeginScaling: 10
+      maximum: 7
+
+# No round-ending rules: a Crash round is only settled by the nuke, the evacuation or the marines' deaths.
+- type: threat
+  id: CMUCrashXenoThreat
+  xenofauna: true
+  voteEnabled: false
+  allowConsecutiveVotes: true
+  burrowedLarvaEnabled: true
+  skipInterestGate: true
+  threatratio: 0.3
+  maxthirdParties: 0
+  lorePrimer: AU14PrimerThreatXeno
+  roundstartspawns: CMUCrashXenoSpawns
+  whitelistedGamemodes:
+  - CMUCrash
+
+- type: partySpawn
+  id: CMUCrashXenoSpawns
+  leadersToSpawn:
+    CMXenoQueen: 1
+  gruntsToSpawn:
+    CMXenoLarva: 2
+  spawnTogether: true
+  scaling:
+    CMXenoLarva:
+      scale: 0.25
+      whenToBeginScaling: 8

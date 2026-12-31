@@ -383,6 +383,7 @@ namespace Content.Shared.Preferences
                 // CMU14: Force on Force keeps its own preference store; military and colony
                 // role preferences are edited on the Force on Force tab directly.
                 "forceonforce" => "ForceOnForce",
+                "cmucrash" => CrashGamemode, // CMU14
                 _ => gamemode.Trim()
             };
         }
@@ -1051,7 +1052,7 @@ namespace Content.Shared.Preferences
         {
             var key = NormalizePreferenceGamemode(gamemode);
             if (!string.IsNullOrEmpty(key) &&
-                _gamemodeJobPriorities.TryGetValue(key, out var priorities))
+                TryGetGamemodeJobPriorities(key, out var priorities)) // CMU14: was _gamemodeJobPriorities.TryGetValue
             {
                 return priorities.GetValueOrDefault(jobId, JobPriority.Never);
             }
@@ -1066,7 +1067,8 @@ namespace Content.Shared.Preferences
             if (string.IsNullOrEmpty(key))
                 return _jobPriorities;
 
-            if (!_gamemodeJobPriorities.TryGetValue(key, out var priorities))
+            // if (!_gamemodeJobPriorities.TryGetValue(key, out var priorities))
+            if (!TryGetGamemodeJobPriorities(key, out var priorities)) // CMU14
                 return _jobPriorities;
 
             return NormalizeJobPriorities(priorities);
@@ -1082,8 +1084,10 @@ namespace Content.Shared.Preferences
                 pair => pair.Key,
                 pair => new Dictionary<ProtoId<JobPrototype>, JobPriority>(pair.Value));
 
+            // CMU14: a submode starts out from the priorities it was using until now
             if (!gamemodePriorities.TryGetValue(key, out var priorities))
-                gamemodePriorities[key] = priorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>();
+                gamemodePriorities[key] = priorities = GetInheritedJobPriorities(key);
+                // gamemodePriorities[key] = priorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>();
 
             if (priority == JobPriority.High)
             {

@@ -93,6 +93,7 @@
     - AU14JobGOVFORPlatCo
     - AU14JobGOVFORPlatOp
     - AU14JobGOVFORAdjutant
+    - CMUJobGOVFORFieldCommander
     - CMUJobGOVFORAdjutantDress
     - CMUJobGOVFORBrigadierGeneral
     - CMUJobGOVFORVipEscort
@@ -175,6 +176,7 @@
     - AU14JobGOVFORPlatCo
     - AU14JobGOVFORPlatOp
     - AU14JobGOVFORAdjutant
+    - CMUJobGOVFORFieldCommander
     - CMUJobGOVFORAdjutantDress
     - CMUJobGOVFORBrigadierGeneral
     - CMUJobGOVFORVipEscort

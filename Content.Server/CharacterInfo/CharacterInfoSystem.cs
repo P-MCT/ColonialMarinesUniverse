@@ -189,6 +189,7 @@ public sealed partial class CharacterInfoSystem : EntitySystem
                     AddThreatRolePrimer(lines);
                 break;
             case "distresssignal":
+            case "cmucrash": // CMU14
                 AddDistressPlanetAndMap(lines, selectedPlanet);
                 AddInsurgencyPlatoonLine(lines, jobId);
 
@@ -254,7 +255,7 @@ public sealed partial class CharacterInfoSystem : EntitySystem
 
         _roundKnowledgeLine = _random.Pick(candidates);
         // CMU14: the report is shared for the whole round, including late arrivals.
-        if ((_ticker.CurrentPreset?.ID ?? _ticker.Preset?.ID) == "DistressSignal")
+        if ((_ticker.CurrentPreset?.ID ?? _ticker.Preset?.ID) is "DistressSignal" or "CMUCrash")
             _roundKnowledgeLine = PreliminaryThreatReport(primer, _roundKnowledgeLine);
     }
 

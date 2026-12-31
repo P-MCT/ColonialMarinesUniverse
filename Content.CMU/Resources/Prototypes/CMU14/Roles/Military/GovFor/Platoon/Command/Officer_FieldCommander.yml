@@ -1,0 +1,51 @@
+# Commands the ship in Crash. An Executive Officer in everything but name, and playtime counts as such.
+- type: job
+  parent: AU14JobAdjutantBase
+  id: CMUJobGOVFORFieldCommander
+  name: cmu-job-name-field-commander
+  description: cmu-job-description-field-commander
+  icon: AU14JobIconGovAdjutant
+  spawnMenuRoleName: cmu-spawn-role-field-commander
+  hidden: false
+  setPreference: true
+  startingGear: CMUGearGOVFORFieldCommander
+  useLoadoutOfJob: AU14JobGOVFORAdjutant
+  roundComponents:
+  - type: AU14CallsignRole
+    suffix: "6"
+    commandElement: true
+  - type: JobPrefix
+    prefix: cmu-job-prefix-field-commander
+  - type: TacticalMapIcon
+    icon:
+      sprite: /Textures/CMU14/Interface/au14govforjobicons.rsi
+      state: govfor_adj
+
+# The Executive Officer's gear, with a card of their own: a card keeps the title it was made for.
+- type: startingGear
+  parent: AU14GearGOVFORAdjutant
+  id: CMUGearGOVFORFieldCommander
+  equipment:
+    id: CMUIDCardGOVFORFieldCommander
+
+- type: startingGear
+  parent: CMUGearLACNGOVFORAdjutant
+  id: CMUGearLACNGOVFORFieldCommander
+  equipment:
+    id: CMUIDCardGOVFORFieldCommander
+
+- type: startingGear
+  parent: CMUGearProdigyGOVFORAdjutant
+  id: CMUGearProdigyGOVFORFieldCommander
+  equipment:
+    id: CMUIDCardGOVFORFieldCommander
+
+- type: entity
+  parent: CMSpawnPointJobBase
+  id: CMUSpawnPointGOVFORFieldCommander
+  name: Spawn Point GOVFOR Field Commander
+  components:
+  - type: SpawnPoint
+    job_id: CMUJobGOVFORFieldCommander
+  - type: Sprite
+    state: syn_spawn

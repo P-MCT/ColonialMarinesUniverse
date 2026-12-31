@@ -157,7 +157,11 @@ namespace Content.Server.CMU14.Round
             _selectedGovforShip = shipId;
             _gameTicker.UpdateInfoText();
         }
-        public void SetPreset(GamePresetPrototype? preset) => _selectedPreset = preset;
+        public void SetPreset(GamePresetPrototype? preset)
+        {
+            ClearForcedSelections(_selectedPreset, preset);
+            _selectedPreset = preset;
+        }
 
         // The admin preset skips the planet, ship and threat votes. Discard any earlier lobby results
         // before GameTicker.LoadMaps reads the selected planet.
@@ -293,6 +297,7 @@ namespace Content.Server.CMU14.Round
             if (_voteSequenceRunning)
                 return;
             _voteSequenceRunning = true;
+            _subModeVoteRunning = false;
             _selectedPreset = null;
             _selectedPlanet = null;
             _selectedPlanetId = null;
@@ -313,104 +318,109 @@ namespace Content.Server.CMU14.Round
                     return;
                 }
 
-                _selectedPreset = preset;
-
-                // Preset-level planetPool replaces the list outright; pool ids inside supportedPlanets expand in place, in order
-                var planetIds = GamePlanetPoolPrototype.ExpandPlanetIds(
-                    _prototypeManager,
-                    _selectedPreset.PlanetPool,
-                    _selectedPreset.SupportedPlanets);
-
-                if (planetIds.Count == 0)
-                {
-                    _voteSequenceRunning = false;
-                    return;
-                }
-
-                // Build planet options from planetIds
-                var planetProtos = new List<(string Id, RMCPlanetMapPrototypeComponent Planet)>();
-                foreach (var pid in planetIds)
-                {
-                    if (_prototypeManager.TryIndex<EntityPrototype>(pid, out var proto) &&
-                        proto.TryComp(out RMCPlanetMapPrototypeComponent? planetComp,
-                            IoCManager.Resolve<IComponentFactory>()))
-                    {
-                        planetProtos.Add((pid, planetComp));
-                    }
-                    else
-                    {
-                        Logger.GetSawmill("content").Warning(
-                            $"[AuRoundSystem] Could not find RMCPlanetMapPrototypeComponent for planet ID: {pid}");
-                    }
-                }
-
-                // Planets intended for specific player counts cannot be voted for when out of range.
-                var playerCount = _playerManager.PlayerCount;
-                planetProtos.RemoveAll(p => !AuRoundSelectionRules.IsPlanetInPopulationRange(
-                    p.Planet,
-                    _prototypeManager.TryIndex<GameMapPrototype>(p.Planet.MapId, out var map) ? map : null,
-                    playerCount));
-
-                if (planetProtos.Count == 0)
-                {
-                    _voteSequenceRunning = false;
-                    return;
-                }
-
-                AuRoundSelectionRules.ExcludePrevious(planetProtos, _lastPlanet, p => p.Planet.MapId);
-                var planets = planetProtos
-                    .Select(planet => planet.Planet)
-                    .ToList();
-                var vote = BuildPlanetVoteOptions(preset.ID, planets, TimeSpan.FromSeconds(30));
-                vote.SetInitiatorOrServer(null);
-                var planetByMapId = planetProtos
-                    .GroupBy(planet => planet.Planet.MapId, StringComparer.OrdinalIgnoreCase)
-                    .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
-                var handle = _voteManager.CreateVote(vote);
-                TrackVoteHandle(handle);
-
-                // Use OnFinished handler to set _selectedPlanet
-                handle.OnFinished += (_, args) =>
-                {
-                    if (!IsCurrentVoteSequence(sequenceId))
-                        return;
-
-                    string? picked = null;
-                    if (args.Winner is string winner)
-                        picked = winner;
-                    else if (args.Winners is var winnersArray && winnersArray.Length > 0)
-                        picked = winnersArray[0] as string;
-                    if (picked == null && vote.Options.Count > 0)
-                        picked = vote.Options[0].data as string;
-                    if (picked != null && planetByMapId.TryGetValue(picked, out var planet))
-                    {
-                        args.ResolveWinner(picked);
-                        _state.SetPlanet(planet.Id, planet.Planet);
-                        AnnounceVoteResult(args, Loc.GetString("au14-vote-name-planet"),
-                            string.IsNullOrWhiteSpace(planet.Planet.VoteName) ? planet.Planet.MapId : planet.Planet.VoteName);
-                        _gameTicker.UpdateInfoText();
-                    }
-                };
-
-                Timer.Spawn(TimeSpan.FromSeconds(32),
-                    () =>
-                    {
-                        if (!IsCurrentVoteSequence(sequenceId))
-                            return;
-
-                        // Fallback: if _selectedPlanet wasn't set by handler, pick manually
-                        if (_selectedPlanet == null && planetProtos.Count > 0)
-                        {
-                            _state.SetPlanet(planetProtos[0].Id, planetProtos[0].Planet);
-                            _gameTicker.UpdateInfoText();
-                        }
-                        SetCamoType();
-                        StartPlatoonVotes(sequenceId);
-                    });
+                StartSubModeVote(sequenceId, preset, subMode => StartPlanetVote(sequenceId, subMode));
             });
 
             if (presetVote == null)
                 _voteSequenceRunning = false;
+        }
+
+        private void StartPlanetVote(int sequenceId, GamePresetPrototype preset)
+        {
+            _selectedPreset = preset;
+
+            // Preset-level planetPool replaces the list outright; pool ids inside supportedPlanets expand in place, in order
+            var planetIds = GamePlanetPoolPrototype.ExpandPlanetIds(
+                _prototypeManager,
+                _selectedPreset.PlanetPool,
+                _selectedPreset.SupportedPlanets);
+
+            if (planetIds.Count == 0)
+            {
+                _voteSequenceRunning = false;
+                return;
+            }
+
+            // Build planet options from planetIds
+            var planetProtos = new List<(string Id, RMCPlanetMapPrototypeComponent Planet)>();
+            foreach (var pid in planetIds)
+            {
+                if (_prototypeManager.TryIndex<EntityPrototype>(pid, out var proto) &&
+                    proto.TryComp(out RMCPlanetMapPrototypeComponent? planetComp,
+                        IoCManager.Resolve<IComponentFactory>()))
+                {
+                    planetProtos.Add((pid, planetComp));
+                }
+                else
+                {
+                    Logger.GetSawmill("content").Warning(
+                        $"[AuRoundSystem] Could not find RMCPlanetMapPrototypeComponent for planet ID: {pid}");
+                }
+            }
+
+            // Planets intended for specific player counts cannot be voted for when out of range.
+            var playerCount = _playerManager.PlayerCount;
+            planetProtos.RemoveAll(p => !AuRoundSelectionRules.IsPlanetInPopulationRange(
+                p.Planet,
+                _prototypeManager.TryIndex<GameMapPrototype>(p.Planet.MapId, out var map) ? map : null,
+                playerCount));
+
+            if (planetProtos.Count == 0)
+            {
+                _voteSequenceRunning = false;
+                return;
+            }
+
+            AuRoundSelectionRules.ExcludePrevious(planetProtos, _lastPlanet, p => p.Planet.MapId);
+            var planets = planetProtos
+                .Select(planet => planet.Planet)
+                .ToList();
+            var vote = BuildPlanetVoteOptions(preset.ID, planets, TimeSpan.FromSeconds(30));
+            vote.SetInitiatorOrServer(null);
+            var planetByMapId = planetProtos
+                .GroupBy(planet => planet.Planet.MapId, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(group => group.Key, group => group.First(), StringComparer.OrdinalIgnoreCase);
+            var handle = _voteManager.CreateVote(vote);
+            TrackVoteHandle(handle);
+
+            // Use OnFinished handler to set _selectedPlanet
+            handle.OnFinished += (_, args) =>
+            {
+                if (!IsCurrentVoteSequence(sequenceId))
+                    return;
+
+                string? picked = null;
+                if (args.Winner is string winner)
+                    picked = winner;
+                else if (args.Winners is var winnersArray && winnersArray.Length > 0)
+                    picked = winnersArray[0] as string;
+                if (picked == null && vote.Options.Count > 0)
+                    picked = vote.Options[0].data as string;
+                if (picked != null && planetByMapId.TryGetValue(picked, out var planet))
+                {
+                    args.ResolveWinner(picked);
+                    _state.SetPlanet(planet.Id, planet.Planet);
+                    AnnounceVoteResult(args, Loc.GetString("au14-vote-name-planet"),
+                        string.IsNullOrWhiteSpace(planet.Planet.VoteName) ? planet.Planet.MapId : planet.Planet.VoteName);
+                    _gameTicker.UpdateInfoText();
+                }
+            };
+
+            Timer.Spawn(TimeSpan.FromSeconds(32),
+                () =>
+                {
+                    if (!IsCurrentVoteSequence(sequenceId))
+                        return;
+
+                    // Fallback: if _selectedPlanet wasn't set by handler, pick manually
+                    if (_selectedPlanet == null && planetProtos.Count > 0)
+                    {
+                        _state.SetPlanet(planetProtos[0].Id, planetProtos[0].Planet);
+                        _gameTicker.UpdateInfoText();
+                    }
+                    SetCamoType();
+                    StartPlatoonVotes(sequenceId);
+                });
         }
 
         public bool IsThirdPartyAllowedForCurrentContext(ThirdPartyPrototype proto)
@@ -1082,7 +1092,7 @@ namespace Content.Server.CMU14.Round
             var platoonSpawnRuleSystem =
                 _entityManager.EntitySysManager.GetEntitySystem<PlatoonSpawnRuleSystem>();
 
-            void StartShipVote(List<string> possibleShips, string title, string voteName, Action<string> onShipSelected)
+            void StartShipVote(List<string> possibleShips, string title, string voteName, Action<string> onShipSelected, bool modeShips = false)
             {
 
                 if (possibleShips.Count == 0)
@@ -1092,13 +1102,13 @@ namespace Content.Server.CMU14.Round
                 }
 
                 // One ship is no choice, skip the vote window
-                if (possibleShips.Count == 1)
+                if (possibleShips.Count == 1 && !modeShips) // the players still get to see what a mode flies them in
                 {
                     onShipSelected(possibleShips[0]);
                     return;
                 }
 
-                var shipOptions = possibleShips.Select(id => (id, (object)id)).ToList();
+                var shipOptions = possibleShips.Select(id => (modeShips ? GetShipName(id) : id, (object)id)).ToList();
                 var voteopt = new VoteOptions
                 {
                     Title = title,
@@ -1118,17 +1128,35 @@ namespace Content.Server.CMU14.Round
                     if (winner == null && args.Winners is var arr && arr.Length > 0)
                         winner = arr[0] as string;
                     if (winner == null && shipOptions.Count > 0)
-                        winner = shipOptions[0].id;
+                        winner = possibleShips[0];
                     if (winner != null)
                     {
                         args.ResolveWinner(winner);
-                        var shipName = _prototypeManager.TryIndex<GameMapPrototype>(winner, out var shipMap)
-                            ? shipMap.MapName
-                            : winner;
-                        AnnounceVoteResult(args, voteName, shipName);
+                        AnnounceVoteResult(args, voteName, GetShipName(winner));
                     }
                     onShipSelected(winner ?? string.Empty);
                 };
+            }
+
+            void StartGovforShipVote(PlatoonPrototype? platoon)
+            {
+                // A mode can bring its own ships, whatever the planet and the platoon offer.
+                var modeShips = presetProto.GovforShips.Count > 0;
+                if (!modeShips && !planetProto.GovforInShip)
+                    return;
+
+                Timer.Spawn(TimeSpan.FromMilliseconds(100),
+                    () =>
+                    {
+                        if (!IsCurrentVoteSequence(sequenceId))
+                            return;
+
+                        StartShipVote(modeShips ? presetProto.GovforShips.Select(ship => ship.Id).ToList() : platoon?.PossibleShips ?? new List<string>(),
+                            Loc.GetString("au14-vote-title-govfor-ship"),
+                            Loc.GetString("au14-vote-name-govfor-ship"),
+                            SetGovforShip,
+                            modeShips);
+                    });
             }
 
             List<(string text, object data)> BuildVoteOptions(List<ProtoId<PlatoonPrototype>> platoons, string? previous)
@@ -1181,23 +1209,14 @@ namespace Content.Server.CMU14.Round
                             intelSys.SetTeamTechTreeOverride(Team.GovFor, winnerId.TechTree);
                         }
 
-                        // Only start ship vote if planet allows govfor in ship
-                        if (planetProto.GovforInShip)
-                        {
-                            Timer.Spawn(TimeSpan.FromMilliseconds(100),
-                                () =>
-                                {
-                                    if (!IsCurrentVoteSequence(sequenceId))
-                                        return;
-
-                                    StartShipVote(winnerId.PossibleShips,
-                                        Loc.GetString("au14-vote-title-govfor-ship"),
-                                        Loc.GetString("au14-vote-name-govfor-ship"),
-                                        SetGovforShip);
-                                });
-                        }
+                        // Only start ship vote if planet allows govfor in ship or the mode brings its own
+                        StartGovforShipVote(winnerId);
                     }
                 };
+            }
+            else if (presetProto.GovforShips.Count > 0)
+            {
+                StartGovforShipVote(null);
             }
 
             optionsplatoons = BuildVoteOptions(opforPlatoons, _lastOpfor);
@@ -1274,6 +1293,9 @@ namespace Content.Server.CMU14.Round
         /// </summary>
         public string? ResolveGovforShip(GamePresetPrototype? preset)
         {
+            if (GetForcedGovforShip(preset ?? _selectedPreset) is { } forced)
+                return forced;
+
             if (!string.IsNullOrEmpty(_selectedGovforShip))
                 return _selectedGovforShip;
 
@@ -1359,10 +1381,10 @@ namespace Content.Server.CMU14.Round
             return _voteSequenceRunning;
         }
 
-        // the gamemode vote is the first step, the planet and platoon votes after it don't change the preset
+        // the gamemode vote and its submode vote come first, the planet and platoon votes after them don't change the preset
         public bool IsAwaitingPresetVote()
         {
-            return _voteSequenceRunning && _selectedPreset == null;
+            return _voteSequenceRunning && (_selectedPreset == null || _subModeVoteRunning);
         }
 
         public void StartVoteSequence(Action? onFinished = null)
@@ -1456,6 +1478,8 @@ namespace Content.Server.CMU14.Round
         // Camo follows the planet actually being loaded; the lobby vote timer can miss it and leave the last round's camo
         private void OnLoadingMaps(LoadingMapsEvent ev)
         {
+            ApplyForcedSelections(_gameTicker.CurrentPreset ?? _gameTicker.Preset);
+
             if (_selectedPlanet is { } planet && ev.Maps.Any(map => map.ID == planet.MapId))
                 SetCamoType(planet.Camouflage);
             else
@@ -1478,6 +1502,12 @@ namespace Content.Server.CMU14.Round
         {
             if (_cfg.GetCVar(CCVars.GameDummyTicker))
                 return;
+
+            if (_selectedPreset?.ForcedThreat != null)
+            {
+                ApplyForcedThreat(_selectedPreset);
+                return;
+            }
 
             if (_selectedPreset != null && NoThreatPresets.Contains(_selectedPreset.ID))
             {
